@@ -669,28 +669,45 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 
 
 /* medicine v2 */
-.mdots{display:flex;align-items:center;gap:6px;margin:-2px 6px 16px}
-.mdots i{width:22px;height:5px;border-radius:3px;background:var(--fill2)}
-.mdots i.done{background:#0a84ff}.mdots i.current{background:#0a84ff;opacity:.45}
-.mdots .cap{margin-inline-start:8px;font-weight:600}
-.mroute{position:relative;padding-right:30px}
-.mroute::before{content:'';position:absolute;right:10px;top:22px;bottom:22px;width:1.5px;background:var(--sep)}
-.mst{position:relative;margin-bottom:8px}
-.mnode{position:absolute;right:-30px;top:17px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:1;background:var(--bg);border:1.5px solid var(--text3)}
-.mst.done .mnode{background:#0a84ff;border-color:#0a84ff}
-.mst.current .mnode{border:2px solid #0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.18),0 0 14px rgba(10,132,255,.45)}
+.mroute{position:relative;padding-right:30px;margin-top:4px}
+.mroute::before{content:'';position:absolute;right:10px;top:24px;bottom:30px;width:1.5px;border-radius:2px;background:linear-gradient(var(--sep),var(--sep))}
+.mst{position:relative;margin-bottom:10px}
+.mnode{position:absolute;right:-30px;top:18px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:1;background:var(--bg);border:1.5px solid var(--text3)}
+.mst.done .mnode{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(48,209,88,.35)}
+.mst.current .mnode{border:2px solid #0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.18),0 0 14px rgba(10,132,255,.5)}
 .mst.current .mnode::after{content:'';width:7px;height:7px;border-radius:50%;background:#0a84ff}
-.mcard{padding:12px 14px;margin:0;border-radius:18px}
-.mst.current .mcard{box-shadow:0 0 0 1px rgba(10,132,255,.45),inset 0 1px 0 var(--glass-hi)}
-.mhead{display:flex;align-items:center;gap:8px}
+.mcard{padding:13px 15px;margin:0;border-radius:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--spring),box-shadow .3s var(--ease);box-shadow:inset 0 1px 0 var(--glass-hi),0 0 0 .5px var(--glass-b)}
+.mcard:active{transform:scale(.985)}
+.mst.current .mcard{box-shadow:0 0 0 1px rgba(10,132,255,.5),inset 0 1px 0 var(--glass-hi),0 10px 30px -14px rgba(10,132,255,.5)}
+.mhead{display:flex;align-items:center;gap:9px}
 .mhead b{font-size:16.5px;font-weight:700;letter-spacing:-.015em;flex:1}
-.mnum{font-size:12px;color:var(--text3);font-weight:700;width:14px}
-.mtag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:.5px solid var(--glass-b);background:var(--fill);color:var(--text2)}
-.mtag.done{color:#0a84ff}.mtag.current{color:#fff;background:#0a84ff;border-color:#0a84ff}
-.mline{font-size:13.5px;color:var(--text2);margin-top:4px;line-height:1.45;padding-right:22px}
+.mnum{font-size:12px;color:var(--text3);font-weight:700;width:18px;font-variant-numeric:tabular-nums}
+.mst.current .mnum{color:#0a84ff}
+.mtag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:.5px solid var(--glass-b);background:var(--fill);color:var(--text2);white-space:nowrap}
+.mtag.done{color:var(--green)}.mtag.current{color:#fff;background:#0a84ff;border-color:#0a84ff}
+.mchev{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--text3);transition:transform .45s var(--spring)}
+.mst.open .mchev{transform:rotate(180deg);color:#0a84ff}
+.mline{font-size:13.5px;color:var(--text2);margin-top:5px;line-height:1.45;padding-right:27px}
 .mst.future .mhead b{color:var(--text2)}
-.mcore{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding-right:22px}
-.mcore span{font-size:13px;padding:7px 10px;border-radius:10px;background:var(--fill);border:.5px solid var(--glass-b)}
+.mx2{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.mx2>div{overflow:hidden;min-height:0}
+.mst.open .mx2{grid-template-rows:1fr}
+.mbody{margin:12px 0 2px;padding-top:6px;border-top:.5px solid var(--sep);opacity:0;transform:translateY(-6px);transition:opacity .35s var(--ease),transform .45s var(--spring)}
+.mst.open .mbody{opacity:1;transform:none;transition-delay:.08s}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:.5px solid var(--sep);font-size:14px}
+.mrow:last-child{border-bottom:0}
+.mrow>span{color:var(--text2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.mrow em{font-style:normal;font-weight:500;text-align:left;line-height:1.4}
+.mrow i{font-style:normal;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.14);color:#0a84ff}
+.mbody>.mrow{flex-direction:column;align-items:flex-start;gap:2px}
+.mbody>.mrow>span{font-size:12px;font-weight:600;color:var(--text3)}
+.mbody>.mrow em{text-align:right;font-size:14.5px}
+.mcl .mrow>span{color:var(--text)}.mcl .mrow em{color:var(--text2);font-size:13px}
+.mfoot{font-size:12.5px;color:var(--text3);margin-top:6px}
+.msteps{list-style:none;margin:4px 0 0;padding:0;counter-reset:ms}
+.msteps li{counter-increment:ms;display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--sep);font-size:14px}
+.msteps li:last-child{border-bottom:0}
+.msteps li::before{content:counter(ms);font:700 11px ui-rounded,-apple-system,sans-serif;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.14);color:#0a84ff}
 
 
 /* launch splash */
@@ -766,7 +783,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='7.3.0';
+const APP_VER='7.4.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -804,7 +821,7 @@ const IP={
   leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17z"/><path d="M4 21c3-6 7-9 12-11"/>',
   heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
   steps:'<path d="M8 14c-2 0-3-2-3-5s1-6 3-6 3 3 3 6-1 5-3 5zM16 21c-2 0-3-2-3-5s1-5 3-5 3 2 3 5-1 5-3 5z"/>',
-  chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',
+  chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',chevD:'<path d="M5 9l7 7 7-7"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
   play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>',
   skip:'<path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/>',
@@ -2168,19 +2185,25 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
    MEDICINE v2 — clean read-only roadmap
    ========================================================== */
 const MED_STEPS=[
-  ['base','בסיס אקדמי ומדעי','מכינה אקדמית וקורסי יסוד בביולוגיה, כימיה ונוירופיזיולוגיה.'],
-  ['degree','תואר ראשון מלא','תואר מוכר. ממוצע <span class="ltr">80+</span> ברוב המוסדות, <span class="ltr">85+</span> בבן-גוריון ובוויצמן.'],
-  ['core','7 קורסי הליבה','ציון <span class="ltr">75+</span> ברוב המוסדות, <span class="ltr">80+</span> בבן-גוריון ובוויצמן.'],
-  ['tests','אנגלית ומבחן ידע','פטור אקדמי באנגלית ומבחן ידע אמריקאי ב-4 תחומי הליבה.'],
-  ['screen','מיונים וקבלה','שאלונים אישיים, מרכז הערכה מס״ר או ראיונות, וקבלה.']];
+  ['base','בסיס אקדמי ומדעי','מכינה אקדמית וקורסי יסוד בביולוגיה וכימיה.',
+   `<div class="mrow"><span>מכינה אקדמית</span><em>הושלמה</em></div><div class="mrow"><span>קורסי יסוד</span><em>ביולוגיה וכימיה</em></div><div class="mrow"><span>רקע מדעי</span><em>בסיס ראשוני לקורסי הליבה</em></div>`],
+  ['degree','תואר ראשון מלא','לימודי תואר ראשון במרכז האקדמי פרס (ניהול מערכות בריאות).',
+   `<div class="mrow"><span>מוסד לימודים</span><em>המרכז האקדמי פרס · ניהול מערכות בריאות</em></div><div class="mrow"><span>ממוצע יעד</span><em>${'<span class="ltr">80+</span>'} ברוב המוסדות, ${'<span class="ltr">85+</span>'} בבן-גוריון ובמכון ויצמן</em></div><div class="mrow"><span>סטטוס נוכחי</span><em>לימודים פעילים, כולל סמסטר קיץ וצבירת נקודות זכות</em></div>`],
+  ['core','שבעת קורסי הליבה','דרישות קדם חובה בציון סף <span class="ltr">75+</span> (<span class="ltr">80+</span> בבן-גוריון ובוויצמן).',null],
+  ['tests','מבחן ידע ארצי','בחינה ארצית ב-4 תחומי ליבה (<span class="ltr">120</span> שאלות).',
+   `<div class="mrow"><span>מבנה</span><em><span class="ltr">120</span> שאלות אמריקאיות ב-3 שעות</em></div><div class="mrow"><span>מועדים</span><em>מרץ או מאי</em></div><div class="mrow"><span>תחומים</span><em>ביוכימיה, ביולוגיה של התא, ביולוגיה מולקולרית ופיזיולוגיה</em></div><div class="mrow"><span>אנגלית</span><em>מעקב אחרי פטור אקדמי</em></div>`],
+  ['screen','מיונים וקבלה','שאלונים אישיים, מרכז הערכה מס״ר או ראיונות.',
+   `<ol class="msteps"><li>שאלון אישי-ביוגרפי</li><li>שאלון שאו״ל</li><li>מרכז הערכה מס״ר או ראיונות מוסדיים</li><li>הודעת קבלה</li></ol>`]];
 const MED_CORE=['ביוכימיה','ביולוגיה של התא','ביולוגיה מולקולרית','מבוא למיקרוביולוגיה','מבוא לפיזיולוגיה','גנטיקה','סטטיסטיקה'];
-const MST={done:'הושלם',current:'כעת',future:'בהמשך'};
-R.journey=()=>{const M=medState(),st=k=>M.stages[k].status,cur=MED_STEPS.findIndex(([k])=>st(k)==='current'),done=MED_STEPS.filter(([k])=>st(k)==='done').length;
-  return{title:'מסלול לרפואה',sub:'המסלול הארבע-שנתי · 5 תחנות',html:`
-  <div class="mdots rise">${MED_STEPS.map(([k],i)=>`<i class="${st(k)}"></i>`).join('')}<span class="cap">${cur>=0?`תחנה ${cur+1} מתוך 5`:`${done} מתוך 5 הושלמו`}</span></div>
-  <div class="mroute">${MED_STEPS.map(([k,t,d],i)=>{const s=st(k);return `<div class="mst ${s} rise" style="animation-delay:${60+i*60}ms"><span class="mnode">${s==='done'?icon('check',12,3.2):''}</span>
-    <div class="card mcard"><div class="mhead"><span class="mnum r">${i+1}</span><b>${t}</b><span class="mtag ${s}">${MST[s]}</span></div><div class="mline">${d}</div>
-    ${k==='core'?`<div class="mcore">${MED_CORE.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`}};
+const MST={done:'הושלם ✓',current:'כעת •',future:'בהמשך'};
+const medCoreHTML=()=>`<div class="mcl">${MED_CORE.map((c,i)=>`<div class="mrow"><span><i class="r">${i+1}</i>${c}</span><em class="ltr r">75+ / 80+</em></div>`).join('')}</div><div class="mfoot">ציון סף <span class="ltr">75+</span> ברוב המוסדות · <span class="ltr">80+</span> בבן-גוריון ובוויצמן</div>`;
+R.journey=()=>{const M=medState(),st=k=>M.stages[k].status,op=M.open||[];
+  return{title:'המסלול לרפואה',sub:'מפת הדרכים לקבלה לתוכנית ה-4-שנתית',html:`
+  <div class="mroute">${MED_STEPS.map(([k,t,d,x],i)=>{const s=st(k),o=op.includes(k);return `<div class="mst ${s}${o?' open':''} rise" style="animation-delay:${40+i*55}ms" data-k="${k}"><span class="mnode">${s==='done'?icon('check',11,3.4):''}</span>
+    <div class="card mcard" data-act="medT" data-arg="${k}" role="button" aria-expanded="${o}"><div class="mhead"><span class="mnum r">${String(i+1).padStart(2,'0')}</span><b>${t}</b><span class="mtag ${s}">${MST[s]}</span><span class="mchev">${icon('chevD',14,2.6)}</span></div><div class="mline">${d}</div>
+    <div class="mx2"><div><div class="mbody">${k==='core'?medCoreHTML():x}</div></div></div></div></div>`}).join('')}</div>`}};
+ACT.medT=k=>{const M=medState(),op=new Set(M.open||[]);op.has(k)?op.delete(k):op.add(k);M.open=[...op];M.u=Date.now();save();
+  const el=document.querySelector(`.mst[data-k="${k}"]`);if(el){el.classList.toggle('open',op.has(k));const c=el.querySelector('.mcard');c&&c.setAttribute('aria-expanded',op.has(k))}};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e)}});
 document.addEventListener('input',e=>{const t=e.target;
