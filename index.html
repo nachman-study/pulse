@@ -1337,6 +1337,7 @@ R.settings=()=>{const S=state.settings,pin=!!getPin(),sy=getSync();
     ${pin?`${sc('moon','var(--indigo)','נעילה כשהאפליקציה ברקע',swH('autoLock',S.autoLock))}<button class="cell link" data-act="pinChange">שינוי קוד</button><button class="cell link" data-act="lockNow">נעילה עכשיו</button><button class="cell danger" data-act="pinOff">ביטול קוד</button>`:`<button class="cell link" data-act="pinSet">הגדרת קוד</button>`}</div>
   <p class="gfoot">הנתונים נשמרים רק במכשיר הזה. הקוד הוא מסך נעילה ולא הצפנה.</p>
   <div class="glbl">גיבוי</div><div class="group"><button class="cell link" data-act="exportJSON">ייצוא גיבוי לקובץ</button><button class="cell link" data-act="importJSON">ייבוא מגיבוי</button></div>
+  ${pcHtml()}
   <div class="glbl">סנכרון ענן · GitHub Gist</div><div class="group">
     <div class="cell"><div class="cm">טוקן</div><input class="cin" style="width:58%" id="syTok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" value="${esc(sy.token)}"></div>
     <div class="cell"><div class="cm">מזהה Gist</div><input class="cin" style="width:58%" id="syId" autocomplete="off" spellcheck="false" placeholder="ריק = חדש" value="${esc(sy.id)}"></div>
@@ -1367,7 +1368,7 @@ async function pushGist(){const s=getSync(),plain=JSON.stringify({app:'Pulse',ve
   const body={description:'Pulse · גיבוי פרטי',files:{[GIST_FILE]:{content}}};
   if(s.id)await gh('/gists/'+encodeURIComponent(s.id),{method:'PATCH',body:JSON.stringify(body)});else{const g=await gh('/gists',{method:'POST',body:JSON.stringify({...body,public:false})});s.id=g.id}s.last=Date.now();setSync(s)}
 let syncing=false,syncT=null;
-function scheduleSync(){const s=getSync();if(!s.auto||!s.token)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(true),4000)}
+function scheduleSync(){try{pcSchedule()}catch(e){}const s=getSync();if(!s.auto||!s.token)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(true),4000)}
 async function syncNow(silent=false){if(syncing)return;const s=getSync();if(!s.token){if(!silent)toast('הזן טוקן בהגדרות');return}syncing=true;
   try{const before=JSON.stringify(state),remote=await fetchRemote();if(remote){state=mergeStates(state,normalize(remote));persist()}await pushGist();if(!silent)toast('הסנכרון הושלם');if(JSON.stringify(state)!==before||cur()==='settings')refresh()}
   catch(e){toast((silent?'סנכרון נכשל: ':'שגיאה: ')+e.message,4000)}finally{syncing=false}}
@@ -1375,6 +1376,61 @@ async function syncNow(silent=false){if(syncing)return;const s=getSync();if(!s.t
 /* ==========================================================
    ACTIONS
    ========================================================== */
+/* ==========================================================
+   PRIVATE CLOUD BACKUP (Supabase) — same login as the study site, with its 2-step code.
+   Uploads the data and the photos by itself after every change. Data on this device is never replaced or deleted by it:
+   restoring only merges the cloud copy into what is already here.
+   ========================================================== */
+const PSBU='https://xxezbdryqyytsidsqskp.supabase.co',PSBK='sb_publishable_0hN4mzpIJbJiUA7MWMYnUA_JXmeaLCC',PCS='ironrun.cloud.v1',PCM='ironrun.cloud.photos.v1';
+const pcget=()=>{try{return JSON.parse(localStorage.getItem(PCS))||null}catch(e){return null}};
+const pcset=o=>{try{o?localStorage.setItem(PCS,JSON.stringify(o)):localStorage.removeItem(PCS)}catch(e){}};
+const pcman=()=>{try{return JSON.parse(localStorage.getItem(PCM))||{}}catch(e){return{}}};
+const pcfetch=(path,opt={},tok)=>{const h={apikey:PSBK,...(opt.headers||{})};if(tok)h.Authorization='Bearer '+tok;return fetch(PSBU+path,{...opt,headers:h,cache:'no-store'})};
+const pctok=j=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user&&j.user.id});
+async function pcauth(body,grant){const r=await pcfetch('/auth/v1/token?grant_type='+grant,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.access_token)throw new Error(r.status>=400&&r.status<500?'bad':'net');return pctok(j)}
+async function pcmfa(at,code){const u=await(await pcfetch('/auth/v1/user',{},at)).json(),f=(u.factors||[]).find(x=>x.status==='verified'&&x.factor_type==='totp');if(!f)return null;
+  if(!/^\d{6}$/.test(code))throw new Error('need');
+  const ch=await pcfetch('/auth/v1/factors/'+f.id+'/challenge',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'},at),cj=await ch.json();if(!ch.ok||!cj.id)throw new Error('net');
+  const v=await pcfetch('/auth/v1/factors/'+f.id+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge_id:cj.id,code})},at),j=await v.json().catch(()=>({}));
+  if(!v.ok||!j.access_token)throw new Error(v.status>=400&&v.status<500?'code':'net');return pctok(j)}
+let pcref=null;
+async function pctoken(){const s=pcget();if(!s)throw new Error('out');if(Date.now()<s.exp)return s;
+  if(!pcref)pcref=pcauth({refresh_token:s.rt},'refresh_token').then(n=>{const m={...pcget(),...n,uid:n.uid||s.uid};pcset(m);return m}).finally(()=>{pcref=null});return pcref}
+const pcHash=k=>{let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)+k.length.toString(36)};
+let pcbusy=false,pcT=null;
+function pcSchedule(){if(!pcget())return;clearTimeout(pcT);pcT=setTimeout(()=>pcBackup(true),6000)}
+async function pcBackup(silent){if(pcbusy||!pcget())return;if(!state||!(state.runs.length||state.races.length||state.results.length))return;pcbusy=true;
+  try{const s=await pctoken(),photos=await idbAll().catch(()=>({})),man=pcman(),nm={},out=[];
+    for(const k of Object.keys(photos)){const v=photos[k];if(typeof v!=='string')continue;let m=man[k];
+      if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k),r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at);if(!r.ok)throw new Error('photos');m={path,size:v.length}}
+      nm[k]=m;out.push({k,path:m.path,size:m.size})}
+    const data={app:'pulse',ver:APP_VER,state,photos:out,at:Date.now()},now=new Date().toISOString();
+    const r=await pcfetch('/rest/v1/app_backups?on_conflict=user_id,app',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(['pulse','pulse-day-'+new Date().getDay()].map(app=>({user_id:s.uid,app,data,updated_at:now})))},s.at);
+    if(!r.ok)throw new Error('data');
+    try{localStorage.setItem(PCM,JSON.stringify(nm))}catch(e){}
+    pcset({...pcget(),last:Date.now()});if(!silent)toast('הגיבוי לענן הושלם');if(cur()==='settings')refresh()}
+  catch(e){if(!silent)toast(e.message==='net'||e instanceof TypeError?'אין חיבור לענן כרגע':e.message==='bad'?'ההתחברות פגה. התנתק והתחבר מחדש':'הגיבוי לענן נכשל',4000)}finally{pcbusy=false}}
+async function pcRestore(){if(!(await confirmSheet('לשחזר מהענן?','הנתונים שבענן יתמזגו עם מה שבמכשיר. שום דבר במכשיר לא נמחק.','שחזור')))return;
+  try{const s=await pctoken(),r=await pcfetch('/rest/v1/app_backups?app=eq.pulse&select=data',{},s.at),j=await r.json(),o=r.ok&&j[0]&&j[0].data;
+    if(!o||o.app!=='pulse'||!o.state||typeof o.state!=='object')throw new Error('none');
+    const have=await idbAll().catch(()=>({}));let got=0;
+    for(const p of o.photos||[]){if(p.k in have)continue;const rr=await pcfetch('/storage/v1/object/authenticated/app-files/'+p.path,{},s.at);if(!rr.ok)continue;const v=await rr.text();try{await idbPut(p.k,v);photoCache[p.k]=v;got++}catch(e){}}
+    state=mergeStates(state,normalize(o.state));persist();applyTheme();toast('שוחזר מהענן');refresh()}
+  catch(e){toast('לא מצאתי גיבוי בענן או שאין חיבור',4000)}}
+function pcHtml(){const s=pcget();
+  if(!s)return `<div class="glbl">גיבוי ענן פרטי</div><div class="group">
+    <div class="cell"><div class="cm">אימייל</div><input class="cin" style="width:58%" id="pcEm" type="email" dir="ltr" autocomplete="username" spellcheck="false"></div>
+    <div class="cell"><div class="cm">סיסמה</div><input class="cin" style="width:58%" id="pcPw" type="password" dir="ltr" autocomplete="current-password"></div>
+    <div class="cell"><div class="cm">קוד אימות</div><input class="cin" style="width:58%" id="pcCode" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="one-time-code" placeholder="6 ספרות"></div>
+    <button class="cell link" data-act="pcLogin">התחברות והפעלת גיבוי</button></div>
+    <p class="gfoot">התחבר פעם אחת עם הפרטים של האתר שלך, והריצות, המרוצים והתמונות יגובו לבד אחרי כל שינוי, במקום פרטי שרק אתה רואה.</p>`;
+  return `<div class="glbl">גיבוי ענן פרטי</div><div class="group">
+    <div class="cell"><div class="cm">מחובר כ-${esc(s.email||'')}</div></div>
+    <button class="cell link" data-act="pcNow">גיבוי עכשיו</button><button class="cell link" data-act="pcRestore">שחזור מהענן</button><button class="cell link" data-act="pcLogout">התנתקות</button></div>
+    <p class="gfoot">${s.last?`גיבוי אחרון: ${new Date(s.last).toLocaleString('he-IL')}. `:''}הגיבוי רץ לבד אחרי כל שינוי. שחזור ממזג את הענן עם מה שבמכשיר ולא מוחק כלום.</p>`}
+{const s=pcget();if(s)setTimeout(()=>{if(!s.last||Date.now()-s.last>6*36e5)pcBackup(true)},8000)}
 const ACT={
   tab:t=>switchTab(t),push:r=>push(r),back:()=>pop(),
   closeSheet:()=>closeSheet(),confirmYes:()=>{const r=sheetResolve;sheetResolve=null;closeSheet();r&&r(true)},
@@ -1425,6 +1481,13 @@ const ACT={
   resetAll:async()=>{if(!(await confirmSheet('למחוק את כל הנתונים?','כל הריצות, המרוצים והתמונות יימחקו מהמכשיר. מומלץ לייצא גיבוי לפני כן.','מחיקת הכל',true)))return;
     const del=[...state.runs,...state.races,...state.results,...state.ideas].map(x=>x.id),nm=state.settings.name;try{await idbClear()}catch(e){}for(const k in photoCache)delete photoCache[k];localStorage.setItem('pulse.seeded','1');state=defaultState();state.settings.name=nm;state.deleted=del;save();applyTheme();toast('הנתונים נמחקו');refresh()}
 };
+Object.assign(ACT,{
+  pcLogin:async()=>{const em=($('#pcEm').value||'').trim(),pw=$('#pcPw').value||'',code=($('#pcCode').value||'').trim();if(!em||!pw)return toast('כתוב אימייל וסיסמה');
+    try{let n=await pcauth({email:em,password:pw},'password');const m2=await pcmfa(n.at,code);if(m2)n=m2;pcset({...n,email:em});toast('מחובר. מגבה...');refresh();pcBackup(true)}
+    catch(e){toast(e.message==='bad'?'האימייל או הסיסמה לא נכונים':e.message==='need'?'כתוב את הקוד בן 6 הספרות מאפליקציית האימות':e.message==='code'?'הקוד לא נכון או שפג תוקפו. נסה קוד חדש':'אין חיבור לענן',4000)}},
+  pcNow:()=>pcBackup(false),pcRestore:()=>pcRestore(),
+  pcLogout:()=>{pcset(null);try{localStorage.removeItem(PCM)}catch(e){}refresh()}
+});
 /* ==========================================================
    PHOTOS (IndexedDB)
    ========================================================== */
