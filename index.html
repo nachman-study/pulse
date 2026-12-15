@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pulse">
+<meta name="theme-color" content="#f2f2f7">
+<title>Pulse · סיכום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Heebo",system-ui,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Heebo",system-ui,sans-serif;
+  --bg:#f2f2f7;--card:#fff;--elev:#fff;--text:#000;--text2:rgba(60,60,67,.6);--text3:rgba(60,60,67,.3);
+  --sep:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--press:rgba(0,0,0,.06);
+  --blue:#007aff;--green:#34c759;--orange:#ff9500;--red:#ff3b30;--purple:#af52de;--teal:#30b0c7;--yellow:#ffcc00;--indigo:#5856d6;--pink:#ff2d55;
+  --run:#ff5f1f;--ring1:#fa114f;--ring2:#7ad11f;--ring3:#00c7d9;
+  --bar:rgba(249,249,249,.86);
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  --ease:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.3,1.4,.5,1);
+}
+html[data-theme=dark]{
+  --bg:#000;--card:#1c1c1e;--elev:#2c2c2e;--text:#fff;--text2:rgba(235,235,245,.6);--text3:rgba(235,235,245,.3);
+  --sep:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.36);--press:rgba(255,255,255,.08);
+  --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--red:#ff453a;--purple:#bf5af2;--teal:#40c8e0;--yellow:#ffd60a;--indigo:#5e5ce6;--pink:#ff375f;
+  --run:#ff6b2c;--ring2:#a6ff00;--ring3:#00f0ff;
+  --bar:rgba(22,22,24,.86);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overscroll-behavior-y:none}
+button{font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;color:inherit;font-size:inherit}
+input,select{font-family:inherit;font-size:17px;color:var(--text)}
+.hidden{display:none!important}
+.r{font-family:var(--round);font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ===== top bar (collapsing) ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:var(--safe-t);transition:background .25s,border-color .25s;border-bottom:.5px solid transparent}
+.topbar.solid{background:var(--bar);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom-color:var(--sep)}
+.tb-in{max-width:640px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;position:relative}
+.tb-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.topbar.titled .tb-title{opacity:1}
+.tb-back{border:0;background:none;color:var(--blue);display:flex;align-items:center;gap:2px;font-size:17px;padding:8px 4px;max-width:40%;white-space:nowrap;overflow:hidden}
+.tb-back svg{flex-shrink:0;margin-inline-end:-2px}
+.tb-actions{display:flex;gap:6px;margin-inline-start:auto}
+.tb-btn{border:0;background:none;color:var(--blue);font-size:17px;padding:8px;display:grid;place-items:center}
+.tb-btn.b{font-weight:600}
+
+/* ===== page ===== */
+.app{max-width:640px;margin:0 auto;padding:calc(var(--safe-t) + 44px) 16px calc(96px + var(--safe-b))}
+.page.push{animation:pushIn .42s var(--ease)}
+.page.pop{animation:popIn .38s var(--ease)}
+.page.fade{animation:fadeIn .3s ease}
+@keyframes pushIn{from{transform:translateX(-28%);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:translateX(22%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lt-row{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px;min-height:44px}
+.lt{font-size:34px;font-weight:800;letter-spacing:-.028em;margin:0;line-height:1.15}
+.lt-sub{font-size:15px;color:var(--text2);margin:-6px 4px 14px}
+.avatar{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(160deg,#a2a2aa,#6e6e76);flex-shrink:0;transition:transform .2s}
+.avatar:active{transform:scale(.92)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 4px 9px}
+.sec h2{font-size:22px;font-weight:700;margin:0;letter-spacing:-.022em}
+.sec button{border:0;background:none;color:var(--blue);font-size:17px;padding:0}
+.cap{font-size:13px;color:var(--text2)}
+.rise{animation:rise .5s var(--ease) both}
+
+/* ===== cards ===== */
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px}
+.pin{display:block;width:100%;background:var(--card);border:0;border-radius:14px;padding:12px 16px 14px;margin-bottom:10px;text-align:right;transition:transform .2s var(--ease),background .15s}
+.pin:active{transform:scale(.98);background:var(--elev)}
+.pin-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pin-cat{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.pin-when{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--text2)}
+.pin-b{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pin-v{font-family:var(--round);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.pin-v small{font-family:var(--font);font-size:15px;font-weight:600;color:var(--text2);margin-inline-start:4px;letter-spacing:0}
+.pin-s{font-size:13px;color:var(--text2);margin-top:6px}
+.spark{flex-shrink:0;direction:ltr}
+.chev{color:var(--text3);display:inline-flex}
+/* rings */
+.rings-wrap{display:flex;align-items:center;gap:20px}
+.rings{width:118px;height:118px;flex-shrink:0}
+.rings circle.p{transition:stroke-dashoffset 1.5s cubic-bezier(.3,.9,.3,1)}
+.rleg{flex:1;min-width:0}
+.rleg .it+.it{margin-top:8px}
+.rleg .k{font-size:14px;font-weight:600}
+.rleg .v{font-family:var(--round);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rleg .v span{font-size:14px;font-weight:600}
+/* highlight */
+.hl{display:block;width:100%;background:var(--card);border:0;border-radius:14px;padding:14px 16px 16px;margin-bottom:10px;text-align:right;transition:transform .2s var(--ease)}
+.hl:active{transform:scale(.98)}
+.hl-t{font-size:17px;font-weight:600;line-height:1.38;margin:2px 0 14px;letter-spacing:-.015em}
+.cmp-row+.cmp-row{margin-top:10px}
+.cmp-v{font-family:var(--round);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.cmp-v small{font-family:var(--font);font-size:13px;color:var(--text2);font-weight:600;margin-inline-start:3px}
+.cmp-bar{height:26px;border-radius:6px;margin-top:4px;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:#fff;transform-origin:right;animation:barIn .9s var(--ease) both;white-space:nowrap}
+.cmp-bar.g{background:var(--fill2);color:var(--text2)}
+@keyframes barIn{from{transform:scaleX(0)}}
+/* grouped list */
+.group{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.glbl{font-size:13px;color:var(--text2);margin:24px 16px 7px}
+.gfoot{font-size:12.5px;color:var(--text2);margin:-3px 16px 0;line-height:1.45}
+.cell{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 16px;position:relative;width:100%;border:0;background:none;text-align:right;font-size:17px;transition:background .15s}
+.cell+.cell::before{content:'';position:absolute;top:0;right:16px;left:0;border-top:.5px solid var(--sep)}
+.cell.i+.cell::before,.cell+.cell.i::before{right:60px}
+button.cell:active{background:var(--press)}
+.cm{flex:1;min-width:0}
+.ct{font-size:17px}.cs{font-size:13.5px;color:var(--text2);margin-top:1px}
+.cv{color:var(--text2);font-size:17px;white-space:nowrap}
+.cell.link{color:var(--blue)}.cell.danger{color:var(--red)}.cell.center{justify-content:center}
+.cell.dim .ct{color:var(--text2)}
+.ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.cin{border:0;background:none;outline:none;text-align:left;direction:ltr;color:var(--text);width:140px;font-size:17px;padding:4px 0}
+.cin::placeholder{color:var(--text3)}
+.cin.rtl{direction:rtl;text-align:left}
+.soon{font-size:12px;font-weight:600;color:var(--text2);background:var(--fill);padding:3px 8px;border-radius:999px}
+
+/* ===== segmented ===== */
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;position:relative}
+.seg button{flex:1;border:0;background:transparent;padding:6px 4px;border-radius:7px;font-size:13.5px;font-weight:600;position:relative;z-index:1;transition:color .2s}
+.seg .knob{position:absolute;top:2px;bottom:2px;border-radius:7px;background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);transition:right .32s var(--spring),width .32s var(--spring)}
+html[data-theme=dark] .seg .knob{background:#636366}
+
+/* ===== charts ===== */
+.mh{margin:16px 2px 6px;min-height:76px}
+.mh-k{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.01em}
+.mh-v{font-family:var(--round);font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums}
+.mh-v small{font-family:var(--font);font-size:16px;color:var(--text2);font-weight:600;margin-inline-start:4px;letter-spacing:0}
+.mh-d{font-size:14px;color:var(--text2)}
+.chart{direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .b{transform-box:fill-box;transform-origin:bottom;animation:grow .7s var(--ease) both;transition:opacity .15s}
+.chart .ln{animation:draw 1.1s var(--ease) both}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.chart .dim .b,.chart .dim .pt{opacity:.28}.chart .dim .b.on,.chart .dim .pt.on{opacity:1}
+.about{font-size:15px;line-height:1.55;color:var(--text)}
+.about p{margin:0 0 10px}.about p:last-child{margin:0}
+
+/* ===== zone bar / race ===== */
+.zbar{position:relative;margin:14px 0 4px;direction:ltr}
+.zbar .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.zbar .mk{position:absolute;top:-6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--c);transform:translateX(-50%);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left 1.3s var(--spring)}
+.zbar .lb{position:relative;height:15px;margin-top:6px;font-size:11px;color:var(--text2)}
+.zbar .lb span{position:absolute;transform:translateX(-50%)}
+.cd{display:flex;align-items:baseline;gap:8px}
+.cd b{font-family:var(--round);font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--purple)}
+.tl{position:relative;margin:18px 0 4px}
+.tl .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.tl .mk{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--text);transform:translateX(50%);box-shadow:0 0 0 2px var(--card)}
+.tl-leg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text2);margin-top:7px;gap:6px}
+.phase{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--fill);font-size:12px;font-weight:600;color:var(--text2)}
+.tag.g{background:rgba(52,199,89,.16);color:var(--green)}.tag.o{background:rgba(255,149,0,.16);color:var(--orange)}
+
+/* ===== train ===== */
+.hero-btn{width:100%;border:0;border-radius:18px;padding:20px;color:#fff;text-align:right;display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#ff8a00,#ff3d2e);box-shadow:0 10px 30px -12px rgba(255,80,30,.7);transition:transform .2s var(--ease)}
+.hero-btn:active{transform:scale(.97)}
+.hero-btn .hi{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.hero-btn b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hero-btn span{font-size:14px;opacity:.9}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl td{padding:11px 0;border-bottom:.5px solid var(--sep)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n{text-align:left;direction:ltr;font-family:var(--round);font-weight:700;font-variant-numeric:tabular-nums}
+.tbl td.m{text-align:left;direction:ltr;color:var(--text2);font-family:var(--round);font-variant-numeric:tabular-nums;width:64px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:8px;vertical-align:1px}
+
+/* ===== form bits ===== */
+.dur{display:flex;align-items:center;gap:2px;direction:ltr}
+.dur input{width:40px;border:0;background:var(--fill);border-radius:7px;text-align:center;padding:5px 0;font-family:var(--round);font-size:17px;font-weight:600;outline:none;font-variant-numeric:tabular-nums}
+.dur input:focus{background:var(--fill2)}
+.dur span{color:var(--text3);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--fill);padding:7px 14px;border-radius:999px;font-size:14.5px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--text);color:var(--bg)}
+.rpe{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;direction:ltr}
+.rpe button{aspect-ratio:1;border:0;border-radius:50%;background:var(--fill);font-family:var(--round);font-weight:700;font-size:15px;padding:0;transition:transform .3s var(--spring),background .2s,color .2s}
+.rpe button.on{background:var(--c);color:#fff;transform:scale(1.14)}
+.rpe-t{text-align:center;font-size:13px;color:var(--text2);margin-top:10px;min-height:17px}
+.add-hero{text-align:center;padding:10px 0 18px}
+.add-hero .k{font-size:13px;font-weight:600;color:var(--text2)}
+.add-hero .v{font-family:var(--round);font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--run);font-variant-numeric:tabular-nums;direction:ltr;transition:color .3s}
+.add-hero .s{font-size:14px;color:var(--text2);min-height:19px}
+.add-hero .s.pr{color:var(--green);font-weight:600}
+.big-in{width:100%;border:0;background:var(--fill);border-radius:11px;padding:12px;text-align:center;font-family:var(--round);font-size:22px;font-weight:700;outline:none;font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lbl{display:block;font-size:12.5px;color:var(--text2);font-weight:600;margin-bottom:6px;text-align:center}
+.sw{position:relative;width:51px;height:31px;flex-shrink:0;display:inline-block}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--fill2);border-radius:31px;transition:background .25s}
+.sw span::after{content:'';position:absolute;top:2px;right:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .32s var(--spring)}
+.sw input:checked+span{background:var(--green)}
+.sw input:checked+span::after{transform:translateX(-20px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:600;background:var(--blue);color:#fff;margin-top:12px;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97);opacity:.85}
+.btn.gray{background:var(--fill);color:var(--blue)}.btn.red{background:var(--red)}
+.empty{text-align:center;padding:26px 18px}
+.empty .ei{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;background:var(--run)}
+.empty b{display:block;font-size:19px;margin-bottom:4px}
+
+/* ===== tab bar ===== */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--bar);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid var(--sep);padding-bottom:var(--safe-b)}
+.tabbar .in{max-width:640px;margin:0 auto;display:flex}
+.tabbar button{flex:1;background:none;border:0;color:#999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;font-size:10.5px;font-weight:600;transition:color .2s}
+html[data-theme=dark] .tabbar button{color:#8a8a8e}
+.tabbar button.on{color:var(--blue)}
+.tabbar svg{transition:transform .35s var(--spring)}
+.tabbar button:active svg{transform:scale(.85)}
+
+/* ===== sheet ===== */
+.sheet-wrap{position:fixed;inset:0;z-index:250}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);animation:fadeIn .3s}
+.sheet{position:absolute;bottom:0;left:0;right:0;max-width:640px;margin:0 auto;background:var(--bg);border-radius:14px 14px 0 0;padding:0 16px calc(24px + var(--safe-b));max-height:calc(100vh - var(--safe-t) - 12px);overflow:auto;animation:up .48s var(--ease);overscroll-behavior:contain}
+html[data-theme=dark] .sheet{background:#1c1c1e}
+html[data-theme=dark] .sheet .card,html[data-theme=dark] .sheet .group{background:#2c2c2e}
+.sheet.closing{animation:down .28s ease-in forwards}.sheet-bg.closing{animation:fadeIn .28s reverse forwards}
+.sheet.dragging{transition:none;animation:none}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes down{to{transform:translateY(100%)}}
+.sh-top{position:sticky;top:0;z-index:2;background:inherit;margin:0 -16px 6px;padding:6px 16px 4px;touch-action:none;cursor:grab}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--text3);margin:0 auto 6px}
+.sh-bar{display:flex;align-items:center;justify-content:space-between;min-height:40px;position:relative}
+.sh-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;white-space:nowrap}
+.sh-btn{border:0;background:none;color:var(--blue);font-size:17px;padding:6px 0}
+.sh-btn.b{font-weight:600}.sh-btn:disabled{color:var(--text3)}
+.sheet h3{font-size:20px;margin:6px 0 4px;text-align:center;font-weight:700}
+.sheet p.msg{text-align:center;color:var(--text2);margin:6px 10px 16px;line-height:1.5;font-size:15px}
+.wo-head{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.wo-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--run)}
+.wo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--sep);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.wo-grid>div{background:var(--card);padding:12px 14px}
+html[data-theme=dark] .sheet .wo-grid>div{background:#2c2c2e}
+.wo-grid .k{font-size:13px;color:var(--text2)}
+.wo-grid .v{font-family:var(--round);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wo-grid .v small{font-family:var(--font);font-size:14px;color:var(--text2);margin-inline-start:3px}
+
+/* ===== interval overlay ===== */
+.iv{position:fixed;inset:0;z-index:150;color:#fff;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 14px) 22px calc(var(--safe-b) + 30px);background:#000;animation:fadeIn .3s;isolation:isolate}
+.iv::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ivc);transition:opacity .6s}
+.iv.ph-work{--ivc:radial-gradient(120% 80% at 50% 30%,#ff2d55,#9e0018)}
+.iv.ph-rest{--ivc:radial-gradient(120% 80% at 50% 30%,#0a84ff,#1a2580)}
+.iv.ph-warm,.iv.ph-cool{--ivc:radial-gradient(120% 80% at 50% 30%,#ff9f0a,#a84300)}
+.iv.ph-done{--ivc:radial-gradient(120% 80% at 50% 30%,#30d158,#0a5f46)}
+.iv-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.iv-top button{background:rgba(255,255,255,.2);border:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.iv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.iv-phase{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.iv-rep{font-size:17px;opacity:.85;margin-top:4px;min-height:23px}
+.iv-ring{position:relative;width:min(76vw,320px);aspect-ratio:1;margin:22px 0}
+.iv-ring svg{width:100%;height:100%}
+.iv-ring circle.p{transition:stroke-dashoffset .25s linear}
+.iv-time{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--round);font-size:min(19vw,84px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;direction:ltr}
+.iv-next{font-size:16px;opacity:.95}.iv-total{margin-top:5px;font-size:14px;opacity:.75}
+.iv-ctrl{display:flex;justify-content:center;gap:30px}
+.iv-ctrl button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.iv-ctrl button.wide{width:auto;height:54px;border-radius:999px;padding:0 26px}
+
+/* ===== toast ===== */
+.toast{position:fixed;top:calc(var(--safe-t) + 8px);left:50%;transform:translate(-50%,-160%);z-index:400;background:var(--elev);color:var(--text);padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 .5px var(--sep);transition:transform .55s var(--spring);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{transform:translate(-50%,0)}
+
+/* ===== lock ===== */
+.lock{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 10px) 0 calc(var(--safe-b) + 10px);animation:fadeIn .2s}
+.lock-inner{text-align:center;width:100%;max-width:340px}
+.lock-logo{width:60px;height:60px;margin:0 auto 16px}
+.lock-title{font-size:20px;font-weight:600}
+.lock-sub{color:var(--text2);font-size:14px;min-height:20px;margin-top:6px;padding:0 24px;line-height:1.4}
+.dots{display:flex;gap:22px;justify-content:center;margin:28px 0 40px;direction:ltr}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--text);transition:background .12s}
+.dots i.f{background:var(--text)}
+.shake{animation:shake .45s}
+@keyframes shake{15%,55%{transform:translateX(-12px)}35%,75%{transform:translateX(12px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,78px);gap:16px 26px;justify-content:center;direction:ltr}
+.keypad button{width:78px;height:78px;border-radius:50%;border:0;background:var(--fill);font-size:34px;font-weight:400;transition:background .1s}
+.keypad button:active{background:var(--text3)}
+.keypad .k-txt{background:none;font-size:16px}
+.keypad .k-txt:active{background:none;opacity:.5}
+@media (max-width:360px){.keypad{grid-template-columns:repeat(3,70px);gap:14px 22px}.keypad button{width:70px;height:70px}.lt{font-size:30px}}
+</style>
+</head>
+<body>
+<noscript>האפליקציה דורשת JavaScript.</noscript>
+
+<div id="lock" class="lock hidden"><div class="lock-inner">
+  <div class="lock-logo" id="lockLogo"></div>
+  <div class="lock-title" id="lockTitle"></div><div class="lock-sub" id="lockSub"></div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="keypad" id="keypad"></div>
+</div></div>
+
+<header class="topbar" id="topbar"><div class="tb-in">
+  <button class="tb-back hidden" id="tbBack" data-act="back"></button>
+  <div class="tb-title" id="tbTitle"></div>
+  <div class="tb-actions" id="tbActions"></div>
+</div></header>
+
+<main class="app"><div id="page" class="page"></div></main>
+
+<nav class="tabbar"><div class="in" id="tabs"></div></nav>
+
+<div id="ivOverlay" class="iv hidden">
+  <div class="iv-top"><button data-act="ivStop" id="ivX" aria-label="סגור"></button><span id="ivName"></span><span style="width:38px"></span></div>
+  <div class="iv-mid">
+    <div class="iv-phase" id="ivPhase"></div><div class="iv-rep" id="ivRep"></div>
+    <div class="iv-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,.22)" stroke-width="14" fill="none"/><circle class="p" id="ivArc" cx="100" cy="100" r="88" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="iv-time" id="ivTime">0:00</div></div>
+    <div class="iv-next" id="ivNext"></div><div class="iv-total" id="ivTotal"></div>
+  </div>
+  <div class="iv-ctrl" id="ivCtrl"></div>
+</div>
+
+<div id="sheetWrap" class="sheet-wrap hidden"><div class="sheet-bg" data-act="closeSheet"></div><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="fileIn" accept="application/json,.json" hidden>
+
+<script>
+'use strict';
+/* ==========================================================
+   Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
+   ========================================================== */
+const APP_VER='3.0.0';
+const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
+const GIST_FILE='ironrun-data.json',DAY=86400000;
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,'0');
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:NaN};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h?`${h}:${pad(m)}:${pad(s)}`:`${m}:${pad(s)}`}
+const fmtPace=p=>isFinite(p)&&p>0?fmtDur(p):'--:--';
+const fmtKm=(d,f=2)=>String(parseFloat((+d||0).toFixed(f)));
+const fmtInt=n=>Math.round(n||0).toLocaleString('he-IL');
+const fmtDate=ts=>new Date(ts).toLocaleDateString('he-IL',{day:'numeric',month:'short'});
+const fmtDay=ts=>new Date(ts).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+const fmtDateLong=ts=>new Date(ts).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtTime=ts=>new Date(ts).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+const dayStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()};
+const weekStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getTime()};
+const toDateStr=ts=>{const d=new Date(ts);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const todayStr=()=>toDateStr(Date.now());
+function when(ts){const d=dayStart(Date.now())-dayStart(ts);if(d===0)return fmtTime(ts);if(d===DAY)return'אתמול';if(d<7*DAY)return new Date(ts).toLocaleDateString('he-IL',{weekday:'long'});return fmtDate(ts)}
+
+/* ---------- icons ---------- */
+const IP={
+  summary:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z" fill="currentColor" stroke="none"/>',
+  train:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5"/>',
+  browse:'<rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor" stroke="none"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="currentColor" stroke="none"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" stroke="none"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" stroke="none"/>',
+  run:'<circle cx="14.5" cy="4.5" r="2"/><path d="M6 21l3.5-5 3 2 1.5-5.5"/><path d="M8.5 11.5l2.5-4 4 1.5 2 3.5h3"/><path d="M13.5 13l3 3v5"/>',
+  dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  bed:'<path d="M2 18V6M2 14h20v4M22 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="11" r="1.8"/>',
+  body:'<circle cx="12" cy="4.5" r="2"/><path d="M5 9h14M12 9v6M9 21l3-6 3 6"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17z"/><path d="M4 21c3-6 7-9 12-11"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
+  steps:'<path d="M8 14c-2 0-3-2-3-5s1-6 3-6 3 3 3 6-1 5-3 5zM16 21c-2 0-3-2-3-5s1-5 3-5 3 2 3 5-1 5-3 5z"/>',
+  chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>',
+  skip:'<path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>',
+  flame:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z" fill="currentColor" stroke="none"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4" fill="currentColor"/>',gauge:'<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  calc:'<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor" stroke="none"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" fill="currentColor"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.5 4.75 4.75 0 0 0 6.5 19z" fill="currentColor" stroke="none"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  route:'<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19h8.3a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15.8"/>',
+  person:'<circle cx="12" cy="8" r="4" fill="currentColor" stroke="none"/><path d="M4 21a8 8 0 0 1 16 0" fill="currentColor" stroke="none"/>'
+};
+const icon=(n,s=22,sw=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||''}</svg>`;
+const chev=()=>`<span class="chev">${icon('chevL',15,2.6)}</span>`;
+
+/* ---------- state ---------- */
+let state,started=false;
+const RUN_TYPES=[['easy','קלה'],['long','ארוכה'],['tempo','טמפו'],['interval','אינטרוולים'],['race','תחרות']];
+const typeName=t=>(RUN_TYPES.find(x=>x[0]===t)||['','ריצה'])[1];
+function defaultState(){return{v:3,updatedAt:0,settings:{name:'נחמן',theme:'auto',sound:true,voice:true,autoLock:true,goalKm:20,goalMin:150,goalRuns:3},runs:[],races:[],predictor:null,deleted:[]}}
+function normalize(s){const d=defaultState();if(!s||typeof s!=='object')return d;const o={...d,...s};o.settings={...d.settings,...(s.settings||{})};
+  for(const k of['runs','races','deleted'])if(!Array.isArray(o[k]))o[k]=[];o.runs=o.runs.filter(r=>r&&r.dist>0&&r.dur>0);sortAll(o);return o}
+function sortAll(o=state){o.runs.sort((a,b)=>b.date-a.date);o.races.sort((a,b)=>a.raceDate-b.raceDate)}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!s){try{const old=JSON.parse(localStorage.getItem(OLDKEY));if(old&&Array.isArray(old.cardio))s={runs:old.cardio.filter(c=>c.kind==='run').map(c=>({...c,type:'easy'})),races:old.goals||[],predictor:old.predictor||null}}catch(e){}}
+  state=normalize(s)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('שגיאה בשמירה')}}
+function save(){state.updatedAt=Date.now();persist();scheduleSync()}
+
+/* ---------- toast / sheet ---------- */
+let toastT;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+let sheetResolve=null,sheetOnClose=null;
+function openSheet(html,top=''){const w=$('#sheetWrap'),s=$('#sheet');s.innerHTML=`<div class="sh-top" id="shTop"><div class="grab"></div>${top}</div>`+html;s.classList.remove('closing');s.style.transform='';$('.sheet-bg',w).classList.remove('closing');w.classList.remove('hidden');s.scrollTop=0;bindDrag()}
+function closeSheet(){const w=$('#sheetWrap');if(w.classList.contains('hidden'))return;const s=$('#sheet');s.classList.add('closing');$('.sheet-bg',w).classList.add('closing');setTimeout(()=>{w.classList.add('hidden');s.style.transform=''},270);if(sheetResolve){const r=sheetResolve;sheetResolve=null;r(false)}if(sheetOnClose){const f=sheetOnClose;sheetOnClose=null;f()}}
+function bindDrag(){const top=$('#shTop'),s=$('#sheet');let y0=null,dy=0;
+  top.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;y0=e.clientY;dy=0;s.classList.add('dragging');top.setPointerCapture(e.pointerId)});
+  top.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`});
+  const end=()=>{if(y0==null)return;y0=null;s.classList.remove('dragging');if(dy>110)closeSheet();else{s.style.transition='transform .35s var(--spring)';s.style.transform='';setTimeout(()=>s.style.transition='',360)}};
+  top.addEventListener('pointerup',end);top.addEventListener('pointercancel',end)}
+function confirmSheet(title,msg,ok='אישור',danger=false){return new Promise(res=>{openSheet(`<h3>${esc(title)}</h3>${msg?`<p class="msg">${esc(msg)}</p>`:'<div style="height:12px"></div>'}<button class="btn ${danger?'red':''}" data-act="confirmYes">${esc(ok)}</button><button class="btn gray" data-act="closeSheet">ביטול</button>`);sheetResolve=res})}
+const shBar=(title,right,left)=>`<div class="sh-bar">${right||'<span></span>'}<div class="sh-title">${title}</div>${left||'<span></span>'}</div>`;
+
+/* ---------- audio / voice ---------- */
+let actx=null;
+function ensureAudio(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==='suspended')actx.resume().catch(()=>{})}
+function beep(f=880,d=.15,v=.3,w=0){if(!state.settings.sound||!actx)return;try{const t=actx.currentTime+w,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function chime(){beep(880,.18,.32,0);beep(1175,.18,.32,.16);beep(1568,.45,.32,.32)}
+function vibrate(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function speak(t){if(!state.settings.voice||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=1.05;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('he'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('pointerdown',ensureAudio,{passive:true});
+let wl=null;async function wakeLock(){try{if('wakeLock'in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function releaseWake(){try{wl&&wl.release()}catch(e){}wl=null}
+
+/* ---------- theme ---------- */
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function applyTheme(){const t=state.settings.theme,dark=t==='dark'||(t==='auto'&&mq&&mq.matches);document.documentElement.dataset.theme=dark?'dark':'light';$('meta[name=theme-color]').setAttribute('content',dark?'#000000':'#f2f2f7')}
+mq&&mq.addEventListener&&mq.addEventListener('change',()=>{applyTheme();if(started)refresh()});
+
+/* ---------- PIN lock ---------- */
+async function hashPin(pin,salt){const data=new TextEncoder().encode(salt+':'+pin);if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',data);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const b of data)h=((h<<5)+h+b)>>>0;return'x'+h.toString(16)}
+const getPin=()=>{try{return JSON.parse(localStorage.getItem(PINKEY))}catch(e){return null}};
+const L={mode:null,buf:'',first:'',onDone:null,onboarding:false,fails:0,until:0};
+function ringsLogo(){return `<svg viewBox="0 0 64 64" width="60" height="60">${[[26,'--ring1',.22],[18.5,'--ring2',.38],[11,'--ring3',.12]].map(([r,c,o])=>{const C=2*Math.PI*r;return `<circle cx="32" cy="32" r="${r}" stroke="var(${c})" stroke-opacity=".22" stroke-width="6.5" fill="none"/><circle cx="32" cy="32" r="${r}" stroke="var(${c})" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*o).toFixed(1)}" transform="rotate(-90 32 32)"/>`}).join('')}</svg>`}
+function buildKeypad(){const k=$('#keypad');let h='';for(let i=1;i<=9;i++)h+=`<button data-k="${i}">${i}</button>`;h+=`<button class="k-txt" data-k="cancel" id="lockCancel">ביטול</button><button data-k="0">0</button><button class="k-txt" data-k="del">מחק</button>`;k.innerHTML=h;
+  k.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;b.dataset.k==='cancel'?lockCancel():lockKey(b.dataset.k)});$('#lockLogo').innerHTML=ringsLogo()}
+function showLock(mode,o={}){Object.assign(L,{mode,buf:'',first:'',onDone:o.onDone||null,onboarding:!!o.onboarding});$('#lock').classList.remove('hidden');const c=$('#lockCancel');c.style.visibility=mode==='unlock'?'hidden':'visible';c.textContent=o.onboarding?'דלג':'ביטול';setLockText();renderDots()}
+function hideLock(){$('#lock').classList.add('hidden')}
+function setLockText(){const nm=state.settings.name;const T={unlock:[nm?`שלום ${nm}`:'הזן קוד','הזן קוד כדי להמשיך'],verify:['הזן את הקוד הנוכחי',''],set:[L.first?'אשר את הקוד':'בחר קוד בן 4 ספרות',L.first?'הזן שוב את אותו הקוד':(L.onboarding?'הקוד ינעל את האפליקציה בכל כניסה':'')]}[L.mode]||['',''];$('#lockTitle').textContent=T[0];$('#lockSub').textContent=T[1]}
+function renderDots(){$$('#dots i').forEach((d,i)=>d.classList.toggle('f',i<L.buf.length))}
+function lockKey(k){if(Date.now()<L.until)return;if(k==='del'){L.buf=L.buf.slice(0,-1);renderDots();return}if(L.buf.length>=4)return;L.buf+=k;renderDots();vibrate(8);if(L.buf.length===4)setTimeout(lockSubmit,140)}
+function shake(msg){const d=$('#dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');vibrate([60,40,60]);L.buf='';setTimeout(()=>{renderDots();setLockText();if(msg)$('#lockSub').textContent=msg},400)}
+async function lockSubmit(){const b=L.buf;
+  if(L.mode==='unlock'||L.mode==='verify'){const p=getPin();if(!p){hideLock();if(!started)start();return}
+    if(await hashPin(b,p.salt)===p.hash){L.fails=0;const cb=L.onDone,m=L.mode;hideLock();if(m==='unlock'&&!started)start();cb&&cb()}
+    else{L.fails++;if(L.fails>=5){L.fails=0;L.until=Date.now()+30000;shake('יותר מדי ניסיונות. נסה שוב בעוד 30 שניות');setTimeout(setLockText,30000)}else shake('קוד שגוי')}}
+  else if(L.mode==='set'){if(!L.first){L.first=b;L.buf='';setLockText();renderDots()}
+    else if(L.first===b){const salt=uid();localStorage.setItem(PINKEY,JSON.stringify({salt,hash:await hashPin(b,salt)}));localStorage.setItem(ONBKEY,'1');const cb=L.onDone;hideLock();toast('הקוד נשמר');if(!started)start();cb&&cb()}
+    else{L.first='';shake('הקודים לא תואמים. נסה שוב')}}}
+function lockCancel(){const ob=L.onboarding;hideLock();if(ob){localStorage.setItem(ONBKEY,'1');if(!started)start()}}
+document.addEventListener('keydown',e=>{if($('#lock').classList.contains('hidden'))return;if(/^\d$/.test(e.key))lockKey(e.key);else if(e.key==='Backspace')lockKey('del')});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
+  if(getPin()&&state.settings.autoLock&&hiddenAt&&Date.now()-hiddenAt>60000&&$('#ivOverlay').classList.contains('hidden'))showLock('unlock');hiddenAt=0});
+
+/* ==========================================================
+   STATS
+   ========================================================== */
+const riegel=(t1,d1,d2)=>t1*Math.pow(d2/d1,1.06);
+function bestNear(d,ex){let b=null;for(const r of state.runs){if(r.id===ex||r.dist<d*.85||r.dist>d*1.2)continue;const p=r.dur/r.dist;if(!b||p<b.pace)b={pace:p,dist:r.dist,dur:r.dur,date:r.date}}return b}
+function bestTimeFor(d){let b=null;for(const r of state.runs){if(r.dist<d*.98||r.dist>d*1.1)continue;const t=r.dur*(d/r.dist);if(!b||t<b.t)b={t,date:r.date,run:r}}return b}
+function inRange(a,b){let km=0,sec=0,n=0,load=0;for(const r of state.runs)if(r.date>=a&&r.date<b){km+=r.dist;sec+=r.dur;n++;load+=r.dur/60*(r.rpe||0)}return{km,min:sec/60,sec,n,load,pace:km?sec/km:null}}
+const weekStats=(ws=weekStart(Date.now()))=>inRange(ws,ws+7*DAY);
+function acwr(){const t=dayStart(Date.now())+DAY,a=inRange(t-7*DAY,t).load,c=inRange(t-28*DAY,t).load/4;const first=state.runs.length?state.runs[state.runs.length-1].date:null;return{acute:a,chronic:c,ratio:c>0?a/c:null,days:first?(Date.now()-first)/DAY:0}}
+function zone(r){if(r==null)return{c:'var(--text2)',name:'אין מספיק נתונים',tip:'רשום ריצות עם דרגת קושי כדי לחשב את יחס העומס.'};
+  if(r<.8)return{c:'var(--yellow)',name:'מתחת לבסיס שלך',tip:'הגוף מוכן ליותר. אפשר להעלות נפח בהדרגה, עד כ-10% בשבוע.'};
+  if(r<=1.3)return{c:'var(--green)',name:'אזור אופטימלי',tip:'איזון טוב בין עומס להתאוששות. המשך לפי התוכנית ושמור על יום מנוחה מלא בשבוע.'};
+  if(r<=1.5)return{c:'var(--orange)',name:'עומס עולה',tip:'השבוע עמוס מהרגיל. העדף ריצות קלות בימים הקרובים, הקפד על שינה ושקול יום מנוחה נוסף.'};
+  return{c:'var(--red)',name:'סיכון לפציעה',tip:'קפיצה חדה בעומס. מומלץ יום או יומיים מנוחה או ריצת התאוששות קלה מאוד, ולדחות אימוני איכות.'}}
+function zbar(r,c){const p=v=>(clamp(v,0,2)/2*100).toFixed(1)+'%';return `<div class="zbar"><div class="bar"><span style="width:40%;background:var(--yellow)"></span><span style="width:25%;background:var(--green)"></span><span style="width:10%;background:var(--orange)"></span><span style="width:25%;background:var(--red)"></span></div>${r!=null?`<div class="mk" style="--c:${c};left:0" data-left="${p(r)}"></div>`:''}<div class="lb"><span style="left:40%">0.8</span><span style="left:65%">1.3</span><span style="left:75%">1.5</span></div></div>`}
+function streakWeeks(){const g=state.settings.goalKm;let w=weekStart(Date.now()),n=0;if(weekStats(w).km>=g)n++;w-=7*DAY;while(weekStats(w).km>=g&&n<300){n++;w-=7*DAY}return n}
+
+/* series for charts */
+function buckets(range){const out=[],now=Date.now();
+  if(range==='W'||range==='M'){const n=range==='W'?7:30,t0=dayStart(now)-(n-1)*DAY;for(let i=0;i<n;i++){const t=t0+i*DAY,d=new Date(t);out.push({t,end:t+DAY,label:range==='W'?d.toLocaleDateString('he-IL',{weekday:'narrow'}):((n-1-i)%7===0?String(d.getDate()):''),full:fmtDay(t)})}}
+  else if(range==='6M'){const t0=weekStart(now)-25*7*DAY;let lastM=-1;for(let i=0;i<26;i++){const t=t0+i*7*DAY,d=new Date(t),m=d.getMonth();out.push({t,end:t+7*DAY,label:m!==lastM?d.toLocaleDateString('he-IL',{month:'short'}):'',full:`שבוע של ${fmtDate(t)}`});lastM=m}}
+  else{const d=new Date();for(let i=11;i>=0;i--){const s=new Date(d.getFullYear(),d.getMonth()-i,1),e=new Date(d.getFullYear(),d.getMonth()-i+1,1);out.push({t:s.getTime(),end:e.getTime(),label:s.toLocaleDateString('he-IL',{month:'narrow'}),full:s.toLocaleDateString('he-IL',{month:'long',year:'numeric'})})}}
+  for(const b of out){b.dist=0;b.dur=0;b.load=0;b.n=0}
+  for(const r of state.runs){for(const b of out)if(r.date>=b.t&&r.date<b.end){b.dist+=r.dist;b.dur+=r.dur;b.load+=r.dur/60*(r.rpe||0);b.n++;break}}
+  return out}
+const MET={
+  distance:{name:'מרחק ריצה',short:'מרחק',unit:'ק״מ',c:'--run',ic:'run',val:b=>b.dist,fmt:v=>fmtKm(v,1),sum:true,
+    about:['מרחק הריצה הוא סך הקילומטרים שרצת בתקופה שנבחרה.','עלייה הדרגתית בנפח השבועי, עד כ-10% בשבוע, היא הדרך הבטוחה לבנות סיבולת ולהפחית סיכון לפציעה.']},
+  duration:{name:'זמן ריצה',short:'זמן',unit:'דק׳',c:'--ring2',ic:'clock',val:b=>b.dur/60,fmt:v=>fmtInt(v),sum:true,
+    about:['סך הדקות שרצת בתקופה שנבחרה.','זמן על הרגליים הוא מדד טוב לנפח, במיוחד בריצות קלות וארוכות שבהן הקצב פחות חשוב.']},
+  pace:{name:'קצב ריצה',short:'קצב',unit:'דק׳/ק״מ',c:'--ring3',ic:'bolt',val:b=>b.dist?b.dur/b.dist:null,fmt:fmtPace,line:true,
+    about:['הקצב הממוצע הוא הזמן שלוקח לך לרוץ קילומטר אחד. ככל שהמספר קטן יותר, רצת מהר יותר.','הקצב מושפע מסוג הריצה: ריצות קלות וארוכות איטיות יותר מטמפו ואינטרוולים, וזה בדיוק כמו שצריך.']},
+  load:{name:'עומס אימונים',short:'עומס',unit:'',c:'--green',ic:'gauge',val:b=>b.load,fmt:v=>fmtInt(v),sum:true,
+    about:['העומס מחושב לכל ריצה כזמן בדקות כפול דרגת הקושי (RPE).','היחס בין העומס ב-7 הימים האחרונים לממוצע השבועי ב-28 הימים האחרונים (ACWR) מראה אם אתה מעמיס מהר מדי. טווח של 0.8 עד 1.3 נחשב אופטימלי.']}
+};
+function rangeLabel(bs){const a=bs[0].t,b=bs[bs.length-1].end-1;const da=new Date(a),db=new Date(b);
+  if(da.getFullYear()!==db.getFullYear())return `${da.toLocaleDateString('he-IL',{month:'short',year:'numeric'})} – ${db.toLocaleDateString('he-IL',{month:'short',year:'numeric'})}`;
+  return `${fmtDate(a)} – ${fmtDate(b)} ${db.getFullYear()}`}
+
+/* ==========================================================
+   CHARTS (custom SVG, scrubbable)
+   ========================================================== */
+function niceMax(v){if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
+function drawChart(host,pts,o){const W=Math.max(280,Math.round(host.clientWidth||340)),H=o.h||200,pr=o.mini?0:38,pb=o.mini?0:22,pt=o.mini?2:10,w=W-pr,h=H-pb-pt,n=pts.length,bw=w/n,col=`var(${o.c})`;
+  const vals=pts.map(p=>p.v).filter(v=>v!=null&&isFinite(v)&&v>0);let lo=0,hi=niceMax(Math.max(0,...vals));
+  if(o.line&&vals.length){const mn=Math.min(...vals),mx=Math.max(...vals),pd=Math.max(10,(mx-mn)*.3);lo=Math.max(0,Math.floor((mn-pd)/15)*15);hi=Math.ceil((mx+pd)/15)*15;if(hi===lo)hi=lo+30}
+  const Y=v=>o.line?pt+(v-lo)/(hi-lo)*h:pt+h-(v-lo)/(hi-lo)*h;
+  let g='';
+  if(!o.mini){const ticks=[lo,(lo+hi)/2,hi];for(const t of ticks){const y=Y(t).toFixed(1);g+=`<line x1="0" x2="${w}" y1="${y}" y2="${y}" stroke="var(--sep)" stroke-width="1" ${t===(o.line?hi:lo)?'':'stroke-dasharray="2 3"'}/><text x="${w+6}" y="${(+y+4).toFixed(1)}" font-size="11" fill="var(--text2)">${o.tick?o.tick(t):fmtKm(t,1)}</text>`}
+    pts.forEach((p,i)=>{if(p.label)g+=`<text x="${(i*bw+bw/2).toFixed(1)}" y="${H-5}" font-size="11" fill="var(--text2)" text-anchor="middle">${esc(p.label)}</text>`})}
+  let m='';
+  if(o.line){const P=pts.map((p,i)=>p.v!=null&&p.v>0?[i*bw+bw/2,Y(p.v)]:null).filter(Boolean);
+    if(P.length>1)m+=`<path class="ln" pathLength="1" stroke-dasharray="1" d="M${P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')}" fill="none" stroke="${col}" stroke-width="${o.mini?2:2.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p,i)=>{if(p.v!=null&&p.v>0)m+=`<circle class="pt" data-i="${i}" cx="${(i*bw+bw/2).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${o.mini?2.5:3.5}" fill="${col}" stroke="var(--card)" stroke-width="${o.mini?0:1.5}"/>`})}
+  else{const bwid=Math.min(o.mini?7:26,Math.max(2,bw*.62)),rx=Math.min(3,bwid/2);pts.forEach((p,i)=>{const v=p.v||0;const hh=Math.max(v>0?2:0,(v-lo)/(hi-lo)*h);if(hh<=0)return;
+    m+=`<rect class="b${o.hiLast&&i===n-1?' on':''}" data-i="${i}" x="${(i*bw+(bw-bwid)/2).toFixed(1)}" y="${(pt+h-hh).toFixed(1)}" width="${bwid.toFixed(1)}" height="${hh.toFixed(1)}" rx="${rx}" fill="${col}" style="animation-delay:${i*(o.mini?25:14)}ms"/>`})}
+  const cur=o.mini?'':`<line id="scrubL" x1="0" x2="0" y1="${pt}" y2="${pt+h}" stroke="var(--text3)" stroke-width="1" opacity="0"/>`;
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}"><g class="${o.hiLast?'dim':''}" id="cg">${g}${cur}${m}</g>${o.mini?'':`<rect id="scrubR" x="0" y="0" width="${w}" height="${H}" fill="transparent"/>`}</svg>`;
+  if(o.mini||!o.onScrub)return;
+  const svg=host.querySelector('svg'),cg=host.querySelector('#cg'),ln=host.querySelector('#scrubL');let active=false;
+  const at=e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;let i=clamp(Math.floor(x/bw),0,n-1);if(o.line&&!(pts[i].v>0)){let best=null;pts.forEach((p,j)=>{if(p.v>0&&(best==null||Math.abs(j-i)<Math.abs(best-i)))best=j});if(best!=null)i=best}return i};
+  const set=i=>{cg.classList.toggle('dim',i!=null);$$('.b,.pt',cg).forEach(el=>el.classList.toggle('on',+el.dataset.i===i));if(i==null){ln.setAttribute('opacity',0)}else{const x=(i*bw+bw/2).toFixed(1);ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('opacity',1)}o.onScrub(i)};
+  let lastI=null;
+  svg.addEventListener('pointerdown',e=>{active=true;const i=at(e);lastI=i;set(i);vibrate(4)});
+  svg.addEventListener('pointermove',e=>{if(!active&&e.pointerType!=='mouse')return;const i=at(e);if(i!==lastI){lastI=i;set(i);if(active)vibrate(3)}});
+  const end=()=>{active=false;lastI=null;set(null)};svg.addEventListener('pointerup',end);svg.addEventListener('pointerleave',end);svg.addEventListener('pointercancel',end)}
+function sparkBars(vals,c){const mx=Math.max(...vals,0.001),n=vals.length,bw=7,gap=4,W=n*bw+(n-1)*gap,H=36;
+  return `<div class="spark"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${vals.map((v,i)=>{const h=v>0?Math.max(3,v/mx*H):3;return `<rect x="${i*(bw+gap)}" y="${(H-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="2" fill="${v>0?`var(${c})`:'var(--fill2)'}" opacity="${i===n-1||v<=0?1:.45}"/>`}).join('')}</svg></div>`}
+function sparkLine(vals,c){if(vals.filter(v=>v).length<2)return'';const host=document.createElement('div');drawChart(host,vals.map(v=>({v})),{mini:true,line:true,h:36,c});return `<div class="spark">${host.innerHTML.replace(/<svg /,'<svg width="76" preserveAspectRatio="none" ')}</div>`}
+
+/* ==========================================================
+   NAVIGATION (tabs + push stack)
+   ========================================================== */
+const TABS=[['summary','סיכום','summary'],['train','אימון','train'],['browse','עיון','browse']];
+let tab='summary';const stacks={summary:['summary'],train:['train'],browse:['browse']};const scrollMem={};
+const R={};
+const TITLES={summary:'סיכום',train:'אימון',browse:'עיון',cat:'ריצה',records:'שיאים אישיים',races:'תחרויות ויעדים',runs:'כל הריצות',predictor:'מחשבון קצבים',settings:'פרופיל והגדרות'};
+const titleOf=r=>{const[n,a]=r.split(':');return n==='metric'?MET[a].name:TITLES[n]||''};
+const cur=()=>stacks[tab][stacks[tab].length-1];
+function buildTabs(){$('#tabs').innerHTML=TABS.map(([id,l,ic])=>`<button data-act="tab" data-arg="${id}" data-tab="${id}">${icon(ic,26,id==='train'?2:1.9)}<span>${l}</span></button>`).join('')}
+function show(anim,keepY){const route=cur(),[name,arg]=route.split(':'),p=R[name](arg)||{};const pg=$('#page');
+  pg.className='page'+(anim?' '+anim:'');void pg.offsetWidth;
+  pg.innerHTML=`<div class="lt-row"><h1 class="lt">${esc(p.title||titleOf(route))}</h1>${p.lt||''}</div>${p.sub?`<div class="lt-sub">${p.sub}</div>`:''}${p.html||''}`;
+  $('#tbTitle').textContent=p.title||titleOf(route);
+  const st=stacks[tab],back=$('#tbBack');if(st.length>1){back.classList.remove('hidden');back.innerHTML=`${icon('chevR',22,2.6)}<span>${esc(titleOf(st[st.length-2]))}</span>`}else back.classList.add('hidden');
+  $('#tbActions').innerHTML=p.actions||'';
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  window.scrollTo(0,keepY!=null?keepY:anim==='pop'?(scrollMem[route]||0):0);onScroll();
+  p.after&&requestAnimationFrame(()=>p.after())}
+function push(route){scrollMem[cur()]=scrollY;stacks[tab].push(route);show('push')}
+function pop(){if(stacks[tab].length>1){stacks[tab].pop();show('pop')}}
+function switchTab(t){if(t===tab){if(stacks[t].length>1){stacks[t]=[stacks[t][0]];show('pop')}else window.scrollTo({top:0,behavior:'smooth'});return}scrollMem[cur()]=scrollY;tab=t;show('fade',scrollMem[cur()]||0)}
+function refresh(){show(null,scrollY)}
+function onScroll(){const y=scrollY,tb=$('#topbar');tb.classList.toggle('solid',y>4);tb.classList.toggle('titled',y>42)}
+window.addEventListener('scroll',onScroll,{passive:true});
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(started&&!document.activeElement.matches('input'))refresh()},250)});
+const avatarBtn=()=>{const n=(state.settings.name||'').trim();return `<button class="avatar" data-act="push" data-arg="settings" aria-label="פרופיל והגדרות">${n?esc(n[0]):icon('person',20)}</button>`};
+const plusBtn=()=>`<button class="tb-btn" data-act="addRun" aria-label="הוספת ריצה">${icon('plus',24,2.2)}</button>`;
+function seg(name,opts,val){const i=opts.findIndex(o=>o[0]===val),w=100/opts.length;return `<div class="seg" data-seg="${name}"><span class="knob" style="width:calc(${w}% - ${4/opts.length}px);right:calc(${i*w}% + 2px)"></span>${opts.map(([k,l])=>`<button class="${k===val?'on':''}" data-act="seg" data-arg="${name}:${k}">${l}</button>`).join('')}</div>`}
+function moveKnob(name,val){const s=$(`[data-seg="${name}"]`);if(!s)return;const bs=$$('button',s),i=bs.findIndex(b=>b.dataset.arg===`${name}:${val}`),w=100/bs.length;$('.knob',s).style.right=`calc(${i*w}% + 2px)`;bs.forEach((b,j)=>b.classList.toggle('on',j===i))}
+function animateIn(root=document){$$('.rings circle.p',root).forEach(c=>c.setAttribute('stroke-dashoffset',c.dataset.off));$$('.zbar .mk',root).forEach(m=>m.style.left=m.dataset.left)}
+
+/* ==========================================================
+   SUMMARY
+   ========================================================== */
+function ringsSVG(v){const R_=[[50,'--ring1'],[36,'--ring2'],[22,'--ring3']];return `<svg class="rings" viewBox="0 0 118 118">${R_.map(([r,c],i)=>{const C=2*Math.PI*r,p=clamp(v[i],0,1);return `<circle cx="59" cy="59" r="${r}" stroke="var(${c})" stroke-opacity=".2" stroke-width="12" fill="none"/><circle class="p" data-off="${(C*(1-p)).toFixed(2)}" cx="59" cy="59" r="${r}" stroke="var(${c})" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${C.toFixed(2)}" transform="rotate(-90 59 59)"/>`}).join('')}</svg>`}
+function pin({c,ic,cat,when:w,route,act,value,unit,sub,spark,delay=0}){return `<button class="pin rise" style="animation-delay:${delay}ms" data-act="${act||'push'}" data-arg="${route||''}"><div class="pin-h"><span class="pin-cat" style="color:var(${c})">${icon(ic,17,2.2)} ${cat}</span><span class="pin-when">${w||''} ${chev()}</span></div><div class="pin-b"><div><div class="pin-v">${value}${unit?`<small>${unit}</small>`:''}</div>${sub?`<div class="pin-s">${sub}</div>`:''}</div>${spark||''}</div></button>`}
+function highlights(){const H=[],now=Date.now(),ws=weekStart(now);if(state.runs.length<3)return H;
+  const cw=weekStats(ws).km,prev=[1,2,3,4].map(k=>weekStats(ws-k*7*DAY).km),avg=mean(prev);
+  if(avg>0)H.push({c:'--run',ic:'run',cat:'מרחק ריצה',route:'metric:distance',text:cw>=avg?`השבוע רצת ${fmtKm(cw,1)} ק״מ, יותר מהממוצע השבועי שלך בחודש האחרון.`:`עד עכשיו השבוע רצת ${fmtKm(cw,1)} ק״מ. בממוצע אתה רץ ${fmtKm(avg,1)} ק״מ בשבוע.`,
+    rows:[['השבוע',cw,`${fmtKm(cw,1)}`,'ק״מ',true],['ממוצע שבועי',avg,`${fmtKm(avg,1)}`,'ק״מ',false]]});
+  const t=dayStart(now)+DAY,p1=inRange(t-28*DAY,t).pace,p0=inRange(t-56*DAY,t-28*DAY).pace;
+  if(p1&&p0)H.push({c:'--ring3',ic:'bolt',cat:'קצב ריצה',route:'metric:pace',text:p1<p0-1?`ב-4 השבועות האחרונים הקצב הממוצע שלך מהיר יותר ב-${fmtDur(p0-p1)} לק״מ.`:p1>p0+1?`ב-4 השבועות האחרונים הקצב הממוצע שלך איטי יותר ב-${fmtDur(p1-p0)} לק״מ. ייתכן שרצת יותר ריצות קלות.`:'הקצב הממוצע שלך יציב לעומת החודש הקודם.',
+    rows:[['4 שבועות אחרונים',1/p1,fmtPace(p1),'/ק״מ',true],['4 השבועות שלפני',1/p0,fmtPace(p0),'/ק״מ',false]]});
+  const m30=state.runs.filter(r=>r.date>=now-30*DAY);if(m30.length){const L_=m30.reduce((a,r)=>r.dist>a.dist?r:a);const all=state.runs.filter(r=>r.date<now-30*DAY);const prevL=all.length?Math.max(...all.slice(0,40).map(r=>r.dist)):0;
+    H.push({c:'--ring2',ic:'route',cat:'ריצה ארוכה',route:'runs',text:`הריצה הארוכה שלך ב-30 הימים האחרונים הייתה ${fmtKm(L_.dist,1)} ק״מ, ב${when(L_.date)==fmtTime(L_.date)?'היום':`-${fmtDate(L_.date)}`}.`,rows:prevL?[['30 ימים אחרונים',L_.dist,fmtKm(L_.dist,1),'ק״מ',true],['הארוכה הקודמת',prevL,fmtKm(prevL,1),'ק״מ',false]]:null})}
+  return H}
+function hlCard(h,i){const mx=h.rows?Math.max(...h.rows.map(r=>r[1])):1;return `<button class="hl rise" style="animation-delay:${120+i*60}ms" data-act="push" data-arg="${h.route}"><div class="pin-h"><span class="pin-cat" style="color:var(${h.c})">${icon(h.ic,17,2.2)} ${h.cat}</span>${chev()}</div><div class="hl-t">${h.text}</div>
+  ${h.rows?h.rows.map(([l,v,vs,u,on])=>`<div class="cmp-row"><div class="cmp-v" style="color:${on?`var(${h.c})`:'var(--text2)'}">${vs}<small>${u}</small></div><div class="cmp-bar ${on?'':'g'}" style="width:${Math.max(28,v/mx*100).toFixed(1)}%;${on?`background:var(${h.c})`:''}">${l}</div></div>`).join(''):''}</button>`}
+R.summary=()=>{const S=state.settings,w=weekStats(),last=state.runs[0],A=acwr(),Z=zone(A.ratio),race=state.races.find(r=>r.raceDate>=dayStart(Date.now()));
+  if(!state.runs.length)return{title:'סיכום',lt:avatarBtn(),actions:plusBtn(),sub:esc(fmtDay(Date.now())),html:`<div class="card empty rise"><div class="ei">${icon('run',30,2.2)}</div><b>ברוך הבא${S.name?`, ${esc(S.name)}`:''}</b><div class="cap" style="font-size:15px;line-height:1.5">כאן יופיע הסיכום שלך: מגמות, שיאים ונקודות בולטות. כרגע האפליקציה עוקבת אחרי ריצה, ובהמשך יתווספו תחומים נוספים.</div><button class="btn" data-act="addRun">${icon('plus',18,2.4)} רישום הריצה הראשונה</button></div>`};
+  const days7=buckets('W'),last8=state.runs.slice(0,8).reverse();
+  const html=`<div class="sec" style="margin-top:4px"><h2>מוצמדים</h2></div>
+  <button class="pin rise" data-act="push" data-arg="metric:distance"><div class="pin-h"><span class="pin-cat" style="color:var(--ring1)">${icon('target',17,2.2)} פעילות השבוע</span>${chev()}</div>
+    <div class="rings-wrap">${ringsSVG([w.km/S.goalKm,w.min/S.goalMin,w.n/S.goalRuns])}<div class="rleg">
+    <div class="it"><div class="k">מרחק</div><div class="v" style="color:var(--ring1)">${fmtKm(w.km,1)}/${S.goalKm}<span> ק״מ</span></div></div>
+    <div class="it"><div class="k">זמן</div><div class="v" style="color:var(--ring2)">${Math.round(w.min)}/${S.goalMin}<span> דק׳</span></div></div>
+    <div class="it"><div class="k">ריצות</div><div class="v" style="color:var(--ring3)">${w.n}/${S.goalRuns}</div></div></div></div></button>
+  ${pin({c:'--run',ic:'run',cat:'מרחק ריצה',when:'7 ימים',route:'metric:distance',value:fmtKm(days7.reduce((a,b)=>a+b.dist,0),1),unit:'ק״מ',sub:'ב-7 הימים האחרונים',spark:sparkBars(days7.map(b=>b.dist),'--run'),delay:40})}
+  ${last?pin({c:'--run',ic:'run',cat:'ריצה אחרונה',when:when(last.date),act:'showRun',route:last.id,value:fmtKm(last.dist),unit:'ק״מ',sub:`${fmtDur(last.dur)} · ${fmtPace(last.dur/last.dist)}/ק״מ · ${typeName(last.type)}`,delay:80}):''}
+  ${pin({c:'--ring3',ic:'bolt',cat:'קצב ריצה',when:when(last.date),route:'metric:pace',value:`<span class="ltr">${fmtPace(last.dur/last.dist)}</span>`,unit:'דק׳/ק״מ',sub:'ריצה אחרונה',spark:sparkLine(last8.map(r=>r.dur/r.dist),'--ring3'),delay:120})}
+  <button class="pin rise" style="animation-delay:160ms" data-act="push" data-arg="metric:load"><div class="pin-h"><span class="pin-cat" style="color:${Z.c}">${icon('gauge',17,2.2)} עומס אימונים</span><span class="pin-when">7 מול 28 ימים ${chev()}</span></div>
+    <div class="pin-b"><div><div class="pin-v">${A.ratio==null?'—':A.ratio.toFixed(2)}</div><div class="pin-s" style="color:${Z.c};font-weight:600">${Z.name}</div></div></div>${zbar(A.ratio,Z.c)}</button>
+  ${race?`<button class="pin rise" style="animation-delay:200ms" data-act="push" data-arg="races"><div class="pin-h"><span class="pin-cat" style="color:var(--purple)">${icon('flag',17,2.2)} ${esc(race.name)}</span><span class="pin-when">${fmtDate(race.raceDate)} ${chev()}</span></div><div class="pin-b"><div><div class="pin-v">${Math.ceil((dayStart(race.raceDate)-dayStart(Date.now()))/DAY)}<small>ימים לזינוק</small></div><div class="pin-s">${fmtKm(race.dist)} ק״מ · שלב ${PH[phases(race).ph][0]}</div></div></div></button>`:''}
+  ${(()=>{const hs=highlights();return hs.length?`<div class="sec"><h2>נקודות בולטות</h2></div>${hs.map(hlCard).join('')}`:''})()}
+  <div class="group" style="margin-top:26px"><button class="cell link center" data-act="tab" data-arg="browse">הצגת כל הקטגוריות</button></div>`;
+  return{title:'סיכום',lt:avatarBtn(),actions:plusBtn(),sub:esc(fmtDay(Date.now())),html,after:()=>animateIn()}};
+
+/* ==========================================================
+   BROWSE + CATEGORY + METRIC
+   ========================================================== */
+const CATS=[['run','ריצה','--run','run',true],['journey','המסע לרפואה','--teal','route'],['strength','אימוני כוח','--orange','dumbbell'],['sleep','שינה','--indigo','bed'],['body','משקל ומדדי גוף','--purple','body'],['nutrition','תזונה','--green','leaf'],['heart','דופק והתאוששות','--red','heart'],['steps','צעדים','--orange','steps']];
+R.browse=()=>({title:'עיון',lt:avatarBtn(),html:`<div class="glbl" style="margin-top:4px">קטגוריות</div><div class="group">${CATS.map(([id,n,c,ic,on])=>`<button class="cell i ${on?'':'dim'}" data-act="${on?'push':'soon'}" data-arg="${on?'cat:'+id:n}"><span class="ic" style="background:var(${c})">${icon(ic,18,2.2)}</span><div class="cm"><div class="ct">${n}</div></div>${on?`<span class="cv">${state.runs.length} ריצות</span>${chev()}`:'<span class="soon">בקרוב</span>'}</button>`).join('')}</div>
+  <p class="gfoot">כל תחום חדש מתווסף לסיכום, לנקודות הבולטות ולגיבוי. רק תגיד מה להוסיף.</p>`});
+R.cat=()=>{const last=state.runs[0],w=weekStats(),A=acwr();
+  const met=(k,val,sub)=>`<button class="cell i" data-act="push" data-arg="metric:${k}"><span class="ic" style="background:var(${MET[k].c})">${icon(MET[k].ic,17,2.2)}</span><div class="cm"><div class="ct">${MET[k].name}</div>${sub?`<div class="cs">${sub}</div>`:''}</div><span class="cv r">${val}</span>${chev()}</button>`;
+  const hs=highlights().slice(0,1);
+  return{title:'ריצה',actions:plusBtn(),html:`${hs.map(hlCard).join('')}
+  <div class="glbl">נתונים</div><div class="group">
+  ${met('distance',`${fmtKm(w.km,1)} ק״מ`,'השבוע')}${met('duration',`${Math.round(w.min)} דק׳`,'השבוע')}${met('pace',last?`<span class="ltr">${fmtPace(last.dur/last.dist)}</span>`:'—','ריצה אחרונה')}${met('load',A.ratio==null?'—':A.ratio.toFixed(2),'יחס 7 ל-28 ימים')}</div>
+  <div class="group">
+    <button class="cell i" data-act="push" data-arg="records"><span class="ic" style="background:var(--yellow)">${icon('trophy',17,2.2)}</span><div class="cm"><div class="ct">שיאים אישיים</div></div>${chev()}</button>
+    <button class="cell i" data-act="push" data-arg="races"><span class="ic" style="background:var(--purple)">${icon('flag',17,2.2)}</span><div class="cm"><div class="ct">תחרויות ויעדים</div></div><span class="cv">${state.races.length||''}</span>${chev()}</button>
+    <button class="cell i" data-act="push" data-arg="runs"><span class="ic" style="background:var(--blue)">${icon('list',17,2.2)}</span><div class="cm"><div class="ct">כל הריצות</div></div><span class="cv">${state.runs.length}</span>${chev()}</button></div>`}};
+let mRange='W';
+R.metric=k=>{const M=MET[k];return{title:M.name,actions:plusBtn(),html:`${seg('range',[['W','שבוע'],['M','חודש'],['6M','6 ח׳'],['Y','שנה']],mRange)}
+  <div class="mh" id="mh"></div><div class="card" style="padding:12px 10px 8px 4px"><div class="chart" id="chart"></div></div>
+  ${k==='load'?(()=>{const A=acwr(),Z=zone(A.ratio);return `<div class="card"><div class="pin-h" style="margin:0"><span class="pin-cat" style="color:${Z.c}">${icon('gauge',17,2.2)} ${Z.name}</span><span class="r" style="font-size:22px;font-weight:700;color:${Z.c}">${A.ratio==null?'—':A.ratio.toFixed(2)}</span></div>${zbar(A.ratio,Z.c)}<div class="about" style="margin-top:8px">${Z.tip}${A.ratio!=null&&A.days<21?'<div class="cap" style="margin-top:6px">המדד מתייצב אחרי 3–4 שבועות של רישום רציף.</div>':''}</div></div>`})():''}
+  <div class="glbl">אודות ${M.name}</div><div class="card about">${M.about.map(p=>`<p>${p}</p>`).join('')}</div>
+  <div class="group"><button class="cell link" data-act="push" data-arg="runs">הצגת כל הנתונים</button><button class="cell link" data-act="addRun">הוספת נתונים</button></div>`,
+  after:()=>{animateIn();drawMetric(k)}}};
+function drawMetric(k){const M=MET[k],bs=buckets(mRange),pts=bs.map(b=>({v:M.val(b),label:b.label}));
+  const tot={dist:0,dur:0,load:0,n:0};bs.forEach(b=>{tot.dist+=b.dist;tot.dur+=b.dur;tot.load+=b.load;tot.n+=b.n});
+  const head=i=>{const el=$('#mh');if(!el)return;if(i==null){const v=M.val(tot);el.innerHTML=`<div class="mh-k">${M.sum?'סה״כ':'ממוצע'}</div><div class="mh-v">${v==null?'—':`<span class="ltr">${M.fmt(v)}</span>`}<small>${M.unit}</small></div><div class="mh-d">${rangeLabel(bs)}</div>`}
+    else{const b=bs[i],v=M.val(b);el.innerHTML=`<div class="mh-k">${b.n?`${b.n} ${b.n===1?'ריצה':'ריצות'}`:'אין ריצות'}</div><div class="mh-v">${v==null||v===0&&!b.n?'—':`<span class="ltr">${M.fmt(v)}</span>`}<small>${M.unit}</small></div><div class="mh-d">${b.full}</div>`}};
+  head(null);const host=$('#chart');if(!host)return;
+  if(!pts.some(p=>p.v)){host.innerHTML='<div class="cap" style="text-align:center;padding:70px 0">אין נתונים בתקופה הזו</div>';return}
+  drawChart(host,pts,{c:M.c,line:!!M.line,h:210,tick:M.line?(v=>fmtPace(v)):(v=>fmtKm(v,1)),onScrub:head})}
+
+/* records */
+R.records=()=>{const D=[[1,'1 ק״מ'],[3,'3 ק״מ'],[5,'5 ק״מ'],[10,'10 ק״מ'],[21.0975,'חצי מרתון'],[42.195,'מרתון']];
+  const longest=state.runs.reduce((a,r)=>!a||r.dist>a.dist?r:a,null),fast=state.runs.filter(r=>r.dist>=3).reduce((a,r)=>!a||r.dur/r.dist<a.dur/a.dist?r:a,null);
+  let bw=null;{const seen=new Set();for(const r of state.runs){const w=weekStart(r.date);if(seen.has(w))continue;seen.add(w);const s=weekStats(w);if(!bw||s.km>bw.km)bw={km:s.km,w}}}
+  return{title:'שיאים אישיים',html:`<div class="glbl" style="margin-top:4px">זמנים מהירים לפי מרחק</div><div class="group">${D.map(([d,l])=>{const b=bestTimeFor(d);return `<button class="cell" ${b?`data-act="showRun" data-arg="${b.run.id}"`:''}><div class="cm"><div class="ct">${l}</div>${b?`<div class="cs">${fmtDate(b.date)} · ${fmtPace(b.t/d)}/ק״מ</div>`:''}</div><span class="cv r ltr" style="color:${b?'var(--text)':'var(--text3)'};font-weight:600">${b?fmtDur(b.t):'—'}</span>${b?chev():''}</button>`}).join('')}</div>
+  <p class="gfoot">מחושב מריצות באורך קרוב למרחק (עד 10% יותר), לפי הקצב הממוצע שלהן.</p>
+  <div class="glbl">עוד שיאים</div><div class="group">
+   <div class="cell"><div class="cm"><div class="ct">הריצה הארוכה ביותר</div>${longest?`<div class="cs">${fmtDate(longest.date)}</div>`:''}</div><span class="cv r">${longest?fmtKm(longest.dist,1)+' ק״מ':'—'}</span></div>
+   <div class="cell"><div class="cm"><div class="ct">הקצב המהיר ביותר (3 ק״מ ומעלה)</div>${fast?`<div class="cs">${fmtDate(fast.date)} · ${fmtKm(fast.dist)} ק״מ</div>`:''}</div><span class="cv r ltr">${fast?fmtPace(fast.dur/fast.dist):'—'}</span></div>
+   <div class="cell"><div class="cm"><div class="ct">השבוע עם הכי הרבה ק״מ</div>${bw?`<div class="cs">שבוע של ${fmtDate(bw.w)}</div>`:''}</div><span class="cv r">${bw?fmtKm(bw.km,1)+' ק״מ':'—'}</span></div>
+   <div class="cell"><div class="cm"><div class="ct">רצף שבועות ביעד</div><div class="cs">יעד: ${state.settings.goalKm} ק״מ בשבוע</div></div><span class="cv r">${streakWeeks()}</span></div></div>`}};
+
+/* races */
+function phases(g){const d=g.dist||10,tw=d>=40?3:d>=20?2:1,sw=d>=40?6:d>=20?5:4,race=dayStart(g.raceDate),taperS=race-tw*7*DAY,sharpS=taperS-sw*7*DAY,start=Math.min(dayStart(g.created||Date.now()),race-DAY),total=race-start,now=Date.now();
+  return{race,taperS,sharpS,total,base:Math.max(0,sharpS-start),sharp:Math.max(0,taperS-Math.max(start,sharpS)),taper:race-Math.max(start,taperS),ph:now>=race+DAY?'done':now>=taperS?'taper':now>=sharpS?'sharp':'base',pos:clamp((now-start)/total,0,1)}}
+const PH={base:['בסיס','var(--teal)','בנה נפח אירובי: רוב הריצות בקצב שיחה קל, ריצה ארוכה אחת בשבוע, והעלאת ק״מ הדרגתית.'],sharp:['חידוד','var(--orange)','אימוני איכות: טמפו ואינטרוולים פעם או פעמיים בשבוע, וחלק מהריצה הארוכה בקצב היעד.'],taper:['טייפר','var(--green)','הורד נפח ב-30 עד 50 אחוז ושמור על מעט עצימות קצרה. שינה, תזונה ומנוחה.'],done:['הושלם','var(--purple)','התחרות מאחוריך, כל הכבוד! קח כמה ימי התאוששות לפני היעד הבא.']};
+function raceCard(g,i){const P=phases(g),days=Math.ceil((P.race-dayStart(Date.now()))/DAY),pr=PH[P.ph],pct=x=>(x/P.total*100).toFixed(2)+'%';
+  const pred=state.predictor&&state.predictor.dist>0?riegel(state.predictor.dur,state.predictor.dist,g.dist):null;
+  return `<div class="card rise" style="animation-delay:${i*60}ms"><div class="pin-h"><span class="pin-cat" style="color:var(--purple)">${icon('flag',17,2.2)} ${esc(g.name)}</span><button class="tb-btn" style="color:var(--red);padding:0" data-act="delRace" data-arg="${g.id}">מחיקה</button></div>
+  <div class="cap" style="margin:-4px 0 10px">${fmtDateLong(g.raceDate)}</div>
+  ${days>=0?`<div class="cd"><b>${days}</b><span class="cap" style="font-size:15px">${days===1?'יום':'ימים'} לזינוק${days>=7?` · ${Math.floor(days/7)} שבועות`:''}</span></div>`:''}
+  <div style="font-size:15px;margin-top:8px">${fmtKm(g.dist)} ק״מ${g.target?` · יעד <b class="r">${fmtDur(g.target)}</b> · <span class="ltr">${fmtPace(g.target/g.dist)}</span>/ק״מ`:''}</div>
+  ${pred?`<div class="cap" style="margin-top:6px;font-size:14px">חיזוי לפי הכושר הנוכחי: <b class="r" style="color:var(--text)">${fmtDur(pred)}</b> ${g.target?(pred<=g.target?'<span class="tag g">על המסלול</span>':`<span class="tag o">חסרות ${fmtDur(pred-g.target)}</span>`):''}</div>`:''}
+  <div class="tl"><div class="bar">${P.base>0?`<span style="width:${pct(P.base)};background:var(--teal)"></span>`:''}${P.sharp>0?`<span style="width:${pct(P.sharp)};background:var(--orange)"></span>`:''}<span style="width:${pct(P.taper)};background:var(--green)"></span></div><div class="mk" style="right:${(P.pos*100).toFixed(1)}%"></div></div>
+  <div class="tl-leg"><span>${P.base>0?'בסיס':''}</span><span>חידוד · ${fmtDate(P.sharpS)}</span><span>טייפר · ${fmtDate(P.taperS)}</span><span>🏁</span></div>
+  <div class="phase" style="background:color-mix(in srgb, ${pr[1]} 14%, transparent)"><b style="color:${pr[1]}">שלב נוכחי: ${pr[0]}</b><br>${pr[2]}</div></div>`}
+R.races=()=>({title:'תחרויות ויעדים',actions:`<button class="tb-btn" data-act="addRace" aria-label="תחרות חדשה">${icon('plus',24,2.2)}</button>`,html:state.races.length?state.races.map(raceCard).join(''):`<div class="card empty"><div class="ei" style="background:var(--purple)">${icon('flag',28,2)}</div><b>אין עדיין תחרות</b><div class="cap" style="font-size:15px">הגדר תחרות כדי לקבל ספירה לאחור, שלבי הכנה וחיזוי זמן.</div><button class="btn" data-act="addRace">תחרות חדשה</button></div>`});
+
+/* all runs */
+let hf='all';
+function runRow(r){return `<button class="cell i" data-act="showRun" data-arg="${r.id}"><span class="ic" style="background:var(--run);border-radius:50%">${icon('run',17,2.2)}</span><div class="cm"><div class="ct"><b class="r">${fmtKm(r.dist)}</b> ק״מ · ${typeName(r.type)}</div><div class="cs">${fmtDur(r.dur)} · <span class="ltr">${fmtPace(r.dur/r.dist)}</span>/ק״מ${r.note?' · '+esc(r.note):''}</div></div><span class="cv" style="font-size:14px">${fmtDate(r.date)}</span>${chev()}</button>`}
+R.runs=()=>{const runs=state.runs.filter(r=>hf==='all'||r.type===hf);let g='',lm='';for(const r of runs){const m=new Date(r.date).toLocaleDateString('he-IL',{month:'long',year:'numeric'});if(m!==lm){if(lm)g+='</div>';g+=`<div class="glbl">${m}</div><div class="group">`;lm=m}g+=runRow(r)}if(lm)g+='</div>';
+  return{title:'כל הריצות',actions:plusBtn(),html:`<div class="chips" style="margin-top:2px">${[['all','הכל'],...RUN_TYPES].map(([k,l])=>`<button class="chip ${hf===k?'on':''}" data-act="hf" data-arg="${k}">${l}</button>`).join('')}</div>${g||'<div class="card cap" style="text-align:center;margin-top:16px">אין ריצות להצגה</div>'}`}};
+
+/* run detail */
+function showRun(id){const r=state.runs.find(x=>x.id===id);if(!r)return;const b=bestNear(r.dist,r.id),isBest=!b||r.dur/r.dist<=b.pace;
+  openSheet(`<div class="wo-head"><div class="wo-ic">${icon('run',26,2.2)}</div><div><div style="font-size:20px;font-weight:700">ריצה ${typeName(r.type)}</div><div class="cap" style="font-size:14px">${fmtDateLong(r.date)} · ${fmtTime(r.date)}</div></div></div>
+  <div class="wo-grid"><div><div class="k">מרחק</div><div class="v" style="color:var(--run)">${fmtKm(r.dist)}<small>ק״מ</small></div></div><div><div class="k">זמן</div><div class="v ltr" style="color:var(--ring2);text-align:right">${fmtDur(r.dur)}</div></div>
+  <div><div class="k">קצב ממוצע</div><div class="v" style="color:var(--ring3)"><span class="ltr">${fmtPace(r.dur/r.dist)}</span><small>/ק״מ</small></div></div><div><div class="k">מאמץ</div><div class="v" style="color:${rpeColor(r.rpe)}">${r.rpe}<small>${RPE_TXT[r.rpe]}</small></div></div></div>
+  <div class="group"><div class="cell"><div class="cm">עומס (דקות × RPE)</div><span class="cv r">${fmtInt(r.dur/60*r.rpe)}</span></div><div class="cell"><div class="cm">מול ריצות דומות</div><span class="cv">${isBest?'🏆 הכי מהירה':`השיא: ${fmtPace(b.pace)}`}</span></div>${r.note?`<div class="cell"><div class="cm">הערה</div><span class="cv">${esc(r.note)}</span></div>`:''}</div>
+  <div class="group"><button class="cell danger center" data-act="delRun" data-arg="${r.id}">מחיקת הריצה</button></div>`,shBar('',`<button class="sh-btn b" data-act="closeSheet">סגור</button>`))}
+
+/* ==========================================================
+   ADD RUN (Apple "Add Data" sheet)
+   ========================================================== */
+const RPE_TXT=['','קל מאוד','קל','קל-בינוני','בינוני','בינוני-מאתגר','מאתגר','קשה','קשה מאוד','כמעט מקסימלי','מקסימלי'];
+const rpeColor=n=>`hsl(${Math.round(140-(n-1)*15.5)} 75% 47%)`;
+const rf={dist:'',h:'',m:'',s:'',type:'easy',date:'',time:'',note:'',rpe:0};
+function resetRf(){const d=new Date();Object.assign(rf,{dist:'',h:'',m:'',s:'',type:'easy',date:todayStr(),time:`${pad(d.getHours())}:${pad(d.getMinutes())}`,note:'',rpe:0})}
+function openAddRun(prefill){if(!prefill)resetRf();else Object.assign(rf,prefill);
+  openSheet(`<div class="add-hero"><div class="k">קצב ממוצע</div><div class="v" id="aPace">--:--</div><div class="s" id="aPr">הזן מרחק וזמן</div></div>
+  <div class="group">
+    <div class="cell"><div class="cm">מרחק</div><input class="cin" id="aDist" data-rf="dist" inputmode="decimal" placeholder="ק״מ" value="${esc(rf.dist)}"></div>
+    <div class="cell"><div class="cm">משך</div><div class="dur"><input data-rf="h" inputmode="numeric" placeholder="ש" value="${esc(rf.h)}" aria-label="שעות"><span>:</span><input data-rf="m" inputmode="numeric" placeholder="דק" value="${esc(rf.m)}" aria-label="דקות"><span>:</span><input data-rf="s" inputmode="numeric" placeholder="שנ" value="${esc(rf.s)}" aria-label="שניות"></div></div>
+    <div class="cell"><div class="cm">תאריך</div><input class="cin" type="date" data-rf="date" value="${rf.date}" max="${todayStr()}"></div>
+    <div class="cell"><div class="cm">שעה</div><input class="cin" type="time" data-rf="time" value="${rf.time}"></div></div>
+  <div class="chips" style="margin:2px 4px 0">${[3,5,10,21.1].map(k=>`<button class="chip" data-act="rfDist" data-arg="${k}">${k} ק״מ</button>`).join('')}</div>
+  <div class="glbl">סוג ריצה</div><div class="chips" style="margin:0 4px">${RUN_TYPES.map(([k,l])=>`<button class="chip ${rf.type===k?'on':''}" data-act="rfType" data-arg="${k}">${l}</button>`).join('')}</div>
+  <div class="glbl">דרגת קושי (RPE)</div><div class="card"><div class="rpe">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="${n===rf.rpe?'on':''}" style="--c:${rpeColor(n)}" data-act="rfRpe" data-arg="${n}">${n}</button>`).join('')}</div><div class="rpe-t" id="rpeT">${rf.rpe?`${rf.rpe} · ${RPE_TXT[rf.rpe]}`:'1 קל מאוד · 10 מאמץ מרבי'}</div></div>
+  <div class="group"><div class="cell"><div class="cm">הערה</div><input class="cin rtl" style="width:65%" data-rf="note" maxlength="140" placeholder="רשות" value="${esc(rf.note)}"></div></div>`,
+  shBar('ריצה',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" id="aSave" data-act="saveRun" disabled>הוספה</button>`));
+  updAdd();if(!prefill)setTimeout(()=>{const i=$('#aDist');i&&i.focus()},450)}
+const rfDur=()=>(parseInt(rf.h)||0)*3600+(parseInt(rf.m)||0)*60+(parseInt(rf.s)||0);
+function updAdd(){const pv=$('#aPace');if(!pv)return;const d=num(rf.dist),t=rfDur(),pr=$('#aPr');const ok=d>0&&t>0;
+  $('#aSave').disabled=!(ok&&rf.rpe);
+  if(!ok){pv.textContent='--:--';pr.textContent='הזן מרחק וזמן';pr.className='s';return}
+  const p=t/d;pv.textContent=fmtPace(p);const b=bestNear(d);
+  if(!b){pr.textContent='הריצה הראשונה במרחק הזה';pr.className='s'}
+  else if(p<b.pace){pr.textContent=`שיא אישי חדש! מהיר ב-${fmtDur(b.pace-p)} לק״מ`;pr.className='s pr'}
+  else{pr.textContent=`השיא שלך במרחק הזה: ${fmtPace(b.pace)}/ק״מ`;pr.className='s'}
+  if(!rf.rpe)pr.textContent+=' · בחר דרגת קושי'}
+
+/* ==========================================================
+   TRAIN: intervals + predictor
+   ========================================================== */
+const IV_TPL=[
+  {id:'6x400',name:'6×400 מ׳',desc:'מנוחה 90 שניות',reps:6,workM:400,rest:90},
+  {id:'8x200',name:'8×200 מ׳',desc:'מנוחה 60 שניות',reps:8,workM:200,rest:60},
+  {id:'5x1k',name:'5×1000 מ׳',desc:'מנוחה 2 דקות',reps:5,workM:1000,rest:120},
+  {id:'pyr',name:'פירמידה',desc:'1-2-3-2-1 דקות, מנוחה חצי מהזמן',pyr:[60,120,180,120,60],restRatio:.5},
+  {id:'1on1',name:'10×1 דקה',desc:'דקה מהיר, דקה קל',reps:10,work:60,rest:60},
+  {id:'custom',name:'מותאם אישית',desc:'חזרות, זמן ומנוחה לבחירתך'}];
+let ivSel='6x400',ivWarm=true;const ivc={reps:'6',work:'60',rest:'90'};
+R.train=()=>{const last=state.runs.slice(0,3);return{title:'אימון',lt:avatarBtn(),html:`
+  <button class="hero-btn rise" data-act="addRun"><span class="hi">${icon('plus',28,2.4)}</span><div><b>רישום ריצה</b><span>מרחק, זמן ודרגת קושי</span></div></button>
+  <div class="glbl">אינטרוולים</div><div class="group">${IV_TPL.map(t=>`<button class="cell i" data-act="ivOpen" data-arg="${t.id}"><span class="ic" style="background:var(--ring1);border-radius:50%">${icon('train',17,2.2)}</span><div class="cm"><div class="ct">${t.name}</div><div class="cs">${t.desc}</div></div>${chev()}</button>`).join('')}</div>
+  <p class="gfoot">טיימר במסך מלא עם צלילים והכרזה קולית בכל מעבר בין ריצה מהירה למנוחה.</p>
+  <div class="glbl">כלים</div><div class="group"><button class="cell i" data-act="push" data-arg="predictor"><span class="ic" style="background:var(--teal)">${icon('calc',17,2.2)}</span><div class="cm"><div class="ct">מחשבון קצבים וחיזוי תוצאות</div><div class="cs">Riegel · קצבי אימון אישיים</div></div>${chev()}</button></div>
+  ${last.length?`<div class="glbl">אחרונות</div><div class="group">${last.map(runRow).join('')}</div>`:''}`}};
+function ivPaces(){const P=state.predictor;if(P&&P.dist>0&&P.dur>0)return{p3:riegel(P.dur,P.dist,3)/3,p5:riegel(P.dur,P.dist,5)/5,known:true};const r=state.runs.find(x=>x.dist>=2);if(r)return{p3:riegel(r.dur,r.dist,3)/3,p5:riegel(r.dur,r.dist,5)/5,known:true};return{p3:290,p5:300,known:false}}
+function ivReps(){const t=IV_TPL.find(x=>x.id===ivSel),P=ivPaces();let reps=[],pace=null;
+  if(t.id==='custom'){const n=clamp(parseInt(ivc.reps)||1,1,50),w=clamp(parseInt(ivc.work)||60,5,3600),r=clamp(parseInt(ivc.rest)||0,0,3600);for(let i=0;i<n;i++)reps.push([w,r])}
+  else if(t.pyr)reps=t.pyr.map(w=>[w,Math.max(60,Math.round(w*t.restRatio))]);
+  else if(t.workM){pace=t.workM<=400?P.p3:P.p5;const w=Math.round(pace*t.workM/1000);for(let i=0;i<t.reps;i++)reps.push([w,t.rest])}
+  else for(let i=0;i<t.reps;i++)reps.push([t.work,t.rest]);return{t,reps,pace,known:P.known}}
+function buildIvSteps(){const{reps}=ivReps(),s=[];if(ivWarm)s.push({type:'warm',dur:300,label:'חימום',say:'חימום. ריצה קלה'});
+  reps.forEach(([w,r],i)=>{s.push({type:'work',dur:w,label:'מהיר',rep:i+1,of:reps.length,say:`חזרה ${i+1}. מהיר!`});if(r>0&&i<reps.length-1)s.push({type:'rest',dur:r,label:'מנוחה',rep:i+1,of:reps.length,say:'מנוחה. האט'})});
+  if(ivWarm)s.push({type:'cool',dur:300,label:'שחרור',say:'שחרור. ריצה קלה'});return s}
+function ivOpen(id){ivSel=id;const t=IV_TPL.find(x=>x.id===id);
+  openSheet(`<h3>${t.name}</h3><p class="msg" style="margin-bottom:14px">${t.desc}</p>
+  ${id==='custom'?`<div class="card"><div class="grid3"><div><span class="lbl">חזרות</span><input class="big-in" inputmode="numeric" data-ivc="reps" value="${esc(ivc.reps)}"></div><div><span class="lbl">מהיר (שנ׳)</span><input class="big-in" inputmode="numeric" data-ivc="work" value="${esc(ivc.work)}"></div><div><span class="lbl">מנוחה (שנ׳)</span><input class="big-in" inputmode="numeric" data-ivc="rest" value="${esc(ivc.rest)}"></div></div></div>`:''}
+  <div class="card" id="ivSum"></div>
+  <div class="group"><div class="cell"><div class="cm">חימום ושחרור (5 דקות כל אחד)</div><label class="sw"><input type="checkbox" id="ivWarm" ${ivWarm?'checked':''}><span></span></label></div></div>
+  <button class="btn" data-act="ivStart" style="background:var(--ring1)">${icon('play',18)} התחל</button>`,shBar('',`<button class="sh-btn" data-act="closeSheet">סגור</button>`));updateIvSum()}
+function updateIvSum(){const el=$('#ivSum');if(!el)return;const{t,reps,pace,known}=ivReps(),total=buildIvSteps().reduce((a,s)=>a+s.dur,0);
+  el.innerHTML=`<div class="wo-grid" style="margin:0;grid-template-columns:1fr 1fr 1fr"><div><div class="k">חזרות</div><div class="v">${reps.length}</div></div><div><div class="k">משך כולל</div><div class="v ltr" style="text-align:right">${fmtDur(total)}</div></div><div><div class="k">${pace?`לכל ${t.workM} מ׳`:'חזרה מהירה'}</div><div class="v ltr" style="text-align:right;color:var(--ring1)">${fmtDur(reps[0][0])}</div></div></div>`+
+  (pace?`<div class="cap" style="margin-top:10px;text-align:center">קצב יעד <b class="ltr">${fmtPace(pace)}</b> לק״מ${known?', לפי הכושר שלך':'. ברירת מחדל: הזן תוצאה במחשבון הקצבים לקצב אישי'}</div>`:'')}
+const IV={steps:[],i:0,end:0,paused:false,left:0,timer:null,lastSec:-1,name:'',startTs:0,pausedMs:0,pauseAt:0,elapsed:0};const ARC=552.92;
+function ivStart(){closeSheet();ensureAudio();const{t}=ivReps();IV.steps=buildIvSteps();IV.name=t.id==='custom'?`${ivc.reps}×${ivc.work} שנ׳`:t.name;IV.startTs=Date.now();IV.pausedMs=0;IV.paused=false;
+  $('#ivName').textContent=IV.name;$('#ivX').innerHTML=icon('x',19,2.4);$('#ivOverlay').classList.remove('hidden');ivCtrl();wakeLock();ivEnter(0);clearInterval(IV.timer);IV.timer=setInterval(ivTick,200)}
+function ivCtrl(){$('#ivCtrl').innerHTML=`<button data-act="ivPause" aria-label="השהה">${icon(IV.paused?'play':'pause',30)}</button><button data-act="ivSkip" aria-label="דלג">${icon('skip',28)}</button>`}
+function ivEnter(i){IV.i=i;if(i>=IV.steps.length)return ivDone();const s=IV.steps[i];IV.end=Date.now()+s.dur*1000;IV.lastSec=-1;
+  $('#ivOverlay').className='iv ph-'+s.type;$('#ivPhase').textContent=s.label;$('#ivRep').textContent=s.rep?`חזרה ${s.rep} מתוך ${s.of}`:'';
+  const n=IV.steps[i+1];$('#ivNext').textContent=n?`הבא: ${n.label} · ${fmtDur(n.dur)}`:'הבא: סיום';
+  if(s.type==='work'){beep(1046,.12,.4);beep(1046,.12,.4,.18);beep(1318,.35,.4,.36);vibrate([300,100,300])}else{beep(660,.25,.35);beep(523,.45,.35,.28);vibrate(500)}
+  setTimeout(()=>speak(s.say),750);ivTick()}
+function ivTick(){if(IV.paused)return;const s=IV.steps[IV.i];if(!s)return;const ms=IV.end-Date.now(),left=Math.max(0,Math.ceil(ms/1000));
+  $('#ivTime').textContent=fmtDur(left);$('#ivArc').setAttribute('stroke-dashoffset',String(ARC*(1-clamp(ms/(s.dur*1000),0,1))));
+  let rem=left;for(let k=IV.i+1;k<IV.steps.length;k++)rem+=IV.steps[k].dur;$('#ivTotal').textContent='נותר: '+fmtDur(rem);
+  if(left<=3&&left>0&&left!==IV.lastSec){IV.lastSec=left;beep(880,.09,.3)}if(ms<=0)ivEnter(IV.i+1)}
+function ivDone(){clearInterval(IV.timer);IV.timer=null;IV.elapsed=Math.round((Date.now()-IV.startTs-IV.pausedMs)/1000);
+  $('#ivOverlay').className='iv ph-done';$('#ivPhase').textContent='כל הכבוד!';$('#ivRep').textContent='האימון הושלם';$('#ivTime').textContent=fmtDur(IV.elapsed);$('#ivArc').setAttribute('stroke-dashoffset','0');$('#ivNext').textContent=IV.name;$('#ivTotal').textContent='';
+  $('#ivCtrl').innerHTML=`<button class="wide" data-act="ivLog">שמור כריצה</button><button class="wide" data-act="ivClose">סגור</button>`;chime();vibrate([200,100,200,100,600]);speak('כל הכבוד! האימון הסתיים');releaseWake()}
+function ivClose(){clearInterval(IV.timer);IV.timer=null;IV.steps=[];$('#ivOverlay').classList.add('hidden');releaseWake();try{speechSynthesis.cancel()}catch(e){}}
+
+const pd={dist:'',h:'',m:'',s:''};let pdInit=false,pdSaveT=null;
+R.predictor=()=>{if(!pdInit){pdInit=true;const P=state.predictor;if(P&&P.dist>0){pd.dist=fmtKm(P.dist);pd.h=P.dur>=3600?String(Math.floor(P.dur/3600)):'';pd.m=String(Math.floor(P.dur%3600/60));pd.s=String(Math.round(P.dur%60))}}
+  return{title:'מחשבון קצבים',html:`<div class="glbl" style="margin-top:2px">תוצאה אחרונה</div><div class="group">
+    <div class="cell"><div class="cm">מרחק</div><input class="cin" data-pd="dist" inputmode="decimal" placeholder="ק״מ" value="${esc(pd.dist)}"></div>
+    <div class="cell"><div class="cm">זמן</div><div class="dur"><input data-pd="h" inputmode="numeric" placeholder="ש" value="${esc(pd.h)}"><span>:</span><input data-pd="m" inputmode="numeric" placeholder="דק" value="${esc(pd.m)}"><span>:</span><input data-pd="s" inputmode="numeric" placeholder="שנ" value="${esc(pd.s)}"></div></div>
+    <button class="cell link" data-act="pdLast">מילוי מהריצה האחרונה</button></div>
+    <div id="predOut"></div>`,after:updatePred}};
+function updatePred(){const out=$('#predOut');if(!out)return;const d=num(pd.dist),t=(parseInt(pd.h)||0)*3600+(parseInt(pd.m)||0)*60+(parseInt(pd.s)||0);
+  if(!(d>0&&t>0)){out.innerHTML='<p class="gfoot" style="margin-top:8px">הזן מרחק וזמן של ריצה במאמץ מלא כדי לקבל חיזוי וקצבי אימון.</p>';return}
+  if(d<.4||d>100){out.innerHTML='<p class="gfoot" style="margin-top:8px">הזן מרחק בין 0.4 ל-100 ק״מ.</p>';return}
+  clearTimeout(pdSaveT);pdSaveT=setTimeout(()=>{state.predictor={dist:d,dur:t};save()},800);
+  const p=k=>riegel(t,d,k)/k,p3=p(3),p5=p(5),p10=p(10),pH=p(21.0975),pM=p(42.195);
+  const races=[[3,'3 ק״מ'],[5,'5 ק״מ'],[10,'10 ק״מ'],[21.0975,'חצי מרתון'],[42.195,'מרתון']];
+  const zones=[['var(--green)','קל / ארוכה',p5*1.2,p5*1.32,'קצב שיחה · RPE 3–4'],['var(--teal)','קצב מרתון',pM,pM,'RPE 5–6'],['var(--orange)','טמפו (סף)',p10+3,pH,'נוח-קשה · RPE 7'],['var(--ring1)','אינטרוולים',p3,p5,`400 מ׳ ב-${fmtDur(p3*.4)} · RPE 8–9`]];
+  out.innerHTML=`<div class="glbl">חיזוי תוצאות</div><div class="card" style="padding:4px 16px"><table class="tbl">${races.map(([k,l])=>`<tr><td style="${k===5||k===10?'font-weight:700':''}">${l}</td><td class="n">${fmtDur(riegel(t,d,k))}</td><td class="m">${fmtPace(p(k))}</td></tr>`).join('')}</table></div>
+  <p class="gfoot">נוסחת Riegel: T₂ = T₁ × (D₂/D₁)^1.06. מדויקת יותר למרחקים קרובים לתוצאה שהזנת ובהנחה שהתאמנת למרחק היעד.</p>
+  <div class="glbl">קצבי אימון מומלצים · דק׳ לק״מ</div><div class="card" style="padding:4px 16px"><table class="tbl">${zones.map(([c,n,a,b,h])=>`<tr><td><span class="dot" style="background:${c}"></span><b>${n}</b><div class="cap" style="margin-inline-start:17px">${h}</div></td><td class="n">${fmtPace(a)}${Math.abs(b-a)>2?`–${fmtPace(b)}`:''}</td></tr>`).join('')}</table></div>`}
+
+/* ==========================================================
+   SETTINGS + BACKUP + ENCRYPTED GIST SYNC
+   ========================================================== */
+const getSync=()=>{try{return{token:'',id:'',pass:'',auto:false,last:0,...JSON.parse(localStorage.getItem(SYNCKEY)||'{}')}}catch(e){return{token:'',id:'',pass:'',auto:false,last:0}}};
+const setSync=s=>localStorage.setItem(SYNCKEY,JSON.stringify(s));
+const sc=(ic,c,label,right)=>`<div class="cell i"><span class="ic" style="background:${c}">${icon(ic,17,2.2)}</span><div class="cm">${label}</div>${right}</div>`;
+const swH=(k,on)=>`<label class="sw"><input type="checkbox" data-set="${k}" ${on?'checked':''}><span></span></label>`;
+R.settings=()=>{const S=state.settings,pin=!!getPin(),sy=getSync();
+  return{title:'פרופיל והגדרות',html:`<div class="card" style="display:flex;align-items:center;gap:14px"><div class="avatar" style="width:56px;height:56px;font-size:24px">${S.name?esc(S.name[0]):icon('person',28)}</div><div class="cm"><input class="cin rtl" style="width:100%;text-align:right;font-size:22px;font-weight:700" data-name="1" value="${esc(S.name)}" placeholder="השם שלך" maxlength="30"><div class="cap">Pulse · גרסה ${APP_VER}</div></div></div>
+  <div class="glbl">מראה</div><div class="card" style="padding:10px">${seg('theme',[['auto','אוטומטי'],['light','בהיר'],['dark','כהה']],S.theme)}</div>
+  <div class="glbl">יעדים שבועיים</div><div class="group">
+    ${sc('target','var(--ring1)','מרחק (ק״מ)',`<input class="cin" style="width:70px" inputmode="numeric" data-goal="goalKm" value="${S.goalKm}">`)}
+    ${sc('clock','var(--ring2)','זמן (דקות)',`<input class="cin" style="width:70px" inputmode="numeric" data-goal="goalMin" value="${S.goalMin}">`)}
+    ${sc('run','var(--ring3)','מספר ריצות',`<input class="cin" style="width:70px" inputmode="numeric" data-goal="goalRuns" value="${S.goalRuns}">`)}</div>
+  <div class="glbl">צלילים</div><div class="group">${sc('bell','var(--red)','צלילי התראה',swH('sound',S.sound))}${sc('bell','var(--indigo)','הכרזה קולית בעברית',swH('voice',S.voice))}<button class="cell link" data-act="testSound">בדיקת צליל וקול</button></div>
+  <div class="glbl">אבטחה</div><div class="group">${sc('lock','#8e8e93','קוד כניסה',`<span class="cv">${pin?'פעיל':'כבוי'}</span>`)}
+    ${pin?`${sc('moon','var(--indigo)','נעילה כשהאפליקציה ברקע',swH('autoLock',S.autoLock))}<button class="cell link" data-act="pinChange">שינוי קוד</button><button class="cell link" data-act="lockNow">נעילה עכשיו</button><button class="cell danger" data-act="pinOff">ביטול קוד</button>`:`<button class="cell link" data-act="pinSet">הגדרת קוד</button>`}</div>
+  <p class="gfoot">הנתונים נשמרים רק במכשיר הזה. הקוד הוא מסך נעילה ולא הצפנה.</p>
+  <div class="glbl">גיבוי</div><div class="group"><button class="cell link" data-act="exportJSON">ייצוא גיבוי לקובץ</button><button class="cell link" data-act="importJSON">ייבוא מגיבוי</button></div>
+  <div class="glbl">סנכרון ענן · GitHub Gist</div><div class="group">
+    <div class="cell"><div class="cm">טוקן</div><input class="cin" style="width:58%" id="syTok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" value="${esc(sy.token)}"></div>
+    <div class="cell"><div class="cm">מזהה Gist</div><input class="cin" style="width:58%" id="syId" autocomplete="off" spellcheck="false" placeholder="ריק = חדש" value="${esc(sy.id)}"></div>
+    <div class="cell"><div class="cm">סיסמת הצפנה</div><input class="cin" style="width:58%" id="syPass" type="password" autocomplete="new-password" placeholder="מומלץ" value="${esc(sy.pass)}"></div>
+    <div class="cell"><div class="cm">סנכרון אוטומטי</div><label class="sw"><input type="checkbox" id="syAuto" ${sy.auto?'checked':''}><span></span></label></div>
+    <button class="cell link" data-act="sySave">שמירת הגדרות</button><button class="cell link" data-act="syNow">סנכרון עכשיו</button><button class="cell link" data-act="syRestore">שחזור מהענן</button></div>
+  <p class="gfoot">${sy.last?`סנכרון אחרון: ${new Date(sy.last).toLocaleString('he-IL')}. `:''}עם סיסמת הצפנה, הגיבוי עולה מוצפן (AES-256) ואי אפשר לקרוא אותו בלי הסיסמה, גם אם הקישור דולף. שכחת את הסיסמה? אי אפשר לשחזר את הגיבוי. טוקן: GitHub ← Settings ← Developer settings ← Tokens (classic), עם הרשאת gist בלבד.</p>
+  <div class="group" style="margin-top:24px"><button class="cell danger center" data-act="resetAll">מחיקת כל הנתונים</button></div>`}};
+
+function exportJSON(){const blob=new Blob([JSON.stringify({app:'Pulse',ver:APP_VER,exportedAt:Date.now(),data:state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`pulse-backup-${todayStr()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('הגיבוי יוצא')}
+let pendingImport=null;
+function importFile(f){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result),d=o&&o.data?o.data:o;let n;if(Array.isArray(d.runs))n=d;else if(Array.isArray(d.cardio))n={runs:d.cardio.filter(c=>c.kind==='run').map(c=>({...c,type:'easy'})),races:d.goals||[]};else throw 0;pendingImport=n;
+  openSheet(`<h3>ייבוא גיבוי</h3><p class="msg">נמצאו ${n.runs.length} ריצות. איך לייבא?</p><button class="btn" data-act="impMerge">מיזוג עם הקיים</button><button class="btn gray" style="color:var(--red)" data-act="impReplace">החלפה מלאה</button>`)}catch(e){toast('הקובץ אינו גיבוי תקין')}};rd.readAsText(f)}
+function mergeStates(a,b){const base=JSON.parse(JSON.stringify((a.updatedAt||0)>=(b.updatedAt||0)?a:b)),del=new Set([...(a.deleted||[]),...(b.deleted||[])]);
+  for(const k of['runs','races']){const m=new Map();for(const it of[...(a[k]||[]),...(b[k]||[])]){if(!it||!it.id||del.has(it.id))continue;const ex=m.get(it.id);if(!ex||(it.u||0)>(ex.u||0))m.set(it.id,it)}base[k]=[...m.values()]}
+  base.deleted=[...del].slice(-3000);base.updatedAt=Math.max(a.updatedAt||0,b.updatedAt||0);return normalize(base)}
+const toB64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pass,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptStr(str,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(pass,salt),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(str));return JSON.stringify({app:'Pulse',enc:'AES-256-GCM+PBKDF2-SHA256-310k',salt:toB64(salt),iv:toB64(iv),ct:toB64(ct)})}
+async function decryptObj(o,pass){const key=await deriveKey(pass,fromB64(o.salt));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(o.iv)},key,fromB64(o.ct)))}
+async function gh(path,opts={}){const s=getSync();if(!s.token)throw new Error('חסר טוקן');const r=await fetch('https://api.github.com'+path,{...opts,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+s.token,'X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){let m=r.statusText;try{m=(await r.json()).message||m}catch(e){}throw new Error(r.status===401?'הטוקן לא תקין או שפג תוקפו':r.status===404?'ה-Gist לא נמצא':`${r.status}: ${m}`)}return r.json()}
+async function fetchRemote(){const s=getSync();if(!s.id)return null;const g=await gh('/gists/'+encodeURIComponent(s.id)),f=g.files&&g.files[GIST_FILE];if(!f)return null;let c=f.content;if(f.truncated)c=await(await fetch(f.raw_url,{cache:'no-store'})).text();
+  let o=JSON.parse(c);if(o&&o.enc){if(!s.pass)throw new Error('הגיבוי מוצפן. הזן סיסמת הצפנה');try{o=JSON.parse(await decryptObj(o,s.pass))}catch(e){throw new Error('סיסמת ההצפנה שגויה')}}return o&&o.data?o.data:o}
+async function pushGist(){const s=getSync(),plain=JSON.stringify({app:'Pulse',ver:APP_VER,exportedAt:Date.now(),data:state}),content=s.pass?await encryptStr(plain,s.pass):plain;
+  const body={description:'Pulse · גיבוי פרטי',files:{[GIST_FILE]:{content}}};
+  if(s.id)await gh('/gists/'+encodeURIComponent(s.id),{method:'PATCH',body:JSON.stringify(body)});else{const g=await gh('/gists',{method:'POST',body:JSON.stringify({...body,public:false})});s.id=g.id}s.last=Date.now();setSync(s)}
+let syncing=false,syncT=null;
+function scheduleSync(){const s=getSync();if(!s.auto||!s.token)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(true),4000)}
+async function syncNow(silent=false){if(syncing)return;const s=getSync();if(!s.token){if(!silent)toast('הזן טוקן בהגדרות');return}syncing=true;
+  try{const before=JSON.stringify(state),remote=await fetchRemote();if(remote){state=mergeStates(state,normalize(remote));persist()}await pushGist();if(!silent)toast('הסנכרון הושלם');if(JSON.stringify(state)!==before||cur()==='settings')refresh()}
+  catch(e){toast((silent?'סנכרון נכשל: ':'שגיאה: ')+e.message,4000)}finally{syncing=false}}
+
+/* ==========================================================
+   ACTIONS
+   ========================================================== */
+const ACT={
+  tab:t=>switchTab(t),push:r=>push(r),back:()=>pop(),
+  closeSheet:()=>closeSheet(),confirmYes:()=>{const r=sheetResolve;sheetResolve=null;closeSheet();r&&r(true)},
+  soon:n=>toast(`${n} יתווסף בהמשך`),
+  seg:a=>{const[n,v]=a.split(':');moveKnob(n,v);vibrate(4);if(n==='range'){mRange=v;const k=cur().split(':')[1];setTimeout(()=>drawMetric(k),60)}if(n==='theme'){state.settings.theme=v;save();applyTheme()}},
+  addRun:()=>openAddRun(),
+  rfDist:k=>{rf.dist=String(k);$('#aDist').value=k;updAdd()},
+  rfType:k=>{rf.type=k;$$('[data-act="rfType"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));vibrate(4)},
+  rfRpe:n=>{rf.rpe=+n;$$('[data-act="rfRpe"]').forEach(b=>b.classList.toggle('on',+b.dataset.arg===+n));$('#rpeT').textContent=`${n} · ${RPE_TXT[n]}`;vibrate(5);updAdd()},
+  saveRun:()=>{const d=num(rf.dist),t=rfDur();if(!(d>0&&t>0&&rf.rpe))return;if(t/d<120||t/d>1200)return toast('הקצב לא נראה הגיוני. בדוק מרחק וזמן');
+    let date=Date.now();if(rf.date){const[y,m,dd]=rf.date.split('-').map(Number),[hh,mm]=(rf.time||'12:00').split(':').map(Number);date=new Date(y,m-1,dd,hh||0,mm||0).getTime()}
+    const b=bestNear(d),isPR=b&&t/d<b.pace;state.runs.push({id:uid(),u:Date.now(),date,dist:d,dur:t,rpe:rf.rpe,type:rf.type,note:rf.note.trim()});sortAll();save();closeSheet();
+    if(isPR){chime();vibrate([100,60,100])}toast(isPR?'🏆 שיא אישי חדש':`נוספה ריצה · ${fmtKm(d)} ק״מ`);setTimeout(refresh,280)},
+  showRun:id=>showRun(id),
+  delRun:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(!(await confirmSheet('למחוק את הריצה?','אי אפשר לבטל את הפעולה.','מחיקה',true)))return;state.runs=state.runs.filter(x=>x.id!==id);state.deleted.push(id);save();refresh()},
+  hf:k=>{hf=k;refresh()},
+  ivOpen:id=>ivOpen(id),ivStart:()=>ivStart(),
+  ivPause:()=>{if(!IV.steps.length)return;IV.paused=!IV.paused;if(IV.paused){IV.left=IV.end-Date.now();IV.pauseAt=Date.now();$('#ivPhase').textContent='מושהה'}else{IV.end=Date.now()+IV.left;IV.pausedMs+=Date.now()-IV.pauseAt;$('#ivPhase').textContent=IV.steps[IV.i].label}ivCtrl()},
+  ivSkip:()=>{if(IV.paused){IV.pausedMs+=Date.now()-IV.pauseAt;IV.paused=false;ivCtrl()}ivEnter(IV.i+1)},
+  ivStop:async()=>{if(!IV.timer)return ivClose();const was=IV.paused;if(!was)ACT.ivPause();if(await confirmSheet('לעצור את האימון?','','עצירה',true))ivClose();else if(!was)ACT.ivPause()},
+  ivClose:()=>ivClose(),
+  ivLog:()=>{const el=IV.elapsed||0;ivClose();resetRf();openAddRun({...rf,h:el>=3600?String(Math.floor(el/3600)):'',m:String(Math.floor(el%3600/60)),s:String(el%60),type:'interval',note:IV.name})},
+  pdLast:()=>{const r=state.runs[0];if(!r)return toast('אין עדיין ריצה שמורה');pd.dist=fmtKm(r.dist);pd.h=r.dur>=3600?String(Math.floor(r.dur/3600)):'';pd.m=String(Math.floor(r.dur%3600/60));pd.s=String(r.dur%60);refresh()},
+  addRace:()=>openSheet(`<div class="group" style="margin-top:8px">
+    <div class="cell"><div class="cm">שם</div><input class="cin rtl" style="width:62%" id="gName" maxlength="60" placeholder="מרתון תל אביב"></div>
+    <div class="cell"><div class="cm">תאריך</div><input class="cin" type="date" id="gDate" min="${todayStr()}"></div>
+    <div class="cell"><div class="cm">מרחק</div><input class="cin" id="gDist" inputmode="decimal" placeholder="ק״מ"></div>
+    <div class="cell"><div class="cm">זמן מטרה</div><div class="dur"><input id="gH" inputmode="numeric" placeholder="ש"><span>:</span><input id="gM" inputmode="numeric" placeholder="דק"><span>:</span><input id="gS" inputmode="numeric" placeholder="שנ"></div></div></div>
+    <div class="chips" style="margin:2px 4px">${[[5,'5K'],[10,'10K'],[21.0975,'חצי מרתון'],[42.195,'מרתון']].map(([d,l])=>`<button class="chip" data-act="gDist" data-arg="${d}">${l}</button>`).join('')}</div>
+    <p class="gfoot" style="margin-top:12px">זמן המטרה הוא רשות. בעזרתו מחושב קצב היעד ומושווה לחיזוי לפי הכושר שלך.</p>`,
+    shBar('תחרות חדשה',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="saveRace">הוספה</button>`)),
+  gDist:d=>{$('#gDist').value=fmtKm(d,3);$$('[data-act="gDist"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===d))},
+  saveRace:()=>{const name=$('#gName').value.trim()||'תחרות',ds=$('#gDate').value,dist=num($('#gDist').value);if(!ds)return toast('בחר תאריך');if(!(dist>0))return toast('הזן מרחק');
+    const[y,m,d]=ds.split('-').map(Number),raceDate=new Date(y,m-1,d,8).getTime();if(raceDate<dayStart(Date.now()))return toast('התאריך כבר עבר');
+    const target=(parseInt($('#gH').value)||0)*3600+(parseInt($('#gM').value)||0)*60+(parseInt($('#gS').value)||0);
+    state.races.push({id:uid(),u:Date.now(),created:Date.now(),name,raceDate,dist,target:target||null});sortAll();save();closeSheet();toast('התחרות נוספה');setTimeout(refresh,280)},
+  delRace:async id=>{if(await confirmSheet('למחוק את התחרות?','','מחיקה',true)){state.races=state.races.filter(g=>g.id!==id);state.deleted.push(id);save();refresh()}},
+  testSound:()=>{ensureAudio();const s=state.settings.sound,v=state.settings.voice;state.settings.sound=true;state.settings.voice=true;chime();setTimeout(()=>{speak('בדיקת קול. ריצה מהנה!');state.settings.sound=s;state.settings.voice=v},700);vibrate(200)},
+  pinSet:()=>showLock('set',{onDone:refresh}),pinChange:()=>showLock('verify',{onDone:()=>showLock('set',{onDone:refresh})}),
+  pinOff:()=>showLock('verify',{onDone:()=>{localStorage.removeItem(PINKEY);toast('הקוד בוטל');refresh()}}),lockNow:()=>showLock('unlock'),
+  exportJSON:()=>exportJSON(),importJSON:()=>{$('#fileIn').value='';$('#fileIn').click()},
+  impMerge:()=>{state=mergeStates(state,normalize(pendingImport));save();pendingImport=null;closeSheet();toast('הנתונים מוזגו');refresh()},
+  impReplace:()=>{state=normalize(pendingImport);save();pendingImport=null;closeSheet();applyTheme();toast('הנתונים שוחזרו');refresh()},
+  sySave:()=>{const s=getSync();s.token=$('#syTok').value.trim();s.id=$('#syId').value.trim();s.pass=$('#syPass').value;s.auto=$('#syAuto').checked;setSync(s);toast('נשמר')},
+  syNow:async()=>{ACT.sySave();if(!window.crypto||!crypto.subtle)return toast('הצפנה דורשת חיבור מאובטח (https)');await syncNow(false)},
+  syRestore:async()=>{ACT.sySave();const s=getSync();if(!s.token||!s.id)return toast('נדרשים טוקן ומזהה Gist');if(!(await confirmSheet('לשחזר מהענן?','הנתונים במכשיר יוחלפו בגרסה שב-Gist.','שחזור',true)))return;
+    try{const r=await fetchRemote();if(!r)throw new Error('לא נמצא גיבוי');state=normalize(r);persist();applyTheme();s.last=Date.now();setSync(s);toast('שוחזר מהענן');refresh()}catch(e){toast('שגיאה: '+e.message,4000)}},
+  resetAll:async()=>{if(!(await confirmSheet('למחוק את כל הנתונים?','כל הריצות והתחרויות יימחקו מהמכשיר. מומלץ לייצא גיבוי לפני כן.','מחיקת הכל',true)))return;
+    const del=[...state.runs,...state.races].map(x=>x.id),nm=state.settings.name;state=defaultState();state.settings.name=nm;state.deleted=del;save();applyTheme();toast('הנתונים נמחקו');refresh()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e)}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.rf){rf[t.dataset.rf]=t.value;updAdd();return}
+  if(t.dataset.pd){pd[t.dataset.pd]=t.value;updatePred();return}
+  if(t.dataset.ivc){ivc[t.dataset.ivc]=t.value;updateIvSum();return}
+  if(t.dataset.goal){const v=parseInt(t.value);if(v>0){state.settings[t.dataset.goal]=v;save()}return}
+  if(t.dataset.name){state.settings.name=t.value.trim();save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set){state.settings[t.dataset.set]=t.checked;save();return}
+  if(t.id==='ivWarm'){ivWarm=t.checked;updateIvSum();return}if(t.id==='fileIn'&&t.files&&t.files[0])importFile(t.files[0])});
+
+/* ---------- boot ---------- */
+function start(){started=true;show('fade');const s=getSync();if(s.auto&&s.token&&s.id)syncNow(true)}
+function boot(){load();applyTheme();buildTabs();buildKeypad();if(getPin())showLock('unlock');else if(!localStorage.getItem(ONBKEY))showLock('set',{onboarding:true});else start()}
+boot();
+</script>
+</body>
+</html>
