@@ -214,12 +214,13 @@ html[data-theme=dark] .seg .knob{background:#636366}
 /* ===== tab bar (iOS 26 Liquid Glass) ===== */
 .tabbar{position:fixed;left:0;right:0;bottom:max(14px,calc(var(--safe-b) - 4px));z-index:60;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 18px;pointer-events:none}
 .tabbar::before{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(110px + var(--safe-b));background:linear-gradient(to top,var(--bg) 10%,transparent);pointer-events:none;z-index:-1;opacity:.85}
-.tb-pill{pointer-events:auto;position:relative;display:flex;flex:1;max-width:360px;border-radius:999px;padding:4px;height:64px}
-.tb-pill button{flex:1;position:relative;z-index:1;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;border-radius:999px;transition:color .25s}
+.tb-pill{pointer-events:auto;position:relative;display:flex;flex:1;max-width:340px;border-radius:999px;padding:5px;height:66px;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(0,0,0,.04)}
+.tb-pill button{flex:1;position:relative;z-index:1;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;border-radius:999px;transition:color .25s;letter-spacing:-.01em}
+.tb-pill button.on svg{transform:scale(1.08)}
 .tb-pill button.on{color:var(--blue)}
 .tb-pill svg{transition:transform .4s var(--spring)}
 .tb-pill button:active svg{transform:scale(.82)}
-.lens{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--lens);transition:transform .5s var(--spring),width .5s var(--spring);will-change:transform}
+.lens{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--lens);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 .5px var(--glass-b);transition:transform .5s var(--spring),width .5s var(--spring);will-change:transform}
 .tb-fab{pointer-events:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:var(--text);flex-shrink:0;transition:transform .3s var(--spring)}
 .tb-fab:active{transform:scale(.88)}
 /* ===== sheet ===== */
@@ -400,7 +401,7 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 
 <main class="app"><div id="page" class="page"></div></main>
 
-<nav class="tabbar"><div class="tb-pill glass" id="tabs"></div><button class="tb-fab glass" data-act="fab" aria-label="הוספה" id="fab"></button></nav>
+<nav class="tabbar"><div class="tb-pill glass" id="tabs"></div></nav>
 
 <div id="ivOverlay" class="iv hidden">
   <div class="iv-top"><button data-act="ivStop" id="ivX" aria-label="סגור"></button><span id="ivName"></span><span style="width:38px"></span></div>
@@ -421,7 +422,7 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='4.0.0';
+const APP_VER='4.1.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -639,14 +640,14 @@ const R={};
 const TITLES={running:'ריצה',journey:'המסלול לרפואה',ext:'הרחבות',summary:'סיכום אימונים',train:'אימונים וכלים',browse:'עיון',cat:'ריצה',records:'שיאים אישיים',races:'תחרויות ויעדים',runs:'כל הריצות',predictor:'מחשבון קצבים',settings:'פרופיל והגדרות'};
 const titleOf=r=>{const[n,a]=r.split(':');return n==='metric'?MET[a].name:TITLES[n]||''};
 const cur=()=>stacks[tab][stacks[tab].length-1];
-function buildTabs(){$('#tabs').innerHTML='<span class="lens" id="lens"></span>'+TABS.map(([id,l,ic])=>`<button data-act="tab" data-arg="${id}" data-tab="${id}">${icon(ic,25,id==='train'?2:1.9)}<span>${l}</span></button>`).join('');$('#fab').innerHTML=icon('plus',26,2.3)}
+function buildTabs(){$('#tabs').innerHTML='<span class="lens" id="lens"></span>'+TABS.map(([id,l,ic])=>`<button data-act="tab" data-arg="${id}" data-tab="${id}">${icon(ic,25,id==='train'?2:1.9)}<span>${l}</span></button>`).join('');}
 function moveLens(){const b=$(`#tabs button[data-tab="${tab}"]`),l=$('#lens');if(!b||!l)return;l.style.width=b.offsetWidth+'px';l.style.transform=`translateX(${b.offsetLeft}px)`}
 function show(anim,keepY){const route=cur(),[name,arg]=route.split(':'),p=R[name](arg)||{};const pg=$('#page');
   pg.className='page'+(anim?' '+anim:'');void pg.offsetWidth;
   pg.innerHTML=`<div class="lt-row"><h1 class="lt">${esc(p.title||titleOf(route))}</h1>${p.lt||''}</div>${p.sub?`<div class="lt-sub">${p.sub}</div>`:''}${p.html||''}`;
   $('#tbTitle').textContent=p.title||titleOf(route);
   const st=stacks[tab],back=$('#tbBack');if(st.length>1){back.classList.remove('hidden');back.innerHTML=icon('chevR',22,2.4);back.setAttribute('aria-label','חזרה ל'+titleOf(st[st.length-2]))}else back.classList.add('hidden');
-  $('#tbActions').innerHTML=(p.actions||'')+(st.length===1?`<button class="tb-btn glass" data-act="push" data-arg="settings" aria-label="הגדרות וגיבוי">${icon('gear',21,2)}</button>`:'');$('#fab').classList.toggle('hidden',tab==='ext');
+  $('#tbActions').innerHTML=(p.actions||'')+(st.length===1?`<button class="tb-btn glass" data-act="push" data-arg="settings" aria-label="הגדרות וגיבוי">${icon('gear',21,2)}</button>`:'');
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));moveLens();
   window.scrollTo(0,keepY!=null?keepY:anim==='pop'?(scrollMem[route]||0):0);onScroll();
   p.after&&requestAnimationFrame(()=>p.after())}
@@ -658,7 +659,7 @@ function onScroll(){const y=scrollY,tb=$('#topbar');tb.classList.toggle('solid',
 window.addEventListener('scroll',onScroll,{passive:true});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{moveLens();if(started&&!document.activeElement.matches('input'))refresh()},250)});
 const avatarBtn=()=>{const n=(state.settings.name||'').trim();return `<button class="avatar" data-act="push" data-arg="settings" aria-label="פרופיל והגדרות">${n?esc(n[0]):icon('person',20)}</button>`};
-const plusBtn=()=>'';
+const plusBtn=()=>`<button class="tb-btn glass" data-act="addRun" aria-label="הוספת ריצת אימון">${icon('plus',22,2.3)}</button>`;
 function seg(name,opts,val){const i=opts.findIndex(o=>o[0]===val),w=100/opts.length;return `<div class="seg" data-seg="${name}"><span class="knob" style="width:calc(${w}% - ${4/opts.length}px);right:calc(${i*w}% + 2px)"></span>${opts.map(([k,l])=>`<button class="${k===val?'on':''}" data-act="seg" data-arg="${name}:${k}">${l}</button>`).join('')}</div>`}
 function moveKnob(name,val){const s=$(`[data-seg="${name}"]`);if(!s)return;const bs=$$('button',s),i=bs.findIndex(b=>b.dataset.arg===`${name}:${val}`),w=100/bs.length;$('.knob',s).style.right=`calc(${i*w}% + 2px)`;bs.forEach((b,j)=>b.classList.toggle('on',j===i))}
 function animateIn(root=document){$$('.rings circle.p',root).forEach(c=>c.setAttribute('stroke-dashoffset',c.dataset.off));$$('.zbar .mk',root).forEach(m=>m.style.left=m.dataset.left)}
@@ -681,7 +682,7 @@ function highlights(){const H=[],now=Date.now(),ws=weekStart(now);if(state.runs.
 function hlCard(h,i){const mx=h.rows?Math.max(...h.rows.map(r=>r[1])):1;return `<button class="hl rise" style="animation-delay:${120+i*60}ms" data-act="push" data-arg="${h.route}"><div class="pin-h"><span class="pin-cat" style="color:var(${h.c})">${icon(h.ic,17,2.2)} ${h.cat}</span>${chev()}</div><div class="hl-t">${h.text}</div>
   ${h.rows?h.rows.map(([l,v,vs,u,on])=>`<div class="cmp-row"><div class="cmp-v" style="color:${on?`var(${h.c})`:'var(--text2)'}">${vs}<small>${u}</small></div><div class="cmp-bar ${on?'':'g'}" style="width:${Math.max(28,v/mx*100).toFixed(1)}%;${on?`background:var(${h.c})`:''}">${l}</div></div>`).join(''):''}</button>`}
 R.summary=()=>{const S=state.settings,w=weekStats(),last=state.runs[0],A=acwr(),Z=zone(A.ratio),race=state.races.find(r=>r.raceDate>=dayStart(Date.now()));
-  if(!state.runs.length)return{title:'סיכום אימונים',sub:esc(fmtDay(Date.now())),html:`<div class="card empty rise"><div class="ei">${icon('run',30,2.2)}</div><b>ברוך הבא${S.name?`, ${esc(S.name)}`:''}</b><div class="cap" style="font-size:15px;line-height:1.5">כאן יופיע הסיכום שלך: מגמות, שיאים ונקודות בולטות. כרגע האפליקציה עוקבת אחרי ריצה, ובהמשך יתווספו תחומים נוספים.</div><button class="btn" data-act="addRun">${icon('plus',18,2.4)} רישום הריצה הראשונה</button></div>`};
+  if(!state.runs.length)return{title:'סיכום אימונים',actions:plusBtn(),sub:esc(fmtDay(Date.now())),html:`<div class="card empty rise"><div class="ei">${icon('run',30,2.2)}</div><b>ברוך הבא${S.name?`, ${esc(S.name)}`:''}</b><div class="cap" style="font-size:15px;line-height:1.5">כאן יופיע הסיכום שלך: מגמות, שיאים ונקודות בולטות. כרגע האפליקציה עוקבת אחרי ריצה, ובהמשך יתווספו תחומים נוספים.</div><button class="btn" data-act="addRun">${icon('plus',18,2.4)} רישום הריצה הראשונה</button></div>`};
   const days7=buckets('W'),last8=state.runs.slice(0,8).reverse();
   const html=`<div class="sec" style="margin-top:4px"><h2>מוצמדים</h2></div>
   <button class="pin rise" data-act="push" data-arg="metric:distance"><div class="pin-h"><span class="pin-cat" style="color:var(--ring1)">${icon('target',17,2.2)} פעילות השבוע</span>${chev()}</div>
@@ -697,7 +698,7 @@ R.summary=()=>{const S=state.settings,w=weekStats(),last=state.runs[0],A=acwr(),
   ${race?`<button class="pin rise" style="animation-delay:200ms" data-act="push" data-arg="races"><div class="pin-h"><span class="pin-cat" style="color:var(--purple)">${icon('flag',17,2.2)} ${esc(race.name)}</span><span class="pin-when">${fmtDate(race.raceDate)} ${chev()}</span></div><div class="pin-b"><div><div class="pin-v">${Math.ceil((dayStart(race.raceDate)-dayStart(Date.now()))/DAY)}<small>ימים לזינוק</small></div><div class="pin-s">${fmtKm(race.dist)} ק״מ · שלב ${PH[phases(race).ph][0]}</div></div></div></button>`:''}
   ${(()=>{const hs=highlights();return hs.length?`<div class="sec"><h2>נקודות בולטות</h2></div>${hs.map(hlCard).join('')}`:''})()}
 `;
-  return{title:'סיכום אימונים',sub:esc(fmtDay(Date.now())),html,after:()=>animateIn()}};
+  return{title:'סיכום אימונים',actions:plusBtn(),sub:esc(fmtDay(Date.now())),html,after:()=>animateIn()}};
 
 /* ==========================================================
    BROWSE + CATEGORY + METRIC
@@ -813,7 +814,7 @@ const IV_TPL=[
   {id:'1on1',name:'10×1 דקה',desc:'דקה מהיר, דקה קל',reps:10,work:60,rest:60},
   {id:'custom',name:'מותאם אישית',desc:'חזרות, זמן ומנוחה לבחירתך'}];
 let ivSel='6x400',ivWarm=true;const ivc={reps:'6',work:'60',rest:'90'};
-R.train=()=>{const last=state.runs.slice(0,3);return{title:'אימונים וכלים',html:`
+R.train=()=>{const last=state.runs.slice(0,3);return{title:'אימונים וכלים',actions:plusBtn(),html:`
   <button class="hero-btn rise" data-act="addRun"><span class="hi">${icon('plus',28,2.4)}</span><div><b>רישום ריצה</b><span>מרחק, זמן ודרגת קושי</span></div></button>
   <div class="glbl">אינטרוולים</div><div class="group">${IV_TPL.map(t=>`<button class="cell i" data-act="ivOpen" data-arg="${t.id}"><span class="ic" style="background:var(--ring1);border-radius:50%">${icon('train',17,2.2)}</span><div class="cm"><div class="ct">${t.name}</div><div class="cs">${t.desc}</div></div>${chev()}</button>`).join('')}</div>
   <p class="gfoot">טיימר במסך מלא עם צלילים והכרזה קולית בכל מעבר בין ריצה מהירה למנוחה.</p>
@@ -1038,7 +1039,7 @@ function catSummary(){const c=RCAT[catSel],list=state.results.filter(r=>r.cat===
   <div class="pbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div><div class="pbar-l"><span>${lr}</span><span>${ll}</span></div></div>`}
 function catSeg(){const opts=Object.entries(RCAT).map(([k,c])=>[k,c.l]);return seg('cat',opts,catSel)}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),list=state.results.filter(r=>r.cat===catSel),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
-  return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`
+  return{title:'ריצה',actions:`<button class="tb-btn glass" data-act="fab" aria-label="הוספה">${icon('plus',22,2.3)}</button>`,sub:esc(fmtDay(Date.now())),html:`
   <div class="sec" style="margin-top:2px"><h2>מרוצים קרובים</h2><button data-act="editRace">הוספה</button></div>
   <div class="cd-row">${up.map(cdCard).join('')}<button class="cdc glass add" data-act="editRace"><span class="cdc-ic">${icon('plus',20,2.4)}</span>מרוץ חדש</button></div>
   ${hasS?`<div class="card sample-bar rise"><div class="cm"><b style="font-size:15px">אלה נתוני דוגמה</b><div class="cap">כדי שתראה את העיצוב. מחק אותם והוסף את המרוצים שלך.</div></div><button class="tb-btn txt glass" style="color:var(--red)" data-act="delSamples">מחיקה</button></div>`:''}
@@ -1099,7 +1100,7 @@ function raceForm(id){const g=id?state.races.find(x=>x.id===id):null,tg=g&&g.tar
    ========================================================== */
 const MS_ST={done:['הושלם','check'],current:['השלב הנוכחי','bolt'],future:['בהמשך','']};
 R.journey=()=>{const J=state.journey,done=J.filter(m=>m.status==='done').length,cur=J.find(m=>m.status==='current'),ci=cur?J.indexOf(cur)+1:done,pct=J.length?(done+(cur?.5:0))/J.length:0,C=2*Math.PI*30;
-  return{title:'המסלול לרפואה',html:`
+  return{title:'המסלול לרפואה',actions:`<button class="tb-btn glass" data-act="editMs" aria-label="הוספת שלב">${icon('plus',22,2.3)}</button>`,html:`
   <div class="card med-hero rise"><svg class="med-ring" viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" stroke="var(--fill2)" stroke-width="9" fill="none"/><circle class="p" cx="38" cy="38" r="30" stroke="url(#mg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}" transform="rotate(-90 38 38)" style="transition:stroke-dashoffset 1.4s var(--ease)"/><defs><linearGradient id="mg"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><text x="38" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="var(--text)" font-family="ui-rounded,-apple-system,sans-serif">${Math.round(pct*100)}%</text></svg>
     <div class="cm"><div class="cat-k">שלב ${ci} מתוך ${J.length}</div><div style="font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:2px">${cur?esc(cur.title):done===J.length&&J.length?'כל השלבים הושלמו 🎉':'המסע מתחיל'}</div>${cur&&cur.period?`<div class="ms-p" ${perAttr(cur.period)}>${esc(cur.period)}</div>`:''}</div></div>
   <div class="tlv">${J.map((m,i)=>`<div class="ms ${m.status} rise" style="animation-delay:${80+i*70}ms"><span class="ms-node">${m.status==='future'?'':icon(MS_ST[m.status][1],16,2.6)}</span>
