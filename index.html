@@ -422,7 +422,7 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='4.1.0';
+const APP_VER='4.2.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -659,7 +659,7 @@ function onScroll(){const y=scrollY,tb=$('#topbar');tb.classList.toggle('solid',
 window.addEventListener('scroll',onScroll,{passive:true});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{moveLens();if(started&&!document.activeElement.matches('input'))refresh()},250)});
 const avatarBtn=()=>{const n=(state.settings.name||'').trim();return `<button class="avatar" data-act="push" data-arg="settings" aria-label="פרופיל והגדרות">${n?esc(n[0]):icon('person',20)}</button>`};
-const plusBtn=()=>`<button class="tb-btn glass" data-act="addRun" aria-label="הוספת ריצת אימון">${icon('plus',22,2.3)}</button>`;
+const plusBtn=()=>'';
 function seg(name,opts,val){const i=opts.findIndex(o=>o[0]===val),w=100/opts.length;return `<div class="seg" data-seg="${name}"><span class="knob" style="width:calc(${w}% - ${4/opts.length}px);right:calc(${i*w}% + 2px)"></span>${opts.map(([k,l])=>`<button class="${k===val?'on':''}" data-act="seg" data-arg="${name}:${k}">${l}</button>`).join('')}</div>`}
 function moveKnob(name,val){const s=$(`[data-seg="${name}"]`);if(!s)return;const bs=$$('button',s),i=bs.findIndex(b=>b.dataset.arg===`${name}:${val}`),w=100/bs.length;$('.knob',s).style.right=`calc(${i*w}% + 2px)`;bs.forEach((b,j)=>b.classList.toggle('on',j===i))}
 function animateIn(root=document){$$('.rings circle.p',root).forEach(c=>c.setAttribute('stroke-dashoffset',c.dataset.off));$$('.zbar .mk',root).forEach(m=>m.style.left=m.dataset.left)}
@@ -763,7 +763,7 @@ R.races=()=>({title:'תחרויות ויעדים',actions:`<button class="tb-btn
 let hf='all';
 function runRow(r){return `<button class="cell i" data-act="showRun" data-arg="${r.id}"><span class="ic" style="background:var(--run);border-radius:50%">${icon('run',17,2.2)}</span><div class="cm"><div class="ct"><b class="r">${fmtKm(r.dist)}</b> ק״מ · ${typeName(r.type)}</div><div class="cs">${fmtDur(r.dur)} · <span class="ltr">${fmtPace(r.dur/r.dist)}</span>/ק״מ${r.note?' · '+esc(r.note):''}</div></div><span class="cv" style="font-size:14px">${fmtDate(r.date)}</span>${chev()}</button>`}
 R.runs=()=>{const runs=state.runs.filter(r=>hf==='all'||r.type===hf);let g='',lm='';for(const r of runs){const m=new Date(r.date).toLocaleDateString('he-IL',{month:'long',year:'numeric'});if(m!==lm){if(lm)g+='</div>';g+=`<div class="glbl">${m}</div><div class="group">`;lm=m}g+=runRow(r)}if(lm)g+='</div>';
-  return{title:'כל הריצות',actions:plusBtn(),html:`<div class="chips" style="margin-top:2px">${[['all','הכל'],...RUN_TYPES].map(([k,l])=>`<button class="chip ${hf===k?'on':''}" data-act="hf" data-arg="${k}">${l}</button>`).join('')}</div>${g||'<div class="card cap" style="text-align:center;margin-top:16px">אין ריצות להצגה</div>'}`}};
+  return{title:'כל הריצות',html:`<button class="btn gray" style="margin:0 0 14px" data-act="addRun">${icon('plus',18,2.4)} רישום ריצת אימון</button><div class="chips" style="margin-top:2px">${[['all','הכל'],...RUN_TYPES].map(([k,l])=>`<button class="chip ${hf===k?'on':''}" data-act="hf" data-arg="${k}">${l}</button>`).join('')}</div>${g||'<div class="card cap" style="text-align:center;margin-top:16px">אין ריצות להצגה</div>'}`}};
 
 /* run detail */
 function showRun(id){const r=state.runs.find(x=>x.id===id);if(!r)return;const b=bestNear(r.dist,r.id),isBest=!b||r.dur/r.dist<=b.pace;
@@ -1039,7 +1039,7 @@ function catSummary(){const c=RCAT[catSel],list=state.results.filter(r=>r.cat===
   <div class="pbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div><div class="pbar-l"><span>${lr}</span><span>${ll}</span></div></div>`}
 function catSeg(){const opts=Object.entries(RCAT).map(([k,c])=>[k,c.l]);return seg('cat',opts,catSel)}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),list=state.results.filter(r=>r.cat===catSel),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
-  return{title:'ריצה',actions:`<button class="tb-btn glass" data-act="fab" aria-label="הוספה">${icon('plus',22,2.3)}</button>`,sub:esc(fmtDay(Date.now())),html:`
+  return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`
   <div class="sec" style="margin-top:2px"><h2>מרוצים קרובים</h2><button data-act="editRace">הוספה</button></div>
   <div class="cd-row">${up.map(cdCard).join('')}<button class="cdc glass add" data-act="editRace"><span class="cdc-ic">${icon('plus',20,2.4)}</span>מרוץ חדש</button></div>
   ${hasS?`<div class="card sample-bar rise"><div class="cm"><b style="font-size:15px">אלה נתוני דוגמה</b><div class="cap">כדי שתראה את העיצוב. מחק אותם והוסף את המרוצים שלך.</div></div><button class="tb-btn txt glass" style="color:var(--red)" data-act="delSamples">מחיקה</button></div>`:''}
@@ -1051,6 +1051,7 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
   <div class="sec"><h2>אימונים</h2></div>
   <div class="group">
     <button class="cell i" data-act="push" data-arg="summary"><span class="ic" style="background:var(--ring1)">${icon('target',17,2.2)}</span><div class="cm"><div class="ct">סיכום שבועי וטבעות</div><div class="cs">נקודות בולטות, עומס ומגמות</div></div>${chev()}</button>
+    <button class="cell i" data-act="addRun"><span class="ic" style="background:var(--blue)">${icon('plus',17,2.4)}</span><div class="cm"><div class="ct" style="color:var(--blue)">רישום ריצת אימון</div></div></button>
     <button class="cell i" data-act="push" data-arg="runs"><span class="ic" style="background:var(--run)">${icon('run',17,2.2)}</span><div class="cm"><div class="ct">ריצות אימון</div></div><span class="cv">${state.runs.length||''}</span>${chev()}</button>
     <button class="cell i" data-act="push" data-arg="train"><span class="ic" style="background:var(--teal)">${icon('train',17,2.2)}</span><div class="cm"><div class="ct">אינטרוולים ומחשבון קצבים</div></div>${chev()}</button>
     <button class="cell i" data-act="push" data-arg="metric:load"><span class="ic" style="background:var(--green)">${icon('gauge',17,2.2)}</span><div class="cm"><div class="ct">עומס אימונים</div></div>${chev()}</button></div>`,
@@ -1100,7 +1101,7 @@ function raceForm(id){const g=id?state.races.find(x=>x.id===id):null,tg=g&&g.tar
    ========================================================== */
 const MS_ST={done:['הושלם','check'],current:['השלב הנוכחי','bolt'],future:['בהמשך','']};
 R.journey=()=>{const J=state.journey,done=J.filter(m=>m.status==='done').length,cur=J.find(m=>m.status==='current'),ci=cur?J.indexOf(cur)+1:done,pct=J.length?(done+(cur?.5:0))/J.length:0,C=2*Math.PI*30;
-  return{title:'המסלול לרפואה',actions:`<button class="tb-btn glass" data-act="editMs" aria-label="הוספת שלב">${icon('plus',22,2.3)}</button>`,html:`
+  return{title:'המסלול לרפואה',html:`
   <div class="card med-hero rise"><svg class="med-ring" viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" stroke="var(--fill2)" stroke-width="9" fill="none"/><circle class="p" cx="38" cy="38" r="30" stroke="url(#mg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}" transform="rotate(-90 38 38)" style="transition:stroke-dashoffset 1.4s var(--ease)"/><defs><linearGradient id="mg"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><text x="38" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="var(--text)" font-family="ui-rounded,-apple-system,sans-serif">${Math.round(pct*100)}%</text></svg>
     <div class="cm"><div class="cat-k">שלב ${ci} מתוך ${J.length}</div><div style="font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:2px">${cur?esc(cur.title):done===J.length&&J.length?'כל השלבים הושלמו 🎉':'המסע מתחיל'}</div>${cur&&cur.period?`<div class="ms-p" ${perAttr(cur.period)}>${esc(cur.period)}</div>`:''}</div></div>
   <div class="tlv">${J.map((m,i)=>`<div class="ms ${m.status} rise" style="animation-delay:${80+i*70}ms"><span class="ms-node">${m.status==='future'?'':icon(MS_ST[m.status][1],16,2.6)}</span>
