@@ -654,6 +654,41 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .ws li span .mx{color:var(--text2)}
 .mretry{border:0;background:none;color:#0a84ff;font-size:14px;font-weight:600;margin-top:8px;padding:0}
 
+
+/* running polish */
+.sech{display:flex;justify-content:space-between;align-items:center;margin:4px 6px 8px;font-size:13px;font-weight:700;color:var(--text2);letter-spacing:.01em}
+.sech button{display:flex;align-items:center;gap:4px;border:0;background:none;color:#0a84ff;font-size:14px;font-weight:600;padding:4px 0}
+.sech .sech-cta{background:color-mix(in srgb,#0a84ff 12%,transparent);padding:6px 12px;border-radius:999px;transition:transform .25s var(--spring)}
+.sech .sech-cta:active{transform:scale(.93)}
+.cdm-row{margin-bottom:16px!important}
+.cdm-empty{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:10px 14px;margin-bottom:16px;color:#0a84ff;font-size:14px;font-weight:600}
+.bnr-go{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--text2);flex-shrink:0}
+
+
+/* medicine v2 */
+.mdots{display:flex;align-items:center;gap:6px;margin:-2px 6px 16px}
+.mdots i{width:22px;height:5px;border-radius:3px;background:var(--fill2)}
+.mdots i.done{background:#0a84ff}.mdots i.current{background:#0a84ff;opacity:.45}
+.mdots .cap{margin-inline-start:8px;font-weight:600}
+.mroute{position:relative;padding-right:30px}
+.mroute::before{content:'';position:absolute;right:10px;top:22px;bottom:22px;width:1.5px;background:var(--sep)}
+.mst{position:relative;margin-bottom:8px}
+.mnode{position:absolute;right:-30px;top:17px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:1;background:var(--bg);border:1.5px solid var(--text3)}
+.mst.done .mnode{background:#0a84ff;border-color:#0a84ff}
+.mst.current .mnode{border:2px solid #0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.18),0 0 14px rgba(10,132,255,.45)}
+.mst.current .mnode::after{content:'';width:7px;height:7px;border-radius:50%;background:#0a84ff}
+.mcard{padding:12px 14px;margin:0;border-radius:18px}
+.mst.current .mcard{box-shadow:0 0 0 1px rgba(10,132,255,.45),inset 0 1px 0 var(--glass-hi)}
+.mhead{display:flex;align-items:center;gap:8px}
+.mhead b{font-size:16.5px;font-weight:700;letter-spacing:-.015em;flex:1}
+.mnum{font-size:12px;color:var(--text3);font-weight:700;width:14px}
+.mtag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:.5px solid var(--glass-b);background:var(--fill);color:var(--text2)}
+.mtag.done{color:#0a84ff}.mtag.current{color:#fff;background:#0a84ff;border-color:#0a84ff}
+.mline{font-size:13.5px;color:var(--text2);margin-top:4px;line-height:1.45;padding-right:22px}
+.mst.future .mhead b{color:var(--text2)}
+.mcore{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding-right:22px}
+.mcore span{font-size:13px;padding:7px 10px;border-radius:10px;background:var(--fill);border:.5px solid var(--glass-b)}
+
 /* ===== toast ===== */
 .toast{position:fixed;top:calc(var(--safe-t) + 8px);left:50%;transform:translate(-50%,-160%);z-index:400;background:var(--elev);color:var(--text);padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 .5px var(--sep);transition:transform .55s var(--spring);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.show{transform:translate(-50%,0)}
@@ -718,7 +753,7 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='7.0.0';
+const APP_VER='7.2.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1827,11 +1862,12 @@ function bannerHTML(k,i){const c=RCAT[k],list=state.results.filter(r=>r.cat===k)
   return `<button class="bnr rise" style="--a:${c.a};--b:${c.b};animation-delay:${i*50}ms" data-act="push" data-arg="dist:${k}">
   <span class="bnr-b r">${c.s.replace(/\.\d/,'')}</span>
   <div class="bnr-main"><div class="bnr-name">${c.n}</div><div class="bnr-sub">${list.length?`${list.length} ${list.length===1?'ריצה':'ריצות'}`:'עוד אין ריצות'}</div></div>
-  <div class="bnr-pr">${pr?`<b class="r ltr">${fmtDur(pr.dur)}</b><span>שיא אישי</span>`:''}</div>${chev()}</button>`}
+  <div class="bnr-pr">${pr?`<b class="r ltr">${fmtDur(pr.dur)}</b><span>שיא אישי</span>`:''}</div><span class="bnr-go">${icon('chevR',15,2.6)}</span></button>`}
 function cdCompact(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.now()))/DAY);return `<button class="cdm glass rise" style="${distGrad(g.dist)};animation-delay:${i*50}ms" data-act="editRace" data-arg="${g.id}"><span class="cdm-ic">${icon('flag',15,2.2)}</span><span class="cdm-t"><b>${esc(g.name)}</b><i>${fmtDate(g.raceDate)}${g.sample?' · דוגמה':''}</i></span><span class="cdm-d"><b class="r">${days}</b><i>ימים</i></span></button>`}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`
-  <div class="cdm-row">${up.map(cdCompact).join('')}<button class="cdm cdm-add glass" data-act="editRace" aria-label="מרוץ חדש">${icon('plus',18,2.6)}<span>מרוץ</span></button></div>
+  ${up.length?`<div class="sech"><span>מרוצים קרובים</span><button data-act="editRace">${icon('plus',14,2.8)} מרוץ</button></div><div class="cdm-row">${up.map(cdCompact).join('')}</div>`:`<button class="cdm-empty glass" data-act="editRace">${icon('flag',15,2.2)} הוספת מרוץ קרוב לספירה לאחור</button>`}
+  <div class="sech"><span>המרחקים שלי</span><button class="sech-cta" data-act="newResult">${icon('plus',14,2.8)} הוספת ריצה</button></div>
   <div class="bnrs">${RORDER.map(bannerHTML).join('')}</div>
   ${hasS?`<p class="gfoot" style="text-align:center;margin:-4px 0 14px">כולל ריצות ומרוץ לדוגמה · <a href="#" data-act="delSamples" style="color:var(--red);text-decoration:none">מחיקת הדוגמאות</a></p>`:''}
   ${volCard()}
@@ -1846,10 +1882,10 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
     <button class="cell i" data-act="push" data-arg="metric:load"><span class="ic" style="background:var(--green)">${icon('gauge',17,2.2)}</span><div class="cm"><div class="ct">עומס אימונים</div></div>${chev()}</button></div>`,
   after:()=>{animateIn();drawMap()}}};
 R.dist=k=>{catSel=k;const c=RCAT[k],list=state.results.filter(r=>r.cat===k);
-  return{title:`ריצות ${c.l}`,html:`<div class="dist-hero rise" style="--a:${c.a};--b:${c.b}"><span class="bnr-glow"></span><span class="bnr-dist r" style="font-size:64px">${c.s}</span>${catSummary().replace('class="card rise"','class="dist-sum"')}</div>
-  <button class="btn" data-act="newResult">${icon('plus',18,2.6)} הוסף ריצה חדשה</button>
+  return{title:`ריצות ${c.l}`,html:`${list.length?'':'<!--'}<div class="dist-hero rise" style="--a:${c.a};--b:${c.b}"><span class="bnr-glow"></span><span class="bnr-dist r" style="font-size:64px">${c.s}</span>${catSummary().replace('class="card rise"','class="dist-sum"')}</div>${list.length?'':'-->'}
+  ${list.length?`<button class="btn" data-act="newResult">${icon('plus',18,2.6)} הוסף ריצה חדשה</button>`:''}
   <div class="sec"><h2>הריצות שלי</h2><span class="cap">${list.length||''}</span></div>
-  ${list.map(memCard).join('')||`<div class="card empty"><div class="ei" style="background:linear-gradient(135deg,${c.a},${c.b})">${icon('run',28,2.2)}</div><b>עוד אין ריצות ב${c.l}</b><div class="cap" style="font-size:15px">הוסף את הריצה הראשונה עם תמונה, ותראה כאן את כל ההיסטוריה.</div></div>`}
+  ${list.map(memCard).join('')||`<div class="card empty"><div class="ei" style="background:linear-gradient(135deg,${c.a},${c.b})">${icon('run',28,2.2)}</div><b>עוד אין ריצות ב${c.l}</b><div class="cap" style="font-size:15px">הוסף את הריצה הראשונה עם תמונה, ותראה כאן את כל ההיסטוריה.</div><button class="btn" style="margin-top:16px" data-act="newResult">${icon('plus',18,2.6)} הוסף ריצת ${c.l} ראשונה</button></div>`}
   ${list.length?`<div class="sec"><h2>מגמת שיפור</h2></div><div class="card" style="padding:14px 10px 8px 4px"><div style="padding:0 6px 0 10px">${seg('rcm',[['time','זמן סיום'],['pace','קצב']],rcMode)}</div><div class="mh" id="rmh" style="padding:0 10px 0 6px;margin-top:12px"></div><div class="chart" id="rchart"></div></div>`:''}`,
   after:()=>{paintPhotos();drawResults()}}};
 /* ---- race hub ---- */
@@ -2060,6 +2096,24 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.tilenote){co
 async function checkUpdate(){try{if(location.protocol==='file:')return;const r=await fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/APP_VER='([\d.]+)'/);
   if(m&&m[1]!==APP_VER){const k='pulse.upd.'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('מעדכן לגרסה '+m[1]+'…');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),900)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+
+/* ==========================================================
+   MEDICINE v2 — clean read-only roadmap
+   ========================================================== */
+const MED_STEPS=[
+  ['base','בסיס אקדמי ומדעי','מכינה אקדמית וקורסי יסוד בביולוגיה, כימיה ונוירופיזיולוגיה.'],
+  ['degree','תואר ראשון מלא','תואר מוכר. ממוצע <span class="ltr">80+</span> ברוב המוסדות, <span class="ltr">85+</span> בבן-גוריון ובוויצמן.'],
+  ['core','7 קורסי הליבה','ציון <span class="ltr">75+</span> ברוב המוסדות, <span class="ltr">80+</span> בבן-גוריון ובוויצמן.'],
+  ['tests','אנגלית ומבחן ידע','פטור אקדמי באנגלית ומבחן ידע אמריקאי ב-4 תחומי הליבה.'],
+  ['screen','מיונים וקבלה','שאלונים אישיים, מרכז הערכה מס״ר או ראיונות, וקבלה.']];
+const MED_CORE=['ביוכימיה','ביולוגיה של התא','ביולוגיה מולקולרית','מבוא למיקרוביולוגיה','מבוא לפיזיולוגיה','גנטיקה','סטטיסטיקה'];
+const MST={done:'הושלם',current:'כעת',future:'בהמשך'};
+R.journey=()=>{const M=medState(),st=k=>M.stages[k].status,cur=MED_STEPS.findIndex(([k])=>st(k)==='current'),done=MED_STEPS.filter(([k])=>st(k)==='done').length;
+  return{title:'מסלול לרפואה',sub:'המסלול הארבע-שנתי · 5 תחנות',html:`
+  <div class="mdots rise">${MED_STEPS.map(([k],i)=>`<i class="${st(k)}"></i>`).join('')}<span class="cap">${cur>=0?`תחנה ${cur+1} מתוך 5`:`${done} מתוך 5 הושלמו`}</span></div>
+  <div class="mroute">${MED_STEPS.map(([k,t,d],i)=>{const s=st(k);return `<div class="mst ${s} rise" style="animation-delay:${60+i*60}ms"><span class="mnode">${s==='done'?icon('check',12,3.2):''}</span>
+    <div class="card mcard"><div class="mhead"><span class="mnum r">${i+1}</span><b>${t}</b><span class="mtag ${s}">${MST[s]}</span></div><div class="mline">${d}</div>
+    ${k==='core'?`<div class="mcore">${MED_CORE.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`}};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e)}});
 document.addEventListener('input',e=>{const t=e.target;
