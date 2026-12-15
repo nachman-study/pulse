@@ -7,7 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pulse">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F6FA">
+<script>try{var t=(JSON.parse(localStorage.getItem("ironrun.run.v2")||"{}").settings||{}).theme||"auto";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.querySelector('meta[name=theme-color]').setAttribute("content",d?"#07090F":"#F4F6FA")}catch(e){}</script>
 <title>Pulse · סיכום</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +28,7 @@
   --ease:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.3,1.4,.5,1);
 }
 html[data-theme=dark]{
-  --bg:#07090F;--card:rgba(28,30,40,.55);--m1:#1c3f9c;--m2:#3d2c95;--m3:#0e6c7c;--m4:#2a2275;--elev:#2c2c2e;--text:#fff;--text2:rgba(235,235,245,.6);--text3:rgba(235,235,245,.3);
+  --bg:#07090F;--card:rgba(255,255,255,.055);--m1:#2350d6;--m2:#5634d6;--m3:#0f8a9c;--m4:#3a2fa8;--elev:#2c2c2e;--text:#fff;--text2:rgba(235,235,245,.6);--text3:rgba(235,235,245,.3);
   --sep:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.36);--press:rgba(255,255,255,.08);
   --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--red:#ff453a;--purple:#bf5af2;--teal:#40c8e0;--yellow:#ffd60a;--indigo:#5e5ce6;--pink:#ff375f;
   --run:#ff6b2c;--ring2:#a6ff00;--ring3:#00f0ff;
@@ -34,6 +36,7 @@ html[data-theme=dark]{
   --glass:rgba(44,44,48,.55);--glass-b:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.18);--lens:rgba(255,255,255,.13);--glass-sh:0 10px 34px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
 body{min-height:100vh;overscroll-behavior-y:none}
 button{font-family:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;color:inherit;font-size:inherit}
@@ -276,6 +279,7 @@ html[data-theme=dark] .sheet .wo-grid>div{background:#2c2c2e}
 .mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
 .mesh i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform;animation:drift 32s ease-in-out infinite alternate}
 .mesh i:nth-child(1){width:70vmax;height:70vmax;top:-25vmax;right:-20vmax;background:var(--m1);opacity:.75}
+html[data-theme=dark] .mesh i{opacity:.55!important}
 .mesh i:nth-child(2){width:60vmax;height:60vmax;top:30vh;left:-25vmax;background:var(--m2);opacity:.7;animation-duration:38s;animation-delay:-8s}
 .mesh i:nth-child(3){width:55vmax;height:55vmax;bottom:-25vmax;right:-10vmax;background:var(--m3);opacity:.65;animation-duration:44s;animation-delay:-16s}
 .mesh i:nth-child(4){width:40vmax;height:40vmax;top:10vh;left:20vw;background:var(--m4);opacity:.5;animation-duration:50s;animation-delay:-4s}
@@ -505,28 +509,22 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .cdm-d b{font-size:24px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cdm-d i{font-style:normal;font-size:11.5px;color:var(--text2);font-weight:600}
 .cdm-add{gap:6px;padding:7px 14px;color:var(--blue);font-weight:600;font-size:14px}
-.bnrs{display:grid;gap:12px;margin-bottom:14px}
-.bnr{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:104px;border:0;border-radius:28px;padding:18px 20px;overflow:hidden;color:#fff;text-align:right;isolation:isolate;
-  background:linear-gradient(125deg,var(--a),var(--b));box-shadow:0 18px 36px -18px var(--b),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.3);transition:transform .4s var(--spring),box-shadow .3s}
+.bnrs{display:grid;gap:8px;margin-bottom:14px}
+.bnr{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:66px;border-radius:20px;padding:10px 14px;text-align:right;color:var(--text);font:inherit;
+  background:linear-gradient(270deg,color-mix(in srgb,var(--b) 13%,transparent),transparent 70%),var(--card);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:.5px solid var(--glass-b);box-shadow:0 6px 20px -10px rgba(0,0,0,.12),inset 0 1px 0 var(--glass-hi);transition:transform .35s var(--spring)}
 .bnr:active{transform:scale(.97)}
-.bnr::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.25),transparent 55%)}
-.bnr::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;animation:sheen 7s ease-in-out infinite}
-@keyframes sheen{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
-.bnr-glow{position:absolute;width:180px;height:180px;border-radius:50%;left:-40px;top:-60px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 65%);z-index:-1;animation:glowMove 9s ease-in-out infinite alternate}
-@keyframes glowMove{to{transform:translate(40px,30px) scale(1.15)}}
-.bnr-dist{position:absolute;left:62px;bottom:-16px;font-size:80px;font-weight:900;letter-spacing:-.05em;color:rgba(255,255,255,.14);z-index:-1;direction:ltr}
+.bnr-b{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.02em;direction:ltr;
+  background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 14px -6px var(--b),inset 0 1px 0 rgba(255,255,255,.4)}
 .bnr-main{flex:1;min-width:0}
-.bnr-name{font-size:24px;font-weight:800;letter-spacing:-.03em;text-shadow:0 1px 10px rgba(0,0,0,.12)}
-.bnr-sub{font-size:14px;opacity:.9;margin-top:2px;font-weight:600}
-.bnr-pr{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.bnr-pr span{font-size:11.5px;opacity:.85;font-weight:700}
-.bnr-pr b{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.bnr-chev{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex-shrink:0;border:.5px solid rgba(255,255,255,.35)}
-.dist-hero{position:relative;border-radius:28px;padding:18px;margin-bottom:4px;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(125deg,var(--a),var(--b));box-shadow:0 18px 36px -18px var(--b),inset 0 1px 0 rgba(255,255,255,.45)}
+.bnr-name{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.bnr-sub{font-size:13px;color:var(--text2);margin-top:1px}
+.bnr-pr{display:flex;flex-direction:column;align-items:flex-end;text-align:left}
+.bnr-pr b{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.bnr-pr span{font-size:11px;color:var(--text2);font-weight:600}
+.dist-hero{position:relative;border-radius:24px;padding:16px;margin-bottom:4px;overflow:hidden;isolation:isolate;background:linear-gradient(270deg,color-mix(in srgb,var(--b) 16%,transparent),transparent 75%),var(--card);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.dist-hero .bnr-glow,.dist-hero .bnr-dist{display:none}
 .dist-hero .bnr-dist{bottom:-18px}
-.dist-sum .cat-k,.dist-sum .cat-side,.dist-sum .pbar-l{color:rgba(255,255,255,.88)}.dist-sum .cat-side b{color:#fff}
-.dist-sum .pbar{background:rgba(255,255,255,.25)}.dist-sum .pbar i{background:#fff}
-.dist-sum .cap{color:rgba(255,255,255,.85)}
 .hub-hero{position:relative;height:min(56vh,460px);margin:calc(-52px - var(--safe-t)) -16px 0;border-radius:0 0 34px 34px;overflow:hidden;color:#fff}
 .hub-img{position:absolute;inset:0;background-size:cover;background-position:center;animation:heroIn .7s var(--ease)}
 .hub-fade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,var(--bg) 4%,color-mix(in srgb,var(--bg) 40%,transparent) 45%,transparent)}
@@ -576,6 +574,58 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .spk #sparkBodyInline .card{background:var(--fill);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .spk #sparkBodyInline .btn{background:#0a84ff}
 .spk #sparkBodyInline .btn[disabled]{background:var(--green)!important}
+
+
+/* ===== ideas v2 (clean) ===== */
+.spx{border-radius:26px;overflow:hidden;margin-bottom:14px;box-shadow:0 22px 44px -22px rgba(60,70,255,.7)}
+.spx-top{position:relative;display:block;width:100%;border:0;text-align:right;color:#fff;padding:16px 18px 14px;background:linear-gradient(135deg,#0a84ff 0%,#4f5bff 55%,#8a4dff 100%);overflow:hidden;isolation:isolate;font:inherit}
+.spx-top::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 50%)}
+.spx-glow{position:absolute;width:220px;height:220px;border-radius:50%;left:-60px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 65%);z-index:-1;animation:glowMove 10s ease-in-out infinite alternate}
+.spx-row{display:flex;justify-content:space-between;align-items:center}
+.spx-k{font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.92}
+.spx-st{font-size:13px;font-weight:700;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.spx-t{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:10px 0 10px;text-shadow:0 1px 12px rgba(0,0,0,.12)}
+.spx-cat{font-size:13px;opacity:.88;font-weight:600}
+.spx-chev{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;transition:transform .4s var(--spring)}
+.spx.open .spx-chev{transform:rotate(-90deg)}
+.spx-body{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);padding:14px 16px 16px;animation:fadeUp .4s var(--ease)}
+.spx-tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}.spx-tools .seg{flex:1}.spx-tools .seg button{font-size:12.5px;padding:6px 1px}
+.spx-tools .bm{width:36px;height:36px;font-size:18px;flex-shrink:0}
+.spx-body .spark-text{font-size:16.5px}
+.spx-body .card{background:var(--fill);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.spx-body .btn{background:linear-gradient(135deg,#0a84ff,#5e5ce6)}
+.spx-body .btn[disabled]{background:var(--green)!important}
+.spx-body .group{background:var(--fill);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.qcw{border-radius:22px;background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--glass-b);box-shadow:0 6px 24px -8px rgba(0,0,0,.08),inset 0 1px 0 var(--glass-hi);padding:6px;transition:box-shadow .3s}
+.qcw.act{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 55%,transparent),0 14px 30px -14px rgba(10,132,255,.45)}
+.qc-row2{display:flex;align-items:center;gap:6px}
+.qc-ic{width:36px;display:grid;place-items:center;color:var(--text3)}
+.qcw.act .qc-ic{color:var(--blue)}
+.qc-in2{flex:1;min-width:0;border:0;background:none;outline:none;font-size:17px;color:var(--text);padding:10px 0}
+.qc-send2{width:38px;height:38px;border-radius:50%;border:0;background:var(--fill2);color:var(--text3);display:grid;place-items:center;transition:background .2s,color .2s,transform .3s var(--spring)}
+.qcw.act .qc-send2{background:var(--blue);color:#fff}
+.qc-send2:active{transform:scale(.85)}
+.qc-more{display:none;padding:6px 8px 8px}
+.qcw.act .qc-more{display:block;animation:fadeUp .35s var(--ease)}
+.qc-lbl{font-size:12px;font-weight:600;color:var(--text2);margin:8px 2px 6px}
+.qchip{background:var(--fill)!important;color:var(--text)!important;display:inline-flex;align-items:center;gap:6px}
+.qchip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--t)}
+.qchip.on{background:var(--text)!important;color:var(--bg)!important}
+.ish{display:flex;align-items:center;gap:8px;margin:20px 6px 8px;font-size:15px;font-weight:700;color:var(--s)}
+.ish b{font-family:var(--round);font-size:13px;color:var(--text3);font-weight:700}
+.igroup{border-radius:18px}
+.irow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 14px;text-align:right;color:var(--text);font:inherit;position:relative;transition:background .15s}
+.irow+.irow::before{content:'';position:absolute;top:0;right:50px;left:0;border-top:.5px solid var(--sep)}
+.irow:active{background:var(--press)}
+.ist{width:22px;height:22px;border-radius:50%;border:2px solid var(--s);flex-shrink:0;display:grid;place-items:center;color:#fff}
+.irow.done .ist{background:var(--s)}
+.irow.done .it{color:var(--text2);text-decoration:line-through}
+.it{font-size:16.5px;font-weight:500;line-height:1.3}
+.ipr{color:var(--orange);font-weight:800;font-family:var(--round)}
+.im{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text2);margin-top:3px;flex-wrap:wrap}
+.im i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.iring{width:24px;height:24px;flex-shrink:0}
+.iempty{text-align:center;padding:30px 10px}.iempty b{display:block;font-size:18px;margin-bottom:4px}
 
 /* ===== toast ===== */
 .toast{position:fixed;top:calc(var(--safe-t) + 8px);left:50%;transform:translate(-50%,-160%);z-index:400;background:var(--elev);color:var(--text);padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 .5px var(--sep);transition:transform .55s var(--spring);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -641,7 +691,7 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='6.1.0';
+const APP_VER='6.3.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1514,28 +1564,38 @@ function seedIdeas(){if(localStorage.getItem('pulse.ideasSeeded'))return;localSt
     tasks:[{id:'t1',t:'לרכז את נושאי הסילבוס',done:true},{id:'t2',t:'לכתוב 50 כרטיסיות ראשונות',done:false},{id:'t3',t:'לתרגל עם חבר',done:false},{id:'t4',t:'לחזור לפני המבחן',done:false}]});
   persist()}
 const iprog=i=>i.tasks&&i.tasks.length?i.tasks.filter(t=>t.done).length/i.tasks.length:(i.status==='done'?1:0);
-function ideaCard(i,k){const c=ICAT[i.cat]||ICAT.gen,p=IPRIO[i.prio]||IPRIO.mid,pr=iprog(i),n=(i.tasks||[]).length;
-  return `<button class="card idea rise ${i.status==='done'?'done':''}" style="animation-delay:${k*45}ms;--ic:${c[1]}" data-act="openIdea" data-arg="${i.id}">
-  <div class="idea-h"><span class="itag" style="--t:${c[1]}">${c[0]}</span><span class="itag" style="--t:${p[1]}">עדיפות ${p[0]}</span>${i.sample?'<span class="tag-s">דוגמה</span>':''}<span class="idea-st">${ISTAT[i.status][0]}</span></div>
-  <div class="idea-t">${esc(i.title)}</div><div class="cap">${fmtDate(i.created)}${n?` · ${i.tasks.filter(t=>t.done).length}/${n} שלבים`:''}</div>
-  ${n?`<div class="ibar"><i style="width:${(pr*100).toFixed(0)}%"></i></div>`:''}</button>`}
-function ideaListHTML(){const L_=state.ideas.filter(i=>ideaFilter==='all'||i.status===ideaFilter).sort((a,b)=>(a.status==='done')-(b.status==='done')||({high:0,mid:1,low:2}[a.prio]-{high:0,mid:1,low:2}[b.prio])||b.created-a.created);
-  return L_.length?L_.map(ideaCard).join(''):`<div class="card cap" style="text-align:center;padding:26px">${ideaFilter==='all'?'הכספת ריקה. זרוק לכאן את הרעיון הראשון.':'אין רעיונות בסינון הזה'}</div>`}
-function ideaFiltersHTML(){const cnt=s=>state.ideas.filter(i=>s==='all'||i.status===s).length;return `<div class="ifilters">${[['all','הכל'],...Object.entries(ISTAT).map(([k,[e,l]])=>[k,`${e} ${l}`])].map(([k,l])=>`<button class="chip ${ideaFilter===k?'on':''}" data-act="ideaFilter" data-arg="${k}">${l} <span class="cnt">${cnt(k)}</span></button>`).join('')}</div>`}
-R.ext=()=>{const hasS=state.ideas.some(i=>i.sample);return{title:'רעיונות',sub:'כספת הרעיונות והפרויקטים שלי',html:`
+const ISTAT_C={hot:'#ff453a',dev:'#ff9f0a',future:'#0a84ff',done:'#30d158'};
+const PRIO_M={high:'!!!',mid:'!!',low:'!'};
+function ideaRow(i,k){const c=ICAT[i.cat]||ICAT.gen,n=(i.tasks||[]).length,d=n?i.tasks.filter(t=>t.done).length:0,pr=iprog(i),C=2*Math.PI*9;
+  return `<button class="irow ${i.status==='done'?'done':''}" data-act="openIdea" data-arg="${i.id}" style="--s:${ISTAT_C[i.status]};animation-delay:${k*35}ms">
+  <span class="ist">${i.status==='done'?icon('check',13,3.2):''}</span>
+  <div class="cm"><div class="it">${i.prio==='high'||i.prio==='mid'?`<b class="ipr">${PRIO_M[i.prio]}</b> `:''}${esc(i.title)}</div>
+  <div class="im"><i style="background:${c[1]}"></i>${c[0]} · ${fmtDate(i.created)}${n?` · ${d}/${n} שלבים`:''}</div></div>
+  ${n?`<svg class="iring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="var(--fill2)" stroke-width="3" fill="none"/><circle cx="12" cy="12" r="9" stroke="var(--s)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 12 12)"/></svg>`:''}${chev()}</button>`}
+function ideaListHTML(){const pr={high:0,mid:1,low:2},sorted=state.ideas.slice().sort((a,b)=>pr[a.prio]-pr[b.prio]||b.created-a.created);
+  if(!state.ideas.length)return `<div class="iempty"><div class="ph-ic" style="width:64px;height:64px;border-radius:20px;margin:0 auto 12px">${icon('bulb',30,2)}</div><b>הכספת ריקה</b><div class="cap">כתוב למעלה את הרעיון הראשון שלך.</div></div>`;
+  const secs=ideaFilter==='all'?Object.keys(ISTAT):[ideaFilter];let h='',k=0;
+  for(const st of secs){const L_=sorted.filter(i=>i.status===st);if(!L_.length&&ideaFilter==='all')continue;
+    h+=`<div class="ish" style="--s:${ISTAT_C[st]}"><span>${ISTAT[st][1]}</span><b>${L_.length}</b></div>`;
+    h+=L_.length?`<div class="group igroup">${L_.map(i=>ideaRow(i,k++)).join('')}</div>`:`<div class="cap" style="text-align:center;padding:20px">אין רעיונות כאן עדיין</div>`}
+  if(state.ideas.some(i=>i.sample))h+=`<p class="gfoot" style="text-align:center;margin-top:14px">כולל 2 רעיונות לדוגמה · <a href="#" data-act="delIdeaSamples" style="color:var(--red);text-decoration:none">מחיקת הדוגמאות</a></p>`;
+  return h}
+function ideaFiltersHTML(){return seg('ifl',[['all','הכל'],...Object.entries(ISTAT).map(([k,[e,l]])=>[k,l])],ideaFilter)}
+R.ext=()=>({title:'רעיונות',sub:'כספת הרעיונות והפרויקטים שלי',html:`
   ${sparkInline()}
-  <div class="card qc rise"><div class="qc-row"><input id="qcIn" class="qc-in" maxlength="90" placeholder="זרוק רעיון חדש שעלה לך עכשיו..." enterkeyhint="send"><button class="qc-send" data-act="qcSave" aria-label="שמירה">${icon('up',20,2.6)}</button></div>
-    <div class="qc-opts"><div class="qc-cats">${Object.entries(ICAT).map(([k,[l,c]])=>`<button class="qchip ${qc.cat===k?'on':''}" style="--t:${c}" data-act="qcCat" data-arg="${k}">${l}</button>`).join('')}</div>
-    <div class="qc-prio">${Object.entries(IPRIO).map(([k,[l,c]])=>`<button class="qdot ${qc.prio===k?'on':''}" style="--t:${c}" data-act="qcPrio" data-arg="${k}">${l}</button>`).join('')}</div></div></div>
-  ${hasS?`<div class="card sample-bar rise"><div class="cm"><b style="font-size:15px">שני רעיונות לדוגמה</b><div class="cap">כדי שתראה את העיצוב. מחק אותם כשתרצה.</div></div><button class="tb-btn txt glass" style="color:var(--red)" data-act="delIdeaSamples">מחיקה</button></div>`:''}
-  <div id="ifl">${ideaFiltersHTML()}</div><div id="ilist">${ideaListHTML()}</div>`,
-  after:()=>{const i=$('#qcIn');i&&i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.qcSave()}})}}};
+  <div class="qcw" id="qcw"><div class="qc-row2"><span class="qc-ic">${icon('bulb',20,2)}</span><input id="qcIn" class="qc-in2" maxlength="90" placeholder="רעיון חדש…" enterkeyhint="send" autocomplete="off"><button class="qc-send2" data-act="qcSave" aria-label="שמירה">${icon('up',18,2.8)}</button></div>
+    <div class="qc-more"><div class="qc-lbl">תחום</div><div class="qc-cats">${Object.entries(ICAT).map(([k,[l,c]])=>`<button class="qchip ${qc.cat===k?'on':''}" style="--t:${c}" data-act="qcCat" data-arg="${k}">${l}</button>`).join('')}</div>
+    <div class="qc-lbl">עדיפות</div>${seg('qcp',[['low','נמוכה'],['mid','בינונית'],['high','גבוהה']],qc.prio)}</div></div>
+  <div style="margin:18px 0 6px" id="ifl">${ideaFiltersHTML()}</div><div id="ilist">${ideaListHTML()}</div>`,
+  after:()=>{const i=$('#qcIn'),w=$('#qcw');if(!i)return;i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.qcSave()}});
+    const on=()=>w.classList.add('act');i.addEventListener('focus',on);i.addEventListener('input',on);
+    document.addEventListener('pointerdown',ev=>{const q=$('#qcw');if(q&&!q.contains(ev.target)&&!($('#qcIn').value||'').trim())q.classList.remove('act')},{capture:true})}});
 function ideaBody(i){const n=i.tasks.length,d=i.tasks.filter(t=>t.done).length,pr=iprog(i),C=2*Math.PI*20;
   return `<input class="idea-title" data-idea="title" maxlength="90" value="${esc(i.title)}" placeholder="שם הרעיון">
   <div class="cap" style="margin:0 2px 12px">נוצר ב-${fmtDateLong(i.created)}</div>
   <div class="card" style="padding:10px">${seg('istat',Object.entries(ISTAT).map(([k,[e,l]])=>[k,`${e} ${l}`]),i.status)}</div>
   <div class="glbl" style="margin-top:14px">תחום</div><div class="qc-cats" style="margin:0 4px">${Object.entries(ICAT).map(([k,[l,c]])=>`<button class="qchip ${i.cat===k?'on':''}" style="--t:${c}" data-act="iCat" data-arg="${k}">${l}</button>`).join('')}</div>
-  <div class="glbl">עדיפות</div><div class="qc-prio" style="margin:0 4px">${Object.entries(IPRIO).map(([k,[l,c]])=>`<button class="qdot ${i.prio===k?'on':''}" style="--t:${c}" data-act="iPrio" data-arg="${k}">${l}</button>`).join('')}</div>
+  <div class="glbl">עדיפות</div>${seg('ipr',[['low','נמוכה'],['mid','בינונית'],['high','גבוהה']],i.prio)}
   <div class="glbl">תיאור, הערות ופרומפטים</div><textarea class="mnote idesc" data-idea="desc" placeholder="פתח כאן את הרעיון: מה הוא עושה, איך הוא נראה, פרומפט לקלוד...">${esc(i.desc||'')}</textarea>
   <div class="glbl" style="display:flex;justify-content:space-between;align-items:center"><span>שלבי ביצוע</span><span class="iprog-r"><svg viewBox="0 0 48 48" width="34" height="34"><circle cx="24" cy="24" r="20" stroke="var(--fill2)" stroke-width="6" fill="none"/><circle cx="24" cy="24" r="20" stroke="var(--green)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 24 24)" style="transition:stroke-dashoffset .6s var(--ease)"/></svg><b class="r">${Math.round(pr*100)}%</b></span></div>
   <div class="group">${i.tasks.map(t=>`<div class="cell"><button class="mchk ${t.done?'on':''}" data-act="iTask" data-arg="${t.id}" aria-label="סמן">${icon('check',15,3)}</button><div class="cm"><div class="ct" style="${t.done?'color:var(--text2);text-decoration:line-through':''}">${esc(t.t)}</div></div><button class="tb-btn" style="width:30px;height:30px;color:var(--text3)" data-act="iTaskDel" data-arg="${t.id}" aria-label="מחק שלב">${icon('x',15,2.4)}</button></div>`).join('')}
@@ -1547,13 +1607,13 @@ function openIdea(id){const i=state.ideas.find(x=>x.id===id);if(!i)return;curIde
 function bindIdeaBody(){const t=$('#sheet .idesc');t&&autoGrow(t);const ti=$('#iTaskIn');ti&&ti.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.iTaskAdd()}})}
 function reIdea(focusTask){const i=state.ideas.find(x=>x.id===curIdea);if(!i)return;i.u=Date.now();save();const b=$('#ideaBody');if(b){b.innerHTML=ideaBody(i);bindIdeaBody();if(focusTask){const ti=$('#iTaskIn');ti&&ti.focus()}}}
 const curI=()=>state.ideas.find(x=>x.id===curIdea);
-function updIdeaList(){const l=$('#ilist'),f=$('#ifl');if(l)l.innerHTML=ideaListHTML();if(f)f.innerHTML=ideaFiltersHTML()}
+function updIdeaList(){const l=$('#ilist');if(l)l.innerHTML=ideaListHTML()}
 Object.assign(ACT,{
   qcCat:k=>{qc.cat=k;$$('[data-act="qcCat"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));vibrate(4)},
   qcPrio:k=>{qc.prio=k;$$('[data-act="qcPrio"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));vibrate(4)},
   qcSave:()=>{const inp=$('#qcIn'),t=(inp&&inp.value||'').trim();if(!t){inp&&inp.focus();return toast('כתוב כותרת לרעיון')}
-    state.ideas.push({id:uid(),u:Date.now(),title:t,cat:qc.cat,prio:qc.prio,status:qc.prio==='high'?'hot':'future',created:Date.now(),desc:'',tasks:[]});save();inp.value='';vibrate([10,40,10]);toast('💡 הרעיון נשמר בכספת');
-    if(ideaFilter!=='all'&&ideaFilter!==(qc.prio==='high'?'hot':'future'))ideaFilter='all';updIdeaList()},
+    state.ideas.push({id:uid(),u:Date.now(),title:t,cat:qc.cat,prio:qc.prio,status:qc.prio==='high'?'hot':'future',created:Date.now(),desc:'',tasks:[]});save();inp.value='';vibrate([10,40,10]);toast('💡 הרעיון נשמר בכספת');$('#qcw').classList.remove('act');inp.blur();
+    if(ideaFilter!=='all'&&ideaFilter!==(qc.prio==='high'?'hot':'future')){ideaFilter='all';moveKnob('ifl','all')}updIdeaList()},
   ideaFilter:k=>{ideaFilter=k;vibrate(4);updIdeaList()},
   openIdea:id=>openIdea(id),
   iCat:k=>{curI().cat=k;reIdea()},iPrio:k=>{curI().prio=k;reIdea()},
@@ -1566,7 +1626,7 @@ Object.assign(ACT,{
   iDel:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(!(await confirmSheet('למחוק את הרעיון?','הרעיון ושלבי הביצוע שלו יימחקו.','מחיקה',true)))return;state.ideas=state.ideas.filter(x=>x.id!==id);state.deleted.push(id);save();refresh()},
   delIdeaSamples:async()=>{if(!(await confirmSheet('למחוק את רעיונות הדוגמה?','','מחיקה',true)))return;state.ideas.filter(x=>x.sample).forEach(x=>state.deleted.push(x.id));state.ideas=state.ideas.filter(x=>!x.sample);save();refresh()}
 });
-const _seg3=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='istat'){moveKnob(n,v);const i=curI();i.status=v;i.u=Date.now();save();vibrate(4);return}_seg3(a)};
+const _seg3=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='ifl'){moveKnob(n,v);ideaFilter=v;vibrate(4);updIdeaList();return}if(n==='qcp'){moveKnob(n,v);qc.prio=v;vibrate(4);return}if(n==='ipr'){moveKnob(n,v);const i=curI();i.prio=v;i.u=Date.now();save();vibrate(4);return}if(n==='istat'){moveKnob(n,v);const i=curI();i.status=v;i.u=Date.now();save();vibrate(4);return}_seg3(a)};
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.idea;if(!f||!curIdea)return;const i=curI();i[f]=t.value;i.u=Date.now();if(t.tagName==='TEXTAREA')autoGrow(t);clearTimeout(ideaT);ideaT=setTimeout(save,400)});
 let ideaT=null;
 
@@ -1698,11 +1758,13 @@ function sparkSheetBody(i){const S=sparkState(),[cat,title,text,q,opts,ans]=SPAR
   ${picked!=null?`<div class="quiz-r ${picked===ans?'ok':''}">${picked===ans?'נכון! 🎉':'כמעט. התשובה הנכונה מסומנת בירוק.'}</div>`:''}</div>
   ${learned&&(!isToday||doneToday)?`<button class="btn" style="background:var(--green)" disabled>✓ ${isToday?'נלמד היום':'נלמד'} · רצף ${sparkStreak()} 🔥</button>`:`<button class="btn" data-act="sparkLearn" data-arg="${i}">הבנתי · סמן שלמדתי היום</button>`}
   <div class="group" style="margin-top:14px"><button class="cell link" data-act="sparkArchive">ארכיון, מועדפים והעדפות ${chev()}</button></div>`}
-function sparkInline(){const S=sparkState(),i=todaySpark(),[cat,title]=SPARKS[i],c=SPARK_CATS[cat],st=sparkStreak(),done=learnedToday(),open=!!S.open,all=S.cats.length===Object.keys(SPARK_CATS).length;
-  return `<div class="card spk rise ${open?'open':''}" id="sparkInline"><button class="spk-h" data-act="sparkToggle"><span class="spk-dot ${done?'done':''}"></span><span class="spk-k">נושא היום</span><span class="spk-c"><i style="background:${c[1]}"></i>${c[0]}</span><span class="spk-st ${st?'on':''}">🔥 <b class="r">${st}</b></span><span class="spk-chev">${icon('chevL',15,2.6)}</span></button>
-  <div class="spk-t">${esc(title)}</div>
-  ${open?`<div class="spk-f">${[['all','הכל'],...Object.entries(SPARK_CATS).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button class="spk-chip ${(k==='all'&&all)||(!all&&S.cats.length===1&&S.cats[0]===k)?'on':''}" data-act="sparkOnly" data-arg="${k}">${k!=='all'?`<i style="background:${SPARK_CATS[k][1]}"></i>`:''}${l}</button>`).join('')}</div>
-  <div id="sparkBodyInline">${sparkSheetBody(i).replace(/<div class="spark-top">[\s\S]*?<\/div>\s*<h3 class="spark-title">[\s\S]*?<\/h3>/,'<div class="spark-top"><span class="cap">דקת קריאה · '+esc(c[0])+'</span><button class="bm '+(S.saved.includes(sparkId(i))?'on':'')+'" data-act="sparkSave" data-arg="'+i+'" aria-label="שמירה למועדפים">'+(S.saved.includes(sparkId(i))?'★':'☆')+'</button></div>')}</div>`:`<div class="cap" style="margin-top:4px">${done?'✓ למדת היום · ':''}לחץ לפתיחה · דקת קריאה</div>`}</div>`}
+function sparkInline(){const S=sparkState(),i=todaySpark(),[cat,title]=SPARKS[i],c=SPARK_CATS[cat],st=sparkStreak(),done=learnedToday(),open=!!S.open,all=S.cats.length===Object.keys(SPARK_CATS).length,saved=S.saved.includes(sparkId(i));
+  const body=open?sparkSheetBody(i).replace(/<div class="spark-top">[\s\S]*?<\/div>\s*<h3 class="spark-title">[\s\S]*?<\/h3>/,''):'';
+  return `<div class="spx rise ${open?'open':''}" id="sparkInline"><button class="spx-top" data-act="sparkToggle"><span class="spx-glow"></span>
+    <div class="spx-row"><span class="spx-k">✦ נושא היום</span><span class="spx-st">🔥 <b class="r">${st}</b></span></div>
+    <div class="spx-t">${esc(title)}</div>
+    <div class="spx-row"><span class="spx-cat">${c[0]} · דקת קריאה${done?' · ✓ נלמד':''}</span><span class="spx-chev">${icon('chevL',16,2.8)}</span></div></button>
+  ${open?`<div class="spx-body"><div class="spx-tools">${seg('spf',[['all','הכל'],['hist','היסטוריה'],['phys','פיזיקה'],['daily','יומיום'],['med','מוח']],all?'all':S.cats.length===1?S.cats[0]:'all')}<button class="bm ${saved?'on':''}" data-act="sparkSave" data-arg="${i}" aria-label="שמירה למועדפים">${saved?'★':'☆'}</button></div><div id="sparkBodyInline">${body}</div></div>`:''}</div>`}
 let curSpark=null;
 function openSpark(i){curSpark=+i;openSheet(`<div id="sparkBody">${sparkSheetBody(+i)}</div>`,shBar('',`<span></span>`,`<button class="sh-btn b" data-act="closeSheet">סגור</button>`));sheetOnClose=()=>{curSpark=null;if(cur()==='ext'||cur()==='spark')refresh()}}
 const reSpark=()=>{const b=$('#sparkBody');if(b&&curSpark!=null)b.innerHTML=sparkSheetBody(curSpark);const w=$('#sparkInline');if(w)w.outerHTML=sparkInline()};
@@ -1723,7 +1785,7 @@ Object.assign(ACT,{
   sparkOnly:k=>{const S=sparkState();S.cats=k==='all'?Object.keys(SPARK_CATS):[k];vibrate(4);sparkSave();reSpark()},
   sparkCat:k=>{const S=sparkState();if(S.cats.includes(k)){if(S.cats.length===1)return toast('צריך לבחור לפחות קטגוריה אחת');S.cats=S.cats.filter(x=>x!==k)}else S.cats=[...S.cats,k];sparkSave();refresh()}
 });
-const _seg4=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='sptab'){sparkTab=v;refresh();return}_seg4(a)};
+const _seg4=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='spf'){moveKnob(n,v);setTimeout(()=>ACT.sparkOnly(v),180);return}if(n==='sptab'){sparkTab=v;refresh();return}_seg4(a)};
 function mergeSpark(a,b){if(!a)return b;if(!b)return a;return{u:Math.max(a.u||0,b.u||0),cats:((a.u||0)>=(b.u||0)?a:b).cats,learned:{...(b.learned||{}),...(a.learned||{})},saved:[...new Set([...(a.saved||[]),...(b.saved||[])])],days:[...new Set([...(a.days||[]),...(b.days||[])])].sort(),quiz:{...(b.quiz||{}),...(a.quiz||{})}}}
 
 /* ==========================================================
@@ -1733,17 +1795,16 @@ Object.assign(RCAT,{'10':{l:'10 ק״מ',n:'ריצת 10 ק״מ',s:'10K',d:10,a:'#
 const RORDER=['10','15','21','42'];
 catOfDist=d=>d>=40?'42':d>=20?'21':d>=14?'15':d>=9?'10':null;
 function bannerHTML(k,i){const c=RCAT[k],list=state.results.filter(r=>r.cat===k),pr=prOf(k);
-  return `<button class="bnr rise" style="--a:${c.a};--b:${c.b};animation-delay:${i*70}ms" data-act="push" data-arg="dist:${k}">
-  <span class="bnr-glow"></span><span class="bnr-dist r">${c.s}</span>
+  return `<button class="bnr rise" style="--a:${c.a};--b:${c.b};animation-delay:${i*50}ms" data-act="push" data-arg="dist:${k}">
+  <span class="bnr-b r">${c.s.replace(/\.\d/,'')}</span>
   <div class="bnr-main"><div class="bnr-name">${c.n}</div><div class="bnr-sub">${list.length?`${list.length} ${list.length===1?'ריצה':'ריצות'}`:'עוד אין ריצות'}</div></div>
-  <div class="bnr-pr">${pr?`<span>שיא אישי</span><b class="r ltr">${fmtDur(pr.dur)}</b>`:`<span>שיא אישי</span><b class="r" style="opacity:.6">—</b>`}</div>
-  <span class="bnr-chev">${icon('chevL',18,2.6)}</span></button>`}
+  <div class="bnr-pr">${pr?`<b class="r ltr">${fmtDur(pr.dur)}</b><span>שיא אישי</span>`:''}</div>${chev()}</button>`}
 function cdCompact(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.now()))/DAY);return `<button class="cdm glass rise" style="${distGrad(g.dist)};animation-delay:${i*50}ms" data-act="editRace" data-arg="${g.id}"><span class="cdm-ic">${icon('flag',15,2.2)}</span><span class="cdm-t"><b>${esc(g.name)}</b><i>${fmtDate(g.raceDate)}${g.sample?' · דוגמה':''}</i></span><span class="cdm-d"><b class="r">${days}</b><i>ימים</i></span></button>`}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`
   <div class="cdm-row">${up.map(cdCompact).join('')}<button class="cdm cdm-add glass" data-act="editRace" aria-label="מרוץ חדש">${icon('plus',18,2.6)}<span>מרוץ</span></button></div>
   <div class="bnrs">${RORDER.map(bannerHTML).join('')}</div>
-  ${hasS?`<div class="card sample-bar rise"><div class="cm"><b style="font-size:15px">יש כאן נתוני דוגמה</b><div class="cap">שתי ריצות ומרוץ לדוגמה. מחק אותם כשתוסיף את שלך.</div></div><button class="tb-btn txt glass" style="color:var(--red)" data-act="delSamples">מחיקה</button></div>`:''}
+  ${hasS?`<p class="gfoot" style="text-align:center;margin:-4px 0 14px">כולל ריצות ומרוץ לדוגמה · <a href="#" data-act="delSamples" style="color:var(--red);text-decoration:none">מחיקת הדוגמאות</a></p>`:''}
   ${volCard()}
   <div class="sec"><h2>מפת המרוצים והריצות</h2></div>
   ${mapCard()}
@@ -1757,7 +1818,7 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
   after:()=>{animateIn();drawMap()}}};
 R.dist=k=>{catSel=k;const c=RCAT[k],list=state.results.filter(r=>r.cat===k);
   return{title:`ריצות ${c.l}`,html:`<div class="dist-hero rise" style="--a:${c.a};--b:${c.b}"><span class="bnr-glow"></span><span class="bnr-dist r" style="font-size:64px">${c.s}</span>${catSummary().replace('class="card rise"','class="dist-sum"')}</div>
-  <button class="btn" style="background:linear-gradient(135deg,${c.a},${c.b})" data-act="newResult">${icon('plus',18,2.6)} הוסף ריצה חדשה</button>
+  <button class="btn" data-act="newResult">${icon('plus',18,2.6)} הוסף ריצה חדשה</button>
   <div class="sec"><h2>הריצות שלי</h2><span class="cap">${list.length||''}</span></div>
   ${list.map(memCard).join('')||`<div class="card empty"><div class="ei" style="background:linear-gradient(135deg,${c.a},${c.b})">${icon('run',28,2.2)}</div><b>עוד אין ריצות ב${c.l}</b><div class="cap" style="font-size:15px">הוסף את הריצה הראשונה עם תמונה, ותראה כאן את כל ההיסטוריה.</div></div>`}
   ${list.length?`<div class="sec"><h2>מגמת שיפור</h2></div><div class="card" style="padding:14px 10px 8px 4px"><div style="padding:0 6px 0 10px">${seg('rcm',[['time','זמן סיום'],['pace','קצב']],rcMode)}</div><div class="mh" id="rmh" style="padding:0 10px 0 6px;margin-top:12px"></div><div class="chart" id="rchart"></div></div>`:''}`,
