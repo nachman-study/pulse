@@ -360,6 +360,46 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 .ph b{font-size:22px;letter-spacing:-.02em}
 .ph p{color:var(--text2);font-size:15.5px;line-height:1.55;margin:8px 0 0;max-width:300px}
 
+
+/* medicine roadmap */
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.tiles2 .card{margin:0}
+.tiles2 .cat-v{font-size:34px}
+.mparts{display:grid;gap:6px;margin-top:8px}
+.mparts div{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;font-size:12.5px;color:var(--text2)}
+.mparts i{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;display:block}
+.mparts b{display:block;height:100%;border-radius:3px;background:linear-gradient(270deg,#30d158,#0a84ff);transform-origin:right;animation:barIn 1s var(--ease) both}
+.stpill{border:0;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;background:var(--fill);color:var(--text2);transition:transform .25s var(--spring)}
+.stpill:active{transform:scale(.92)}
+.stpill.done{background:rgba(52,199,89,.16);color:var(--green)}.stpill.current{background:rgba(10,132,255,.15);color:var(--blue)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.mrow b{font-size:22px}
+.mtgt{margin-top:6px;display:flex;align-items:center;gap:8px}
+.mnum{width:92px;border:0;background:var(--fill);border-radius:10px;padding:8px 10px;text-align:center;font-family:var(--round);font-size:17px;font-weight:700;outline:none;color:var(--text);font-variant-numeric:tabular-nums;direction:ltr}
+.mnum.sm{width:70px}.mnum:focus{background:var(--fill2)}
+.mlist{display:grid;gap:2px}
+.mitem{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:.5px solid var(--sep)}
+.mlist .mitem:last-child{border-bottom:0}
+.mi-t{font-size:16px;transition:color .2s}
+.mitem.on .mi-t{color:var(--text2)}
+.mchk{width:28px;height:28px;border-radius:50%;border:2px solid var(--text3);background:none;display:grid;place-items:center;color:transparent;flex-shrink:0;padding:0;transition:background .25s,border-color .25s,transform .35s var(--spring)}
+.mchk.on{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.06)}
+.mchk:active{transform:scale(.85)}
+.msub{font-size:14px;font-weight:700;margin-bottom:6px}
+.mnote{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--fill);padding:10px 12px;font:inherit;font-size:14.5px;color:var(--text);resize:none;outline:none;min-height:40px;line-height:1.45}
+.mnote:focus{background:var(--fill2)}
+.ms-card.card{cursor:default}
+/* medals */
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.medal{border:0;border-radius:20px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text);transition:transform .35s var(--spring),box-shadow .3s}
+.medal:active{transform:scale(.94)}
+.medal.on{box-shadow:0 0 0 2px var(--b),var(--glass-sh)}
+.medal-c{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--round);font-weight:800;font-size:13px;background:conic-gradient(from 210deg,var(--a),var(--b),var(--a));box-shadow:inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18),0 8px 18px -8px var(--b);position:relative}
+.medal-c::after{content:'';position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+.medal.none .medal-c{filter:grayscale(1);opacity:.4}
+.medal-l{font-size:12.5px;font-weight:700}
+.medal-t{font-family:var(--round);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.medal.none .medal-t{color:var(--text3)}
+
 /* ===== toast ===== */
 .toast{position:fixed;top:calc(var(--safe-t) + 8px);left:50%;transform:translate(-50%,-160%);z-index:400;background:var(--elev);color:var(--text);padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;max-width:92vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 .5px var(--sep);transition:transform .55s var(--spring);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.show{transform:translate(-50%,0)}
@@ -422,7 +462,7 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='4.2.0';
+const APP_VER='5.0.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -495,7 +535,7 @@ function defaultJourney(){return[
   {id:'j1',u:1,status:'done',title:'בגרויות ופסיכומטרי',period:'2023 – 2024',desc:'השלמת בגרויות ושיפור ציון הפסיכומטרי.',sample:true},
   {id:'j2',u:1,status:'current',title:'מבחני מו״ר / מרק״ם',period:'2025 – 2026',desc:'הכנה למבחני הקבלה ולתחנות ההערכה.',sample:true},
   {id:'j3',u:1,status:'future',title:'לימודי רפואה',period:'2027 – 2033',desc:'שנות הלימוד בבית הספר לרפואה, ואחריהן סטאז׳.',sample:true}]}
-function defaultState(){return{v:3,updatedAt:0,settings:{name:'נחמן',theme:'auto',sound:true,voice:true,autoLock:true,goalKm:20,goalMin:150,goalRuns:3},runs:[],races:[],results:[],journey:defaultJourney(),predictor:null,deleted:[]}}
+function defaultState(){return{v:3,updatedAt:0,settings:{name:'נחמן',theme:'auto',sound:true,voice:true,autoLock:true,goalKm:20,goalMin:150,goalRuns:3},runs:[],races:[],results:[],journey:defaultJourney(),med:null,predictor:null,deleted:[]}}
 function normalize(s){const d=defaultState();if(!s||typeof s!=='object')return d;const o={...d,...s};o.settings={...d.settings,...(s.settings||{})};
   for(const k of['runs','races','results','deleted'])if(!Array.isArray(o[k]))o[k]=[];if(!Array.isArray(o.journey))o.journey=defaultJourney();o.runs=o.runs.filter(r=>r&&r.dist>0&&r.dur>0);sortAll(o);return o}
 function sortAll(o=state){o.runs.sort((a,b)=>b.date-a.date);(o.results||[]).sort((a,b)=>b.date-a.date);o.races.sort((a,b)=>a.raceDate-b.raceDate)}
@@ -909,7 +949,7 @@ function importFile(f){const rd=new FileReader();rd.onload=()=>{try{const o=JSON
   openSheet(`<h3>ייבוא גיבוי</h3><p class="msg">נמצאו ${(n.runs||[]).length} ריצות אימון ו-${(n.results||[]).length} תוצאות מרוץ. איך לייבא?</p><button class="btn" data-act="impMerge">מיזוג עם הקיים</button><button class="btn gray" style="color:var(--red)" data-act="impReplace">החלפה מלאה</button>`)}catch(e){toast('הקובץ אינו גיבוי תקין')}};rd.readAsText(f)}
 function mergeStates(a,b){const base=JSON.parse(JSON.stringify((a.updatedAt||0)>=(b.updatedAt||0)?a:b)),del=new Set([...(a.deleted||[]),...(b.deleted||[])]);
   for(const k of['runs','races','results','journey']){const m=new Map();for(const it of[...(a[k]||[]),...(b[k]||[])]){if(!it||!it.id||del.has(it.id))continue;const ex=m.get(it.id);if(!ex||(it.u||0)>(ex.u||0))m.set(it.id,it)}base[k]=[...m.values()];if(k==='journey')base[k].sort((x,y)=>(x.ord??0)-(y.ord??0))}
-  base.deleted=[...del].slice(-3000);base.updatedAt=Math.max(a.updatedAt||0,b.updatedAt||0);return normalize(base)}
+  if(a.med||b.med){base.med=((a.med&&a.med.u)||0)>=((b.med&&b.med.u)||0)?a.med:b.med}base.deleted=[...del].slice(-3000);base.updatedAt=Math.max(a.updatedAt||0,b.updatedAt||0);return normalize(base)}
 const toB64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function deriveKey(pass,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
@@ -1037,6 +1077,7 @@ function catSummary(){const c=RCAT[catSel],list=state.results.filter(r=>r.cat===
   else{pct=Math.min(1,list.length/5);lr=`${list.length} ${list.length===1?'מרוץ':'מרוצים'}`;ll='הוסף יעד במרוץ עתידי'}
   return `<div class="card rise" style="--a:${c.a};--b:${c.b}"><div class="cat-sum"><div><div class="cat-k">שיא אישי · ${c.l}</div><div class="cat-v ltr" style="text-align:right">${fmtDur(pr.dur)}</div></div><div class="cat-side"><b class="ltr">${fmtPace(pr.dur/c.d)}</b> דק׳/ק״מ<br><b>${list.length}</b> ${list.length===1?'מרוץ':'מרוצים'}</div></div>
   <div class="pbar"><i style="width:${(pct*100).toFixed(1)}%"></i></div><div class="pbar-l"><span>${lr}</span><span>${ll}</span></div></div>`}
+function medalsHTML(){return `<div class="medals">${Object.entries(RCAT).map(([k,c])=>{const pr=prOf(k);return `<button class="medal glass ${k===catSel?'on':''} ${pr?'':'none'}" style="--a:${c.a};--b:${c.b}" data-act="pickCat" data-arg="${k}"><span class="medal-c">${c.s.replace('.1','').replace('.2','')}</span><span class="medal-l">${c.l}</span><span class="medal-t">${pr?fmtDur(pr.dur):'—'}</span></button>`}).join('')}</div>`}
 function catSeg(){const opts=Object.entries(RCAT).map(([k,c])=>[k,c.l]);return seg('cat',opts,catSel)}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),list=state.results.filter(r=>r.cat===catSel),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`
@@ -1044,7 +1085,7 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
   <div class="cd-row">${up.map(cdCard).join('')}<button class="cdc glass add" data-act="editRace"><span class="cdc-ic">${icon('plus',20,2.4)}</span>מרוץ חדש</button></div>
   ${hasS?`<div class="card sample-bar rise"><div class="cm"><b style="font-size:15px">אלה נתוני דוגמה</b><div class="cap">כדי שתראה את העיצוב. מחק אותם והוסף את המרוצים שלך.</div></div><button class="tb-btn txt glass" style="color:var(--red)" data-act="delSamples">מחיקה</button></div>`:''}
   <div class="sec"><h2>המרוצים שלי</h2><button data-act="newResult">הוספה</button></div>
-  ${catSeg()}<div style="height:12px"></div>
+  ${medalsHTML()}
   <div id="catBox">${catSummary()}${list.map(memCard).join('')||''}<button class="btn gray" data-act="newResult">${icon('camera',18,2)} הוספת ${RCAT[catSel].l} עם תמונה</button></div>
   <div class="sec"><h2>מגמת שיפור</h2></div>
   <div class="card" style="padding:14px 10px 8px 4px"><div style="padding:0 6px 0 10px">${seg('rcm',[['time','זמן סיום'],['pace','קצב']],rcMode)}</div><div class="mh" id="rmh" style="padding:0 10px 0 6px;margin-top:12px"></div><div class="chart" id="rchart"></div></div>
@@ -1167,6 +1208,58 @@ const _seg=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');
   _seg(a)};
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.rs){rs[t.dataset.rs]=t.value;updRs()}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='rsFile'&&t.files&&t.files[0]){try{const u=await resizeImage(t.files[0]);rs.photo=u;rs.photoChanged=true;const th=$('#rsTh');th.style.backgroundImage=`url('${u}')`;th.innerHTML=''}catch(err){toast('לא הצלחתי לקרוא את התמונה')}}});
+
+/* ==========================================================
+   MEDICINE — 4-year track roadmap
+   ========================================================== */
+const CORE_DEF=[['bioch','ביוכימיה',4],['cell','ביולוגיה של התא',4],['mol','ביולוגיה מולקולרית',4],['micro','מבוא למיקרוביולוגיה',4],['phys','מבוא לפיזיולוגיה',4],['gen','גנטיקה',3],['stat','סטטיסטיקה',3]];
+const STAGES=[['base','בסיס אקדמי ומדעי','מכינה אקדמית וקורסי בסיס בביולוגיה, כימיה ונוירופיזיולוגיה.'],['degree','תואר ראשון במנהל מערכות בריאות','לימודי תואר ראשון במרכז האקדמי פרס.'],['core','7 קורסי הליבה','סימון ✓ וציון לכל קורס. הממוצע מחושב לפי נקודות זכות.'],['tests','פטור באנגלית ומבחן הידע',''],['screen','מיונים אישיותיים וקבלה','']];
+function defaultMed(){return{u:0,degreeAvg:'',stages:{base:{status:'done',note:''},degree:{status:'current',note:''},core:{status:'future',note:''},tests:{status:'future',note:''},screen:{status:'future',note:''}},
+  core:Object.fromEntries(CORE_DEF.map(([id])=>[id,{done:false,grade:''}])),eng:{done:false,score:''},kn:{done:false,moed:'מרץ',date:'',score:''},scr:{bio:false,shaul:false,masar:false}}}
+function medState(){const d=defaultMed(),m=state.med||{};const o={...d,...m,stages:{...d.stages},core:{...d.core},eng:{...d.eng,...(m.eng||{})},kn:{...d.kn,...(m.kn||{})},scr:{...d.scr,...(m.scr||{})}};
+  for(const k in d.stages)o.stages[k]={...d.stages[k],...((m.stages||{})[k]||{})};for(const k in d.core)o.core[k]={...d.core[k],...((m.core||{})[k]||{})};state.med=o;return o}
+function coreAvg(M){let s=0,n=0;for(const[id,,nz]of CORE_DEF){const g=num(M.core[id].grade);if(g>=0&&g<=100&&isFinite(g)){s+=g*nz;n+=nz}}return n?s/n:null}
+function medProgress(M){const st=k=>M.stages[k].status==='done'?1:M.stages[k].status==='current'?.5:0;
+  const core=CORE_DEF.filter(([id])=>M.core[id].done).length/7,eng=M.eng.done?1:0,kn=M.kn.done?1:0,scr=['bio','shaul','masar'].filter(k=>M.scr[k]).length/3;
+  return{total:(st('base')+st('degree')+core+eng+kn+scr)/6,parts:[['בסיס',st('base')],['תואר',st('degree')],['ליבה',core],['אנגלית',eng],['מבחן ידע',kn],['מיונים',scr]]}}
+const tgtTag=(v,a,b)=>v==null?'<span class="tag">טרם הוזן</span>':v>=b?`<span class="tag g">${b}+ ✓</span>`:v>=a?`<span class="tag o">${a}+</span>`:`<span class="tag" style="color:var(--red);background:rgba(255,59,48,.12)">מתחת ל-${a}</span>`;
+const ST_TXT={done:'הושלם',current:'השלב הנוכחי',future:'בהמשך'};
+const chk=(on,act,arg,label,sub='')=>`<button class="cell" data-act="${act}" data-arg="${arg}"><span class="mchk ${on?'on':''}">${icon('check',15,3)}</span><div class="cm"><div class="ct" style="${on?'':''}">${label}</div>${sub?`<div class="cs">${sub}</div>`:''}</div></button>`;
+function stageCard(k,i,M){const[id,title,desc]=STAGES[i],S=M.stages[k];let body='';
+  if(k==='degree')body=`<div class="mrow"><span>ממוצע מצטבר</span><input class="mnum" inputmode="decimal" data-med="degreeAvg" placeholder="—" value="${esc(M.degreeAvg)}"></div><div class="mtgt" id="degTag">${tgtTag(num(M.degreeAvg)||null,80,85)} <span class="cap">יעד: <span class="ltr">80+ / 85+</span></span></div>`;
+  if(k==='core'){const ca=coreAvg(M),dn=CORE_DEF.filter(([c])=>M.core[c].done).length;body=`<div class="mlist">${CORE_DEF.map(([c,n,nz])=>`<div class="mitem ${M.core[c].done?'on':''}"><button class="mchk ${M.core[c].done?'on':''}" data-act="medCore" data-arg="${c}" aria-label="סמן ${n}">${icon('check',15,3)}</button><div class="cm"><div class="mi-t">${n}</div><div class="cs">${nz} נ״ז</div></div><input class="mnum sm" inputmode="numeric" data-med="core.${c}.grade" placeholder="ציון" value="${esc(M.core[c].grade)}"></div>`).join('')}</div>
+    <div class="mrow" style="margin-top:10px"><span>${dn}/7 הושלמו · ממוצע משוקלל</span><b class="r" id="coreAvg">${ca==null?'—':ca.toFixed(1)}</b></div><div class="mtgt" id="coreTag">${tgtTag(ca,75,80)} <span class="cap">יעד: <span class="ltr">75+ / 80+</span></span></div>`}
+  if(k==='tests')body=`<div class="msub">פטור אקדמי באנגלית</div><div class="mitem ${M.eng.done?'on':''}"><button class="mchk ${M.eng.done?'on':''}" data-act="medT" data-arg="eng" aria-label="פטור באנגלית">${icon('check',15,3)}</button><div class="cm"><div class="mi-t">ציון 134 ומעלה</div><div class="cs">אמירנט / פסיכומטרי</div></div><input class="mnum sm" inputmode="numeric" data-med="eng.score" placeholder="ציון" value="${esc(M.eng.score)}"></div>
+    <div class="msub" style="margin-top:14px">מבחן הידע</div><div class="cap" style="margin:-2px 2px 8px">120 שאלות אמריקאיות ב-3 שעות: ביוכימיה, מולקולרית, תא ופיזיולוגיה</div>
+    ${seg('knmoed',[['מרץ','מועד מרץ'],['מאי','מועד מאי']],M.kn.moed)}
+    <div class="mrow" style="margin-top:10px"><span>תאריך המבחן</span><input class="mnum" type="date" data-med="kn.date" value="${esc(M.kn.date)}" style="width:150px"></div>
+    <div class="mitem ${M.kn.done?'on':''}" style="margin-top:6px"><button class="mchk ${M.kn.done?'on':''}" data-act="medT" data-arg="kn" aria-label="מבחן הידע בוצע">${icon('check',15,3)}</button><div class="cm"><div class="mi-t">המבחן בוצע</div>${M.kn.date&&!M.kn.done?`<div class="cs">${Math.max(0,Math.ceil((new Date(M.kn.date).getTime()-dayStart(Date.now()))/DAY))} ימים למבחן</div>`:''}</div><input class="mnum sm" inputmode="numeric" data-med="kn.score" placeholder="ציון" value="${esc(M.kn.score)}"></div>`;
+  if(k==='screen')body=[['bio','שאלון אישי-ביוגרפי'],['shaul','שאלון שאו״ל (של״ו)'],['masar','מרכז הערכה מס״ר / ראיונות עומק']].map(([s,l])=>`<div class="mitem ${M.scr[s]?'on':''}"><button class="mchk ${M.scr[s]?'on':''}" data-act="medS" data-arg="${s}" aria-label="${l}">${icon('check',15,3)}</button><div class="cm"><div class="mi-t">${l}</div></div></div>`).join('');
+  return `<div class="ms ${S.status} rise" style="animation-delay:${80+i*70}ms"><span class="ms-node">${S.status==='future'?`<b style="font-size:13px;color:var(--text2)">${i+1}</b>`:icon(S.status==='done'?'check':'bolt',16,2.6)}</span>
+  <div class="card ms-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="ms-st">שלב ${i+1}</span><button class="stpill ${S.status}" data-act="medStatus" data-arg="${k}">${ST_TXT[S.status]} ▾</button></div>
+  <div class="ms-t">${title}</div>${desc?`<div class="ms-d" style="color:var(--text2);margin-top:2px">${desc}</div>`:''}${body?`<div style="margin-top:12px">${body}</div>`:''}
+  <textarea class="mnote" rows="1" data-med="stages.${k}.note" placeholder="הערות ויעדים לשלב הזה (איפה, מתי...)">${esc(S.note)}</textarea></div></div>`}
+function medHero(M){const P=medProgress(M),C=2*Math.PI*44,da=num(M.degreeAvg),ca=coreAvg(M);
+  return `<div class="card rise"><div class="med-hero"><svg class="med-ring" viewBox="0 0 108 108" style="width:108px;height:108px"><circle cx="54" cy="54" r="44" stroke="var(--fill2)" stroke-width="12" fill="none"/><circle cx="54" cy="54" r="44" stroke="url(#mg)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-P.total)).toFixed(1)}" transform="rotate(-90 54 54)" style="transition:stroke-dashoffset 1.2s var(--ease)"/><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)" font-family="ui-rounded,-apple-system,sans-serif">${Math.round(P.total*100)}%</text></svg>
+  <div class="cm"><div class="cat-k">התקדמות בתנאי הסף</div><div class="mparts">${P.parts.map(([l,v])=>`<div><span>${l}</span><i><b style="width:${(v*100).toFixed(0)}%"></b></i></div>`).join('')}</div></div></div></div>
+  <div class="tiles2"><div class="card rise" style="animation-delay:60ms"><div class="cat-k">ממוצע התואר</div><div class="cat-v">${da>0?da.toFixed(1):'—'}</div><div style="margin-top:6px">${tgtTag(da>0?da:null,80,85)}</div><div class="cap" style="margin-top:4px">יעד <span class="ltr">80+ / 85+</span></div></div>
+  <div class="card rise" style="animation-delay:100ms"><div class="cat-k">ממוצע קורסי הליבה</div><div class="cat-v">${ca==null?'—':ca.toFixed(1)}</div><div style="margin-top:6px">${tgtTag(ca,75,80)}</div><div class="cap" style="margin-top:4px">יעד <span class="ltr">75+ / 80+</span></div></div></div>`}
+R.journey=()=>{const M=medState();return{title:'המסלול לרפואה',sub:'מסלול 4 שנתי לרפואה · מפת הדרכים שלי',html:`<div id="medHero">${medHero(M)}</div>
+  <div class="sec"><h2>שלבי המסלול</h2></div><div class="tlv">${STAGES.map(([k],i)=>stageCard(k,i,M)).join('')}</div>
+  <p class="gfoot" style="margin-top:6px">הכל נשמר אוטומטית במכשיר ונכלל בגיבוי. לחיצה על תווית הסטטוס מחליפה בין הושלם, נוכחי ובהמשך.</p>`,after:()=>$$('.mnote').forEach(autoGrow)}};
+function autoGrow(t){t.style.height='auto';t.style.height=Math.max(40,t.scrollHeight)+'px'}
+function medSave(){state.med.u=Date.now();save()}
+function updMedHero(){const h=$('#medHero');if(!h)return;const M=state.med;h.innerHTML=medHero(M);const ca=coreAvg(M),e=$('#coreAvg');if(e)e.textContent=ca==null?'—':ca.toFixed(1);const t=$('#coreTag');if(t)t.innerHTML=`${tgtTag(ca,75,80)} <span class="cap">יעד: <span class="ltr">75+ / 80+</span></span>`;const d=$('#degTag');if(d)d.innerHTML=`${tgtTag(num(M.degreeAvg)>0?num(M.degreeAvg):null,80,85)} <span class="cap">יעד: <span class="ltr">80+ / 85+</span></span>`}
+Object.assign(ACT,{
+  medCore:id=>{const M=medState();M.core[id].done=!M.core[id].done;vibrate(8);medSave();refresh()},
+  medT:k=>{const M=medState();M[k].done=!M[k].done;vibrate(8);medSave();refresh()},
+  medS:k=>{const M=medState();M.scr[k]=!M.scr[k];vibrate(8);medSave();refresh()},
+  medStatus:k=>{const M=medState(),o=['future','current','done'],s=M.stages[k];s.status=o[(o.indexOf(s.status)+1)%3];vibrate(6);medSave();refresh()},
+  pickCat:c=>{catSel=c;vibrate(4);refresh()}
+});
+const _seg2=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='knmoed'){moveKnob(n,v);medState().kn.moed=v;medSave();return}_seg2(a)};
+document.addEventListener('input',e=>{const t=e.target,path=t.dataset.med;if(!path)return;const M=medState();const ks=path.split('.');let o=M;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=t.value;if(t.tagName==='TEXTAREA')autoGrow(t);clearTimeout(medT);medT=setTimeout(medSave,500);if(!path.includes('note')&&path!=='kn.date')updMedHero()});
+let medT=null;
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.arg,b,e)}});
 document.addEventListener('input',e=>{const t=e.target;
