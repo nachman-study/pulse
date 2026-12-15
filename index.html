@@ -710,6 +710,41 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .msteps li::before{content:counter(ms);font:700 11px ui-rounded,-apple-system,sans-serif;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.14);color:#0a84ff}
 
 
+
+/* ===== More: control grid ===== */
+.mtg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.mt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;padding:16px;border-radius:24px;text-align:right;color:var(--text);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:transform .35s var(--spring)}
+.mt:active{transform:scale(.96)}
+.mt-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#0a84ff;background:color-mix(in srgb,#0a84ff 13%,transparent);margin-bottom:auto}
+.mt b{font-size:15.5px;font-weight:700;letter-spacing:-.015em;line-height:1.25;margin-top:12px}
+.mt-s{font-size:12.5px;color:var(--text2);line-height:1.3}
+.mt-ph{background:transparent;border:1.5px dashed var(--sep);color:var(--text3)}
+.mt-ph .mt-ic{background:var(--fill);color:var(--text3)}.mt-ph b{color:var(--text2)}.mt-ph .mt-s{color:var(--text3)}
+.tb-back.wide{width:auto;padding:0 14px 0 10px;border-radius:22px;display:flex;align-items:center;gap:2px;font-size:15.5px;font-weight:600}
+.tb-back.wide svg{margin:0}
+/* math rule box */
+.mrule{padding:14px 16px;border:.5px solid color-mix(in srgb,#0a84ff 35%,var(--glass-b))}
+.mrule-l{font-size:15px;line-height:1.5;padding:7px 0;border-bottom:.5px solid var(--sep)}
+.mrule-l:last-child{border-bottom:0;padding-bottom:0}
+/* spark insight */
+.spark-tip{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#0a84ff 10%,transparent);border:.5px solid color-mix(in srgb,#0a84ff 30%,transparent);font-size:14.5px;line-height:1.5}
+.spark-tip b{display:flex;align-items:center;gap:5px;color:#0a84ff;font-size:12.5px;margin-bottom:3px}
+/* ideas: search, chips, pin */
+.isearch{display:flex;align-items:center;gap:8px;margin:16px 0 10px;padding:0 12px;height:38px;border-radius:12px;background:var(--fill);color:var(--text3)}
+.isearch input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;outline:0;min-width:0}
+.fchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:2px 16px 6px}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--fill);color:var(--text2);border:.5px solid var(--glass-b);transition:transform .25s var(--spring),background .2s}
+.fchip span{opacity:.6;font-weight:700;margin-inline-start:3px}
+.fchip.on{background:#0a84ff;color:#fff;border-color:#0a84ff}.fchip.on span{opacity:.85}
+.fchip:active{transform:scale(.94)}
+.spx-tools .sfch{flex:1;margin:0;padding:2px 0 4px;min-width:0}
+.ipin{color:#0a84ff;display:inline-grid;vertical-align:-1px;margin-inline-end:4px}
+.itg{color:#0a84ff}
+.ihd{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+.ipinb{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--fill);color:var(--text2)}
+.ipinb.on{background:#0a84ff;color:#fff}
+
 /* launch splash */
 .splash{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#07090F;transition:opacity .5s ease .1s,visibility .6s}
 .splash img{width:108px;height:108px;border-radius:25px;box-shadow:0 20px 50px -10px rgba(10,132,255,.55);animation:splashIn .7s cubic-bezier(.3,1.4,.5,1) both}
@@ -783,7 +818,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='7.4.0';
+const APP_VER='7.5.0';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -821,7 +856,7 @@ const IP={
   leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17z"/><path d="M4 21c3-6 7-9 12-11"/>',
   heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
   steps:'<path d="M8 14c-2 0-3-2-3-5s1-6 3-6 3 3 3 6-1 5-3 5zM16 21c-2 0-3-2-3-5s1-5 3-5 3 2 3 5-1 5-3 5z"/>',
-  chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',chevD:'<path d="M5 9l7 7 7-7"/>',
+  chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',chevD:'<path d="M5 9l7 7 7-7"/>',pin:'<path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
   play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>',
   skip:'<path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/>',
@@ -1012,7 +1047,7 @@ function show(anim,keepY){const route=cur(),[name,arg]=route.split(':'),p=R[name
   pg.className='page'+(anim?' '+anim:'');void pg.offsetWidth;
   pg.innerHTML=`${p.noLt?'':`<div class="lt-row"><h1 class="lt">${esc(p.title||titleOf(route))}</h1>${p.lt||''}</div>`}${p.sub?`<div class="lt-sub">${p.sub}</div>`:''}${p.html||''}`;
   $('#tbTitle').textContent=p.title||titleOf(route);
-  const st=stacks[tab],back=$('#tbBack');if(st.length>1){back.classList.remove('hidden');back.innerHTML=icon('chevR',22,2.4);back.setAttribute('aria-label','חזרה ל'+titleOf(st[st.length-2]))}else back.classList.add('hidden');
+  const st=stacks[tab],back=$('#tbBack');if(st.length>1){back.classList.remove('hidden');const pv=st[st.length-2];back.classList.toggle('wide',pv==='more');back.innerHTML=icon('chevR',22,2.4)+(pv==='more'?'<span>נוספים</span>':'');back.setAttribute('aria-label','חזרה ל'+titleOf(st[st.length-2]))}else back.classList.add('hidden');
   $('#tbActions').innerHTML=(p.actions||'')+(st.length===1?`<button class="tb-btn glass" data-act="push" data-arg="settings" aria-label="הגדרות וגיבוי">${icon('gear',21,2)}</button>`:'');
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));moveLens();
   window.scrollTo(0,keepY!=null?keepY:anim==='pop'?(scrollMem[route]||0):0);onScroll();
@@ -1651,7 +1686,9 @@ Object.assign(ACT,{
 const ICAT={app:['אפליקציה','#0a84ff'],med:['לימודים / רפואה','#30b0c7'],sport:['ספורט','#ff6a00'],biz:['עסקי / מיזם','#af52de'],gen:['כללי','#8e8e93']};
 const IPRIO={high:['גבוהה','#ff3b30'],mid:['בינונית','#ff9500'],low:['נמוכה','#34c759']};
 const ISTAT={hot:['🔥','בוער'],dev:['⚡','בפיתוח'],future:['💡','לעתיד'],done:['✅','בוצע']};
-let ideaFilter='all';const qc={cat:'app',prio:'mid'};
+let ideaFilter='all',ideaQ='';const qc={cat:'app',prio:'mid'};
+const ITAG={next:'לפרויקט הבא',claude:'לבדוק עם קלוד',gh:'להעביר ל-GitHub'};
+const IFLT=[['all','הכל'],['pin','נעוצים'],['next','לפרויקט הבא'],['claude','לבדוק עם קלוד'],['gh','להעביר ל-GitHub'],['done','הושלם']];
 function seedIdeas(){if(localStorage.getItem('pulse.ideasSeeded'))return;localStorage.setItem('pulse.ideasSeeded','1');if(state.ideas.length)return;const now=Date.now();
   state.ideas.push({id:'smp-i1',u:1,sample:true,title:'מודול מעקב שינה בתוך Pulse',cat:'app',prio:'mid',status:'dev',created:now-6*DAY,desc:'טאב חדש שמראה שעות שינה, שעת השכמה ועקביות, עם טבעת שבועית כמו בריצה. לחבר לעומס האימונים: לילה קצר מעלה את העומס.',
     tasks:[{id:'t1',t:'לאפיין מסכים',done:true},{id:'t2',t:'לכתוב פרומפט לקלוד',done:true},{id:'t3',t:'לבדוק באייפון',done:false}]},
@@ -1664,32 +1701,38 @@ const PRIO_M={high:'!!!',mid:'!!',low:'!'};
 function ideaRow(i,k){const c=ICAT[i.cat]||ICAT.gen,n=(i.tasks||[]).length,d=n?i.tasks.filter(t=>t.done).length:0,pr=iprog(i),C=2*Math.PI*9;
   return `<button class="irow ${i.status==='done'?'done':''}" data-act="openIdea" data-arg="${i.id}" style="--s:${ISTAT_C[i.status]};animation-delay:${k*35}ms">
   <span class="ist">${i.status==='done'?icon('check',13,3.2):''}</span>
-  <div class="cm"><div class="it">${i.prio==='high'||i.prio==='mid'?`<b class="ipr">${PRIO_M[i.prio]}</b> `:''}${esc(i.title)}</div>
-  <div class="im"><i style="background:${c[1]}"></i>${c[0]} · ${fmtDate(i.created)}${n?` · ${d}/${n} שלבים`:''}</div></div>
+  <div class="cm"><div class="it">${i.pin?`<span class="ipin">${icon('pin',12,2.4)}</span>`:''}${i.prio==='high'||i.prio==='mid'?`<b class="ipr">${PRIO_M[i.prio]}</b> `:''}${esc(i.title)}</div>
+  <div class="im"><i style="background:${c[1]}"></i>${c[0]} · ${fmtDate(i.created)}${n?` · ${d}/${n} שלבים`:''}${(i.tags||[]).filter(t=>ITAG[t]).map(t=>` · <span class="itg">${ITAG[t]}</span>`).join('')}${i.link?` · ${icon('link',11,2.4)}`:''}</div></div>
   ${n?`<svg class="iring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="var(--fill2)" stroke-width="3" fill="none"/><circle cx="12" cy="12" r="9" stroke="var(--s)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 12 12)"/></svg>`:''}${chev()}</button>`}
-function ideaListHTML(){const pr={high:0,mid:1,low:2},sorted=state.ideas.slice().sort((a,b)=>pr[a.prio]-pr[b.prio]||b.created-a.created);
+function ideaListHTML(){const pr={high:0,mid:1,low:2},q=ideaQ.trim().toLowerCase();
+  let pool=state.ideas.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||pr[a.prio]-pr[b.prio]||b.created-a.created);
   if(!state.ideas.length)return `<div class="iempty"><div class="ph-ic" style="width:64px;height:64px;border-radius:20px;margin:0 auto 12px">${icon('bulb',30,2)}</div><b>הכספת ריקה</b><div class="cap">כתוב למעלה את הרעיון הראשון שלך.</div></div>`;
-  const secs=ideaFilter==='all'?Object.keys(ISTAT):[ideaFilter];let h='',k=0;
-  for(const st of secs){const L_=sorted.filter(i=>i.status===st);if(!L_.length&&ideaFilter==='all')continue;
-    h+=`<div class="ish" style="--s:${ISTAT_C[st]}"><span>${ISTAT[st][1]}</span><b>${L_.length}</b></div>`;
-    h+=L_.length?`<div class="group igroup">${L_.map(i=>ideaRow(i,k++)).join('')}</div>`:`<div class="cap" style="text-align:center;padding:20px">אין רעיונות כאן עדיין</div>`}
+  if(q)pool=pool.filter(i=>(i.title+' '+(i.desc||'')+' '+(i.tasks||[]).map(t=>t.t).join(' ')).toLowerCase().includes(q));
+  let h='',k=0;const grp=(lbl,L_,col='var(--text)')=>{if(!L_.length)return;h+=`<div class="ish" style="--s:${col}"><span>${lbl}</span><b>${L_.length}</b></div><div class="group igroup">${L_.map(i=>ideaRow(i,k++)).join('')}</div>`};
+  if(ideaFilter==='all'){grp('נעוצים',pool.filter(i=>i.pin),'#0a84ff');for(const st of Object.keys(ISTAT))grp(ISTAT[st][1],pool.filter(i=>!i.pin&&i.status===st),ISTAT_C[st])}
+  else{const f=ideaFilter==='pin'?i=>i.pin:ideaFilter==='done'?i=>i.status==='done':i=>(i.tags||[]).includes(ideaFilter);grp(IFLT.find(x=>x[0]===ideaFilter)[1],pool.filter(f),'#0a84ff')}
+  if(!h)h=`<div class="cap" style="text-align:center;padding:26px">${q?'לא נמצאו רעיונות מתאימים':'אין רעיונות כאן עדיין'}</div>`;
   if(state.ideas.some(i=>i.sample))h+=`<p class="gfoot" style="text-align:center;margin-top:14px">כולל 2 רעיונות לדוגמה · <a href="#" data-act="delIdeaSamples" style="color:var(--red);text-decoration:none">מחיקת הדוגמאות</a></p>`;
   return h}
-function ideaFiltersHTML(){return seg('ifl',[['all','הכל'],...Object.entries(ISTAT).map(([k,[e,l]])=>[k,l])],ideaFilter)}
+function ideaFiltersHTML(){return `<div class="fchips">${IFLT.map(([k,l])=>{const n=k==='all'?state.ideas.length:state.ideas.filter(k==='pin'?i=>i.pin:k==='done'?i=>i.status==='done':i=>(i.tags||[]).includes(k)).length;return `<button class="fchip ${ideaFilter===k?'on':''}" data-act="ideaFilter" data-arg="${k}">${l}${n?` <span class="r">${n}</span>`:''}</button>`}).join('')}</div>`}
 R.ext=()=>({title:'כספת רעיונות',sub:'הרעיונות והפרויקטים שלי',html:`
+  <div class="sech"><span>קליטה מהירה</span><button class="sech-cta" data-act="qcFocus">${icon('plus',14,2.8)} רעיון חדש</button></div>
   <div class="qcw" id="qcw"><div class="qc-row2"><span class="qc-ic">${icon('bulb',20,2)}</span><input id="qcIn" class="qc-in2" maxlength="90" placeholder="רעיון חדש…" enterkeyhint="send" autocomplete="off"><button class="qc-send2" data-act="qcSave" aria-label="שמירה">${icon('up',18,2.8)}</button></div>
     <div class="qc-more"><div class="qc-lbl">תחום</div><div class="qc-cats">${Object.entries(ICAT).map(([k,[l,c]])=>`<button class="qchip ${qc.cat===k?'on':''}" style="--t:${c}" data-act="qcCat" data-arg="${k}">${l}</button>`).join('')}</div>
     <div class="qc-lbl">עדיפות</div>${seg('qcp',[['low','נמוכה'],['mid','בינונית'],['high','גבוהה']],qc.prio)}</div></div>
-  <div style="margin:18px 0 6px" id="ifl">${ideaFiltersHTML()}</div><div id="ilist">${ideaListHTML()}</div>`,
-  after:()=>{const i=$('#qcIn'),w=$('#qcw');if(!i)return;i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.qcSave()}});
+  <div class="isearch">${icon('search',16,2.2)}<input id="iSearch" placeholder="חיפוש ברעיונות" value="${esc(ideaQ)}" autocomplete="off" enterkeyhint="search"></div>
+  <div id="ifl">${ideaFiltersHTML()}</div><div id="ilist">${ideaListHTML()}</div>`,
+  after:()=>{const se=$('#iSearch');se&&se.addEventListener('input',()=>{ideaQ=se.value;updIdeaList()});const i=$('#qcIn'),w=$('#qcw');if(!i)return;i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.qcSave()}});
     const on=()=>w.classList.add('act');i.addEventListener('focus',on);i.addEventListener('input',on);
     document.addEventListener('pointerdown',ev=>{const q=$('#qcw');if(q&&!q.contains(ev.target)&&!($('#qcIn').value||'').trim())q.classList.remove('act')},{capture:true})}});
 function ideaBody(i){const n=i.tasks.length,d=i.tasks.filter(t=>t.done).length,pr=iprog(i),C=2*Math.PI*20;
   return `<input class="idea-title" data-idea="title" maxlength="90" value="${esc(i.title)}" placeholder="שם הרעיון">
-  <div class="cap" style="margin:0 2px 12px">נוצר ב-${fmtDateLong(i.created)}</div>
+  <div class="ihd"><span class="cap">נוצר ב-${fmtDateLong(i.created)}</span><button class="ipinb ${i.pin?'on':''}" data-act="iPin">${icon('pin',15,2.3)} ${i.pin?'נעוץ':'נעיצה'}</button></div>
+  <div class="glbl" style="margin-top:2px">תגיות</div><div class="qc-cats" style="margin:0 4px 6px">${Object.entries(ITAG).map(([k,l])=>`<button class="qchip ${(i.tags||[]).includes(k)?'on':''}" style="--t:#0a84ff" data-act="iTag" data-arg="${k}">${l}</button>`).join('')}</div>
   <div class="card" style="padding:10px">${seg('istat',Object.entries(ISTAT).map(([k,[e,l]])=>[k,`${e} ${l}`]),i.status)}</div>
   <div class="glbl" style="margin-top:14px">תחום</div><div class="qc-cats" style="margin:0 4px">${Object.entries(ICAT).map(([k,[l,c]])=>`<button class="qchip ${i.cat===k?'on':''}" style="--t:${c}" data-act="iCat" data-arg="${k}">${l}</button>`).join('')}</div>
   <div class="glbl">עדיפות</div>${seg('ipr',[['low','נמוכה'],['mid','בינונית'],['high','גבוהה']],i.prio)}
+  <div class="glbl">קישור רלוונטי</div><div class="group"><div class="cell"><span style="color:#0a84ff;display:grid">${icon('link',18,2.2)}</span><input class="cin" id="iLink" data-idea="link" type="url" inputmode="url" style="width:100%;text-align:left;direction:ltr" maxlength="400" placeholder="https://" value="${esc(i.link||'')}">${i.link?`<a class="tb-btn" style="width:30px;height:30px;color:#0a84ff" href="${esc(/^https?:/i.test(i.link)?i.link:'https://'+i.link)}" target="_blank" rel="noopener" aria-label="פתיחה">${icon('chevL',16,2.6)}</a>`:''}</div></div>
   <div class="glbl">תיאור, הערות ופרומפטים</div><textarea class="mnote idesc" data-idea="desc" placeholder="פתח כאן את הרעיון: מה הוא עושה, איך הוא נראה, פרומפט לקלוד...">${esc(i.desc||'')}</textarea>
   <div class="glbl" style="display:flex;justify-content:space-between;align-items:center"><span>שלבי ביצוע</span><span class="iprog-r"><svg viewBox="0 0 48 48" width="34" height="34"><circle cx="24" cy="24" r="20" stroke="var(--fill2)" stroke-width="6" fill="none"/><circle cx="24" cy="24" r="20" stroke="var(--green)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 24 24)" style="transition:stroke-dashoffset .6s var(--ease)"/></svg><b class="r">${Math.round(pr*100)}%</b></span></div>
   <div class="group">${i.tasks.map(t=>`<div class="cell"><button class="mchk ${t.done?'on':''}" data-act="iTask" data-arg="${t.id}" aria-label="סמן">${icon('check',15,3)}</button><div class="cm"><div class="ct" style="${t.done?'color:var(--text2);text-decoration:line-through':''}">${esc(t.t)}</div></div><button class="tb-btn" style="width:30px;height:30px;color:var(--text3)" data-act="iTaskDel" data-arg="${t.id}" aria-label="מחק שלב">${icon('x',15,2.4)}</button></div>`).join('')}
@@ -1707,14 +1750,17 @@ Object.assign(ACT,{
   qcPrio:k=>{qc.prio=k;$$('[data-act="qcPrio"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));vibrate(4)},
   qcSave:()=>{const inp=$('#qcIn'),t=(inp&&inp.value||'').trim();if(!t){inp&&inp.focus();return toast('כתוב כותרת לרעיון')}
     state.ideas.push({id:uid(),u:Date.now(),title:t,cat:qc.cat,prio:qc.prio,status:qc.prio==='high'?'hot':'future',created:Date.now(),desc:'',tasks:[]});save();inp.value='';vibrate([10,40,10]);toast('💡 הרעיון נשמר בכספת');$('#qcw').classList.remove('act');inp.blur();
-    if(ideaFilter!=='all'&&ideaFilter!==(qc.prio==='high'?'hot':'future')){ideaFilter='all';moveKnob('ifl','all')}updIdeaList()},
-  ideaFilter:k=>{ideaFilter=k;vibrate(4);updIdeaList()},
+    if(ideaFilter!=='all'){ideaFilter='all';const f=$('#ifl');if(f)f.innerHTML=ideaFiltersHTML()}updIdeaList()},
+  ideaFilter:k=>{ideaFilter=k;vibrate(4);const f=$('#ifl');if(f)f.innerHTML=ideaFiltersHTML();updIdeaList()},
+  qcFocus:()=>{const i=$('#qcIn');if(i){i.focus();$('#qcw').classList.add('act');i.scrollIntoView({block:'center',behavior:'smooth'})}},
+  iPin:()=>{const i=curI();i.pin=!i.pin;vibrate(8);toast(i.pin?'📌 נעוץ לראש הרשימה':'הנעיצה בוטלה');reIdea()},
+  iTag:k=>{const i=curI(),t=new Set(i.tags||[]);t.has(k)?t.delete(k):t.add(k);i.tags=[...t];vibrate(4);reIdea()},
   openIdea:id=>openIdea(id),
   iCat:k=>{curI().cat=k;reIdea()},iPrio:k=>{curI().prio=k;reIdea()},
   iTask:tid=>{const t=curI().tasks.find(x=>x.id===tid);t.done=!t.done;vibrate(8);const i=curI();if(i.tasks.length&&i.tasks.every(x=>x.done)&&i.status!=='done'){toast('כל השלבים הושלמו! אפשר לסמן את הרעיון כבוצע ✅')}reIdea()},
   iTaskDel:tid=>{const i=curI();i.tasks=i.tasks.filter(x=>x.id!==tid);reIdea()},
   iTaskAdd:()=>{const inp=$('#iTaskIn'),v=(inp&&inp.value||'').trim();if(!v)return inp&&inp.focus();curI().tasks.push({id:uid(),t:v,done:false});reIdea(true)},
-  iCopy:async()=>{const i=curI();const txt=`${i.title}\n\n${i.desc||''}${i.tasks.length?`\n\nשלבי ביצוע:\n${i.tasks.map(t=>`${t.done?'[x]':'[ ]'} ${t.t}`).join('\n')}`:''}`.trim();
+  iCopy:async()=>{const i=curI();const txt=`${i.title}\n\n${i.desc||''}${i.link?`\n\n${i.link}`:''}${i.tasks.length?`\n\nשלבי ביצוע:\n${i.tasks.map(t=>`${t.done?'[x]':'[ ]'} ${t.t}`).join('\n')}`:''}`.trim();
     try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
     vibrate(10);toast('📋 הועתק. אפשר להדביק לקלוד')},
   iDel:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(!(await confirmSheet('למחוק את הרעיון?','הרעיון ושלבי הביצוע שלו יימחקו.','מחיקה',true)))return;state.ideas=state.ideas.filter(x=>x.id!==id);state.deleted.push(id);save();refresh()},
@@ -1832,6 +1878,101 @@ SPARKS.push(
 ['daily','מטריצת אייזנהאואר','מיוחס לנשיא אייזנהאואר המשפט "הדחוף לעיתים רחוקות חשוב, והחשוב לעיתים רחוקות דחוף". המטריצה מחלקת משימות לארבעה: דחוף וחשוב, עושים עכשיו. חשוב ולא דחוף, מתכננים ומקדישים זמן. דחוף ולא חשוב, מאצילים או מקצרים. לא דחוף ולא חשוב, מוותרים. רוב ההתקדמות בחיים, כמו לימודים, בריאות ופרויקטים, נמצאת ברבע של חשוב-ולא-דחוף.','איפה נמצאת רוב ההתקדמות לטווח ארוך לפי המטריצה?',['דחוף וחשוב','חשוב ולא דחוף','דחוף ולא חשוב'],1],
 ['daily','הקשבה פעילה','רוב האנשים מקשיבים כדי לענות, לא כדי להבין. בהקשבה פעילה מתמקדים בדובר, שואלים שאלות פתוחות, ומשקפים במילים שלך את מה ששמעת: "אם הבנתי נכון, מה שמתסכל אותך זה...". השיקוף מאפשר לתקן אי-הבנות, ונותן לאדם תחושה שהבינו אותו. זה כלי בסיסי ברפואה, בראיונות, בעבודה בצוות ובזוגיות.','מהו שיקוף בהקשבה פעילה?',['חזרה במילים שלך על מה ששמעת כדי לוודא הבנה','מתן עצה מיידית','שינוי נושא השיחה'],0]
 );
+const SPARK_TIPS=[
+'פצע קטן? לחץ ישיר ורציף של כמה דקות, בלי להציץ, נותן לטסיות זמן לבנות את הפקק.',
+'רעד בתחילת מחלה הוא סימן שהגוף מעלה את הטמפרטורה בכוונה, לא שבאמת קר לו.',
+'ה-mRNA מתפרק תוך ימים. מה שנשאר בגוף הוא הזיכרון של מערכת החיסון.',
+'ציפיות משנות את התחושה. גישה חיובית לפני אימון קשה משנה באמת את החוויה.',
+'נשיפה ארוכה מהשאיפה מפעילה את הצד המרגיע. נסה 4 שניות שאיפה ו-6 נשיפה לפני מבחן.',
+'כאב אחרי אימון חדש הוא צפוי. תנועה קלה ביום שאחרי עוזרת יותר ממנוחה מוחלטת.',
+'דופק מנוחה שיורד לאורך חודשים הוא סימן טוב שהכושר האירובי משתפר.',
+'שינה טובה בלילות שאחרי חיסון קשורה לתגובת נוגדנים חזקה יותר.',
+'חלבון וסיבים בארוחה מאטים את עליית הסוכר ומונעים נפילת אנרגיה אחריה.',
+'המחסום הזה הוא אחת הסיבות שקשה כל כך לפתח תרופות למוח.',
+'אור יום בבוקר, סמוך לקימה, עוזר לכוון את השעון ולהירדם בקלות בערב.',
+'בגובה רב יש פחות חמצן באוויר. ריצה שם מרגישה קשה יותר באותו קצב, וזה צפוי.',
+'צבע שתן בהיר הוא מדד פשוט לכך ששתית מספיק במהלך היום.',
+'אנטיביוטיקה פועלת על חיידקים בלבד. כשרופא לא רושם אותה לשפעת, זה מכוון.',
+'תרגול קצר כל יום בונה מסלולים עצביים טוב יותר מתרגול ארוך פעם בשבוע.',
+'כשאתה בטוח מאוד בתחום חדש, שאל: מה אני עוד לא יודע שאני לא יודע?',
+'לפני החלטה, חפש בכוונה טיעון אחד חזק נגד הדעה שלך.',
+'במקרה חירום, פנה לאדם אחד מסוים: "אתה בחולצה הכחולה, תתקשר למד״א".',
+'קבל את ההחלטות החשובות בבוקר, וקבע מראש את הקטנות, כמו בגדים וארוחות.',
+'כתוב על דף. כל מה שיוצא מהראש מפנה מקום לחשיבה.',
+'במשא ומתן, המספר הראשון שנאמר משפיע על כולם. שקול להיות זה שאומר אותו.',
+'במקום לקרוא שוב, סגור את המחברת ונסה לשלוף. חזור אחרי יום, אחרי 3 ימים ואחרי שבוע.',
+'קשה להתחיל? עבוד 5 דקות בלבד. משימה פתוחה ממשיכה להציק ודוחפת אותך להמשיך.',
+'השקע בחוויות ובאנשים. ההנאה מהם נשחקת לאט יותר מההנאה מחפצים.',
+'כשאתה מעריך מישהו, הפרד בין הרושם הראשוני לבין מה שהוא עושה בפועל.',
+'רשום הישגים בזמן אמת. ברגעי ספק, הרשימה היא עובדה ולא תחושה.',
+'הפוך את הצעד הראשון לקל עד גיחוך, למשל רק לפתוח את הקובץ.',
+'כשאתה מצדיק החלטה בכוח, שאל: האם הייתי בוחר בה שוב היום?',
+'בחר משימה מעט מעל הרמה שלך, כבה התראות, ותן לה לפחות 25 דקות רצופות.',
+'ציפייה גבוהה ומפורשת, מאחרים וגם מעצמך, משפרת את הביצועים בפועל.',
+'בלי תיקון של תורת היחסות, ה-GPS בטלפון היה סוטה בקילומטרים בכל יום.',
+'גם מה שאי אפשר לראות אפשר לחקור דרך ההשפעה שלו על מה שסביבו.',
+'בשקיעה האור עובר דרך יותר אוויר. הכחול מתפזר בדרך, ונשארים האדום והכתום.',
+'ספור שניות בין הברק לרעם וחלק ב-3. זה המרחק בקילומטרים.',
+'סדר דורש אנרגיה כל הזמן. 5 דקות סידור ביום זולות מיום ניקיון גדול.',
+'העונות נובעות מהנטייה של ציר כדור הארץ, לא מהמרחק מהשמש.',
+'בירח מלא ובמולד, הגאות והשפל חזקים במיוחד.',
+'כמעט כל תא בגופך מכיל אותו ספר הוראות. מה שמשתנה הוא אילו פרקים נקראים.',
+'כמות זעירה של מסה שקולה לאנרגיה עצומה. זה מה שמניע את השמש.',
+'אור השמש שאתה רואה יצא ממנה לפני כ-8 דקות.',
+'בגלל שקרח צף, אגמים קופאים מלמעלה, והחיים מתחת שורדים את החורף.',
+'ערבב באמצע החימום. המיקרוגל מחמם בצורה לא אחידה ומשאיר כיסים קרים.',
+'בלי מנהור קוונטי, ההיתוך שמחמם את השמש כמעט לא היה מתרחש.',
+'אותו עיקרון מסביר עמידות לאנטיביוטיקה: החיידקים העמידים שורדים ומתרבים.',
+'כשמסתכלים רחוק בחלל, רואים את היקום כשהיה צעיר יותר.',
+'כלל 72: חלק 72 בתשואה השנתית באחוזים, וקבל בעוד כמה שנים הכסף יוכפל.',
+'לפני שאתה אומר "כן" למשהו חדש, שאל: על מה אני מוותר בזכותו?',
+'מצא את 20% המשימות שמביאות את רוב התוצאה, ועשה אותן ראשונות.',
+'שאל: אילו הייתי מתחיל היום מאפס, האם הייתי בוחר בזה?',
+'כשבוחרים כלי או פלטפורמה, הערך שלה תלוי גם במי עוד משתמש בה.',
+'כסף שעומד בעו״ש מאבד כוח קנייה כל שנה, גם כשהמספר לא משתנה.',
+'מחיר שקפץ פתאום הוא אות: או שהביקוש עלה, או שההיצע ירד.',
+'אל תשים את כל הביצים בסל אחד. זה נכון גם לזמן ולפרויקטים, לא רק לכסף.',
+'הקילומטר העשירי מוסיף פחות מהראשון. דע מתי "עוד" כבר לא שווה את המחיר.',
+'בנה גרסה מינימלית ובדוק אותה מהר. משוב אמיתי שווה יותר מתכנון ארוך.',
+'כשהחלטה מנוסחת כהפסד היא מרגישה כבדה יותר. נסח אותה מחדש כרווח ובדוק שוב.',
+'קבע לעצמך מועד מוקדם יותר. משימה מתמלאת בכל הזמן שנותנים לה.',
+'התמקד במה שאתה עושה טוב יחסית, והאצל את השאר, גם אם אתה יודע לעשות אותו.',
+'כשמספרים סיפורי הצלחה, שאל: מה קרה לכל אלה שניסו ונכשלו?',
+'כשיש שלוש אפשרויות ואחת נראית מוזרה, ייתכן שהיא שם כדי לדחוף אותך לאחרת.',
+'הסביבה שאתה בונה משנה גם אותך. החקלאות שינתה את האדם לא פחות משהוא שינה את האדמה.',
+'כללים כתובים וברורים מפחיתים ויכוחים, בצוות וגם בבית.',
+'מה שמחזיק מערכת בחיים הוא השתתפות פעילה, לא רק המבנה שלה.',
+'מערכות גדולות נופלות בדרך כלל משחיקה איטית מבפנים, לא ממכה אחת.',
+'רשתות מעבירות הכל: סחורות, רעיונות וגם מחלות.',
+'משבר גדול משנה סדרי עולם. המחסור בעובדים אחרי המגפה העלה את השכר.',
+'טכנולוגיה שמוזילה את הפצת המידע משנה את העולם יותר מכל שליט.',
+'כשיותר אנשים קוראים את המקור בעצמם, הסמכות עוברת אליהם.',
+'גם לשליט צריכים להיות גבולות. זה הבסיס של שלטון החוק.',
+'בדוק בניסוי, לא בסמכות. זה הכלי החזק ביותר של החשיבה.',
+'מקור אנרגיה חדש, כמו הפחם אז, משנה את כל הכלכלה סביבו.',
+'רעיונות גדולים לא מספיקים. שינוי יציב דורש גם מוסדות שיחזיקו אותו.',
+'כוח בלי פיקוח נוטה להתרחב. בלמים ואיזונים מגינים מפני זה.',
+'לוגיסטיקה מכריעה מערכות. תוכנית מבריקה בלי אספקה נכשלת.',
+'בריתות אוטומטיות יכולות להפוך אירוע מקומי למשבר עולמי.',
+'בזמן פחד אנשים מפסיקים להוציא כסף, וזה מעמיק את המשבר עוד יותר.',
+'השקעה בשיקום של יריב לשעבר יכולה לבנות שלום יציב יותר מעונש.',
+'במשבר, השאר לצד השני דרך לסגת בכבוד.',
+'הניצחון הטוב ביותר מושג בלי קרב. הכנה עדיפה על עימות.',
+'שינוי היסטורי יכול לקרות בלילה אחד, אחרי שנים של לחץ מצטבר.',
+'שים לב לתקלות מוזרות. לפעמים התגלית מסתתרת בטעות.',
+'בכל צעד בריצה אתה דוחף את הקרקע לאחור, והיא דוחפת אותך קדימה. זה החוק השלישי.',
+'אנרגיה לא נעלמת אלא משנה צורה. בבלימה היא הופכת לחום ברפידות.',
+'חוק אוהם: מתח שווה לזרם כפול ההתנגדות. התנגדות גבוהה יותר פירושה זרם קטן יותר.',
+'קשת בענן רואים רק כשהשמש מאחוריך והגשם מולך.',
+'כנף שדוחפת אוויר כלפי מטה נדחפת כלפי מעלה. שוב החוק השלישי של ניוטון.',
+'בסיבוב הגוף רוצה להמשיך ישר. האט לפני הסיבוב, לא בתוכו.',
+'חזרה קצרה על החומר לפני השינה, ולילה מלא אחריה, מקבעים את הזיכרון.',
+'25 דקות עבודה ו-5 דקות הפסקה. אחרי 4 סבבים, הפסקה ארוכה.',
+'נסח: "אם השעה 7:00, אז אני נועל נעלי ריצה". כך ההרגל מופעל כמעט מעצמו.',
+'עשה משימה אחת בכל פעם, וסגור התראות בזמן עבודה עמוקה.',
+'חשוב אבל לא דחוף: כאן נבנים הדברים הגדולים. קבע לזה זמן קבוע ביומן.',
+'לפני שאתה עונה, סכם במשפט אחד מה ששמעת: "אז אתה אומר ש…".'];
+
 
 const dayNo=(ts=Date.now())=>{const d=new Date(ts);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
 function sparkState(){const d={u:0,cats:Object.keys(SPARK_CATS),learned:{},saved:[],days:[],quiz:{}};const s=state.spark||{};const MAPC={psy:'med',sci:'phys',econ:'daily'};let cats=[...new Set((s.cats||[]).map(c=>MAPC[c]||c).filter(c=>SPARK_CATS[c]))];if(!cats.length||(s.cats||[]).length===4&&!s.cats.includes('hist'))cats=d.cats;state.spark={...d,...s,cats,learned:{...(s.learned||{})},saved:[...(s.saved||[])],days:[...(s.days||[])],quiz:{...(s.quiz||{})}};return state.spark}
@@ -1848,9 +1989,11 @@ function sparkWidget(){const i=todaySpark(),[cat,title,text]=SPARKS[i],c=SPARK_C
 function sparkSheetBody(i){const S=sparkState(),[cat,title,text,q,opts,ans]=SPARKS[i],c=SPARK_CATS[cat],id=sparkId(i),saved=S.saved.includes(id),picked=S.quiz[id],isToday=i===todaySpark(),learned=!!S.learned[id],doneToday=learnedToday();
   return `<div class="spark-top"><span class="itag" style="--t:${c[1]}">${c[0]}</span><button class="bm ${saved?'on':''}" data-act="sparkSave" data-arg="${i}" aria-label="שמירה למועדפים">${saved?'★':'☆'}</button></div>
   <h3 class="spark-title">${esc(title)}</h3><div class="spark-text">${esc(text)}</div>
+  ${SPARK_TIPS[i]?`<div class="spark-tip"><b>${icon('bolt',14,2.4)} תובנה ליישום</b>${esc(SPARK_TIPS[i])}</div>`:''}
   <div class="glbl">שאלת הבנה</div><div class="card quiz"><div class="quiz-q">${esc(q)}</div>${opts.map((o,k)=>{const cls=picked==null?'':k===ans?'ok':k===picked?'bad':'dim';return `<button class="qopt ${cls}" data-act="sparkAns" data-arg="${i}:${k}" ${picked!=null?'disabled':''}>${esc(o)}${picked!=null&&k===ans?' ✓':''}${picked===k&&k!==ans?' ✕':''}</button>`}).join('')}
   ${picked!=null?`<div class="quiz-r ${picked===ans?'ok':''}">${picked===ans?'נכון! 🎉':'כמעט. התשובה הנכונה מסומנת בירוק.'}</div>`:''}</div>
-  ${learned&&(!isToday||doneToday)?`<button class="btn" style="background:var(--green)" disabled>✓ ${isToday?'נלמד היום':'נלמד'} · רצף ${sparkStreak()} 🔥</button>`:`<button class="btn" data-act="sparkLearn" data-arg="${i}">הבנתי · סמן שלמדתי היום</button>`}
+  ${learned&&(!isToday||doneToday)?`<button class="btn" style="background:var(--green)" disabled>✓ ${isToday?'נלמד היום':'נלמד'} · רצף ${sparkStreak()} 🔥</button>`:`<button class="btn" data-act="sparkLearn" data-arg="${i}">למדתי היום ✓</button>`}
+  <button class="btn gray" data-act="sparkSave" data-arg="${i}">${saved?'★ שמור במועדפים':'☆ שמור למועדפים'}</button>
   <div class="group" style="margin-top:14px"><button class="cell link" data-act="sparkArchive">ארכיון, מועדפים והעדפות ${chev()}</button></div>`}
 function sparkInline(force){const S=sparkState(),i=todaySpark(),[cat,title]=SPARKS[i],c=SPARK_CATS[cat],st=sparkStreak(),done=learnedToday(),open=force||!!S.open,all=S.cats.length===Object.keys(SPARK_CATS).length,saved=S.saved.includes(sparkId(i));
   const body=open?sparkSheetBody(i).replace(/<div class="spark-top">[\s\S]*?<\/div>\s*<h3 class="spark-title">[\s\S]*?<\/h3>/,''):'';
@@ -1858,7 +2001,7 @@ function sparkInline(force){const S=sparkState(),i=todaySpark(),[cat,title]=SPAR
     <div class="spx-row"><span class="spx-k">✦ נושא היום</span><span class="spx-st">🔥 <b class="r">${st}</b></span></div>
     <div class="spx-t">${esc(title)}</div>
     <div class="spx-row"><span class="spx-cat">${c[0]} · דקת קריאה${done?' · ✓ נלמד':''}</span><span class="spx-chev">${icon('chevL',16,2.8)}</span></div></button>
-  ${open?`<div class="spx-body"><div class="spx-tools">${seg('spf',[['all','הכל'],['hist','היסטוריה'],['phys','פיזיקה'],['daily','יומיום'],['med','מוח']],all?'all':S.cats.length===1?S.cats[0]:'all')}<button class="bm ${saved?'on':''}" data-act="sparkSave" data-arg="${i}" aria-label="שמירה למועדפים">${saved?'★':'☆'}</button></div><div id="sparkBodyInline">${body}</div></div>`:''}</div>`}
+  ${open?`<div class="spx-body"><div class="spx-tools"><div class="fchips sfch">${[['all','הכל'],['hist','היסטוריה'],['phys','פיזיקה'],['daily','חיי היומיום'],['med','רפואה ומוח']].map(([k,l])=>`<button class="fchip ${(all?'all':S.cats.length===1?S.cats[0]:'all')===k?'on':''}" data-act="sparkOnly" data-arg="${k}">${l}</button>`).join('')}</div><button class="bm ${saved?'on':''}" data-act="sparkSave" data-arg="${i}" aria-label="שמירה למועדפים">${saved?'★':'☆'}</button></div><div id="sparkBodyInline">${body}</div></div>`:''}</div>`}
 let curSpark=null;
 function openSpark(i){curSpark=+i;openSheet(`<div id="sparkBody">${sparkSheetBody(+i)}</div>`,shBar('',`<span></span>`,`<button class="sh-btn b" data-act="closeSheet">סגור</button>`));sheetOnClose=()=>{curSpark=null;if(['ext','spark','sparkday'].includes(cur()))refresh()}}
 const reSpark=()=>{const b=$('#sparkBody');if(b&&curSpark!=null)b.innerHTML=sparkSheetBody(curSpark);const w=$('#sparkInline');if(w)w.outerHTML=sparkInline(!!w.dataset.force)};
@@ -2110,6 +2253,50 @@ MATH.push(
  qs:[['אם `f′(x) > 0` בתחום מסוים, הפונקציה שם…',['עולה','יורדת','קבועה'],0,'נגזרת חיובית פירושה שיפוע חיובי.'],['מה נקודת הקיצון של `f(x) = x² − 2x`?',['`(1, −1)`','`(−1, 3)`','`(2, 0)`'],0,'`f′ = 2x − 2 = 0`, ולכן `x = 1`, ו-`f(1) = 1 − 2 = −1`. זה מינימום.'],['הנגזרת עוברת מפלוס למינוס. איזו נקודה זו?',['מקסימום','מינימום','נקודת פיתול'],0,'קודם הפונקציה עולה ואחר כך יורדת, כלומר הגענו לפסגה.']]}
 );
 {const so=MSTAGES.map(s=>s[0]);const ix=new Map(MATH.map((l,i)=>[l,i]));MATH.sort((a,b)=>so.indexOf(a.st)-so.indexOf(b.st)||ix.get(a)-ix.get(b))}
+MATH.push(
+{id:'a6',st:'s2',t:'פתיחת סוגריים וכפל מקוצר',sub:'חוק הפילוג, מוסבר בשטחים',viz:'sq',
+ ex:['חוק הפילוג: `3(x + 2) = 3x + 6`. מה שמחוץ לסוגריים מוכפל בכל איבר שבפנים, לא רק בראשון.','כשכופלים שני סוגריים, כל איבר בראשונים מוכפל בכל איבר בשניים: `(a + b)(c + d) = ac + ad + bc + bd`.','נוסחאות הכפל המקוצר הן קיצור של אותו כלל. `(a + b)²` הוא ריבוע שהצלע שלו `a + b`. הוא מתחלק לריבוע `a²`, לריבוע `b²` ולשני מלבנים של `ab`, ולכן `(a + b)² = a² + 2ab + b²`.'],
+ an:'3 שקיות, ובכל אחת תפוח ב-4 ש״ח ובננה ב-2 ש״ח. אפשר לחשב `3 × 6`, ואפשר `3 × 4 + 3 × 2`. בשתי הדרכים יוצא 18.',
+ ws:{q:'`(x + 3)² = ?`',steps:[['`(x + 3)(x + 3)`','ריבוע פירושו כפל של הביטוי בעצמו'],['`x² + 3x + 3x + 9`','כל איבר כפול כל איבר'],['`x² + 6x + 9`','מכנסים איברים דומים. זה בדיוק `a² + 2ab + b²`']]},
+ qs:[['`2(x − 5) = ?`',['`2x − 10`','`2x − 5`','`2x + 10`'],0,'ה-2 מוכפל בשני האיברים: `2·x` וגם `2·(−5)`.'],['`(x + 1)² = ?`',['`x² + 2x + 1`','`x² + 1`','`x² + x + 1`'],0,'`a² + 2ab + b²` עם `a = x` ו-`b = 1`. הטעות הנפוצה היא לשכוח את `2ab`.'],['`(x − 4)(x + 4) = ?`',['`x² − 16`','`x² + 16`','`x² − 8x − 16`'],0,'`(a − b)(a + b) = a² − b²`. האיברים האמצעיים, `4x` ו-`−4x`, מבטלים זה את זה.']]},
+{id:'c6',st:'s5',t:'הקשר בין נגזרת לאינטגרל',sub:'המשפט היסודי: שתי פעולות הפוכות',viz:'area',
+ ex:['נגזרת עונה על השאלה "כמה מהר משהו משתנה ברגע הזה?". אינטגרל עונה על השאלה "כמה הצטבר בסך הכל?".','אם יודעים את המהירות בכל רגע, האינטגרל שלה נותן את המרחק הכולל. אם יודעים את המרחק בכל רגע, הנגזרת שלו נותנת את המהירות. כל פעולה מבטלת את השנייה.','זה המשפט היסודי של החדו״א: כדי לחשב שטח `∫ₐᵇ f(x) dx`, מוצאים פונקציה `F` שהנגזרת שלה היא `f`, ומחשבים `F(b) − F(a)`.'],
+ an:'שעון ריצה: הקצב ברגע נתון הוא הנגזרת. המרחק שהצטבר בסוף הריצה הוא האינטגרל של הקצב. מהמרחק אפשר לחזור לקצב, ומהקצב למרחק.',
+ ws:{q:'חשב: `∫₀² 2x dx`',steps:[['מחפשים `F` שהנגזרת שלה היא `2x`','`F(x) = x²`, כי `(x²)′ = 2x`'],['`F(2) − F(0) = 4 − 0`','מציבים את הגבולות'],['`= 4`','בדיקה: זה משולש עם בסיס 2 וגובה 4, ושטחו `2·4/2 = 4` ✓']]},
+ qs:[['אם `F′(x) = f(x)`, מהו `∫ₐᵇ f(x) dx`?',['`F(b) − F(a)`','`f(b) − f(a)`','`F(a) · F(b)`'],0,'זה המשפט היסודי: מציבים את הגבולות בפונקציה הקדומה ומחסרים.'],['מהירות היא הנגזרת של המרחק. מה נותן האינטגרל של המהירות?',['את המרחק שנעבר','את התאוצה','את הזמן'],0,'אינטגרל מסכם את כל הקטעים הקטנים שנעברו.'],['`∫₀³ 2x dx = ?`',['`9`','`6`','`3`'],0,'`F(x) = x²`, ולכן `9 − 0 = 9`.']]}
+);
+const MRULE={
+n1:'`(−)·(−) = +` · `(−)·(+) = −` · חיסור של מספר שלילי הוא חיבור: `a − (−b) = a + b`',
+n2:'`a/b + c/d = (ad + bc) / bd` · בכפל: מונה כפול מונה, מכנה כפול מכנה · בצמצום מחלקים מונה ומכנה באותו מספר',
+n3:'`aⁿ · aᵐ = aⁿ⁺ᵐ` · `a⁰ = 1` · `a⁻ⁿ = 1 / aⁿ`',
+n4:'`√a · √a = a` · `√(a·b) = √a · √b` · השורש הוא הפעולה ההפוכה לחזקה',
+n5:'סוגריים, אחר כך חזקות, אחר כך כפל וחילוק, ובסוף חיבור וחיסור. פעולות באותה דרגה: לפי סדר הכתיבה',
+n6:'`p%` מתוך `X` הוא `(p / 100) · X` · שינוי באחוזים: `(חדש − ישן) / ישן · 100`',
+a1:'מה שעושים לאגף אחד עושים גם לשני. פעולה הפוכה מבודדת את `x`',
+a6:'`a(b + c) = ab + ac` · `(a + b)² = a² + 2ab + b²` · `(a − b)² = a² − 2ab + b²` · `(a + b)(a − b) = a² − b²`',
+a2:'`ab + ac = a(b + c)` · `x² − a² = (x − a)(x + a)` · מכפלה שווה 0 רק אם אחד הגורמים שווה 0',
+a3:'`ax² + bx + c = 0` ⟵ `x = (−b ± √Δ) / 2a`, כאשר `Δ = b² − 4ac` · `Δ > 0`: שני פתרונות · `Δ = 0`: פתרון אחד · `Δ < 0`: אין פתרון',
+a4:'מחברים או מחסרים משוואות כדי להעלים נעלם, או מבודדים נעלם ומציבים אותו במשוואה השנייה',
+a5:'פותרים כמו משוואה רגילה · כפל או חילוק במספר שלילי הופך את כיוון הסימן',
+f1:'`f(x)` הוא הפלט שמתקבל מהקלט `x` · לכל קלט יש פלט אחד בלבד',
+f2:'`y = mx + b` · השיפוע `m = Δy / Δx` · `b` הוא נקודת החיתוך עם ציר `y`',
+f3:'בנקודת קיצון השיפוע הוא 0 · בפרבולה `y = ax² + bx + c` הקדקוד נמצא ב-`x = −b / 2a`',
+f4:'אסימפטוטה אנכית: איפה שהמכנה מתאפס · אסימפטוטה אופקית: הערך ש-`y` מתקרב אליו כש-`x` גדל מאוד',
+f5:'`y = a · bˣ` · `b > 1`: צמיחה · `0 < b < 1`: דעיכה',
+f6:'`log_b y = x` פירושו `bˣ = y` · `log(a·b) = log a + log b` · `log_b 1 = 0`',
+t1:'`a² + b² = c²`, כש-`c` היא הצלע שמול הזווית הישרה · סכום הזוויות במשולש: `180°` · משולשים דומים: אותן זוויות, והצלעות ביחס קבוע',
+t2:'`sin = נגדית / יתר` · `cos = ליד / יתר` · `tan = נגדית / ליד`',
+t3:'נקודה על מעגל היחידה היא `(cos θ, sin θ)` · `sin²θ + cos²θ = 1`',
+t4:'מלבן: `a · b` · משולש: `בסיס · גובה / 2` · מעגל: שטח `πr²`, היקף `2πr`',
+t5:'`a / sin A = b / sin B = c / sin C` · `c² = a² + b² − 2ab · cos C`',
+c1:'`f′(x)` הוא השיפוע של המשיק, כלומר קצב השינוי הרגעי',
+c2:'`(xⁿ)′ = n · xⁿ⁻¹` · נגזרת של קבוע היא 0 · קיצון: פותרים `f′(x) = 0`',
+c4:'מכפלה: `(f · g)′ = f′g + fg′` · שרשרת: `(f(g(x)))′ = f′(g(x)) · g′(x)`',
+c5:'`f′ > 0`: עולה · `f′ < 0`: יורדת · `f′` מחליפה סימן: נקודת קיצון',
+c3:'`∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C` · אינטגרל מסוים הוא השטח מתחת לגרף בין `a` ל-`b`',
+c6:'`∫ₐᵇ f(x) dx = F(b) − F(a)`, כאשר `F′ = f` · גזירה ואינטגרציה מבטלות זו את זו'};
+{const ORD=['n1','n2','n3','n4','n5','n6','a1','a6','a2','a3','a4','a5','f1','f2','f3','f4','f5','f6','t1','t2','t3','t4','t5','c1','c2','c4','c5','c3','c6'];MATH.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+
 
 /* ==========================================================
    MORE (tile grid) + MATH UI + custom tiles + auto-update
@@ -2119,21 +2306,21 @@ function mathState(){const s=state.math||{};state.math={u:s.u||0,done:{...(s.don
 function mathSave(){state.math.u=Date.now();save()}
 function mathProg(st){const L_=st?MATH.filter(l=>l.st===st):MATH,M=mathState();return{d:L_.filter(l=>M.done[l.id]).length,n:L_.length}}
 const TILE_IC=['book','target','heart','leaf','bed','dumbbell','calc','doc','flag','bulb'];
-R.more=()=>{const tiles=state.tiles||[],mp=mathProg(),S=sparkState(),hot=state.ideas.filter(i=>i.status!=='done').length;
-  const tile=(act,arg,ic,label,badge,extra='')=>`<div class="tl-cell rise"><button class="tile glass ${extra}" data-act="${act}" data-arg="${arg}">${icon(ic,30,1.8)}${badge?`<span class="tile-b r">${badge}</span>`:''}</button><span class="tile-l">${label}</span></div>`;
-  return{title:'נוספים',html:`<div class="tiles-g">
-   ${tile('push','math','sigma','מתמטיקה',mp.d?`${mp.d}/${mp.n}`:'')}
-   ${tile('push','ext','bulb','כספת רעיונות',hot||'')}
-   ${tile('push','sparkday','book','הנושא של היום',learnedToday()?'✓':'')}
-   ${tiles.map(t=>tile('push','tile:'+t.id,t.ic,esc(t.name),'')).join('')}
-   ${[0,1,2].slice(0,Math.max(0,3-tiles.length)).map(()=>`<div class="tl-cell rise"><button class="tile tile-ph" data-act="newTile">${icon('plus',26,2)}</button><span class="tile-l" style="color:var(--text3)">להוספה בהמשך</span></div>`).join('')}
+R.more=()=>{const tiles=state.tiles||[],mp=mathProg(),S=sparkState(),ti=todaySpark(),pins=state.ideas.filter(i=>i.pin).length,open=state.ideas.filter(i=>i.status!=='done').length,st=sparkStreak();
+  const tile=(act,arg,ic,label,sub,extra='',k=0)=>`<button class="mt glass rise ${extra}" style="animation-delay:${k*45}ms" data-act="${act}" data-arg="${arg}"><span class="mt-ic">${ic}</span><b>${label}</b><span class="mt-s">${sub}</span></button>`;
+  return{title:'נוספים',sub:'כלים, ידע ורעיונות במקום אחד',html:`<div class="mtg">
+   ${tile('push','math',icon('sigma',26,2),'הבנת מתמטיקה מ-0',`<span class="r">${mp.d}/${mp.n}</span> הושלמו`,'',0)}
+   ${tile('push','ext',icon('bulb',26,2),'כספת רעיונות',state.ideas.length?`<span class="r">${state.ideas.length}</span> שמורים${pins?` · <span class="r">${pins}</span> נעוצים`:` · <span class="r">${open}</span> פתוחים`}`:'עוד אין רעיונות','',1)}
+   ${tile('push','sparkday',icon('book',26,2),'הנושא של היום',`${SPARK_CATS[SPARKS[ti][0]][0]} · 🔥 <span class="r">${st}</span>${learnedToday()?' · ✓':''}`,'',2)}
+   ${tiles.map((t,k)=>tile('push','tile:'+t.id,icon(t.ic,26,2),esc(t.name),t.url?esc(hostOf(t.url)):'אריח אישי','',3+k)).join('')}
+   ${[0,1,2].slice(0,Math.max(1,3-tiles.length)).map((x,k)=>`<button class="mt mt-ph rise" style="animation-delay:${(3+tiles.length+k)*45}ms" data-act="newTile"><span class="mt-ic">${icon('plus',24,2)}</span><b>להוספה בהמשך</b><span class="mt-s">קישור או כרטיסייה</span></button>`).join('')}
   </div>
-  <button class="btn gray" style="margin-top:22px" data-act="newTile">${icon('plus',18,2.4)} יצירת אריח חדש</button>
-  <p class="gfoot" style="text-align:center;margin-top:10px">כל אריח הוא מיני-אפליקציה. ספר לי מה לבנות בתוך אריח חדש.</p>`}};
+  <button class="btn gray" style="margin-top:20px" data-act="newTile">${icon('plus',18,2.4)} אריח חדש</button>`}};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
 R.sparkday=()=>({title:'הנושא של היום',html:sparkInline(true)+`<div class="group" style="margin-top:4px"><button class="cell link" data-act="push" data-arg="spark">ארכיון, מועדפים והעדפות ${chev()}</button></div>`});
 /* math screens */
 R.math=()=>{const M=mathState(),P=mathProg(),C=2*Math.PI*30;
-  return{title:'מתמטיקה מ-0',sub:'הבנה בהיגיון פשוט, בלי לדלג על שלבים',html:`
+  return{title:'הבנת מתמטיקה מ-0',sub:'הבנה בהיגיון פשוט, בלי לדלג על שלבים',html:`
   <div class="card mh2 rise"><svg viewBox="0 0 76 76" class="mring"><circle cx="38" cy="38" r="30" stroke="var(--fill2)" stroke-width="8" fill="none"/><circle cx="38" cy="38" r="30" stroke="#0a84ff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-P.d/P.n)).toFixed(1)}" transform="rotate(-90 38 38)" style="transition:stroke-dashoffset 1s var(--ease)"/><text x="38" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="var(--text)" font-family="ui-rounded,-apple-system,sans-serif">${Math.round(P.d/P.n*100)}%</text></svg>
    <div class="cm"><div class="cat-k">ההתקדמות שלי</div><div style="font-size:20px;font-weight:700;letter-spacing:-.02em"><span class="r">${P.d}</span> מתוך <span class="r">${P.n}</span> נושאים</div><div class="pbar" style="--a:#0a84ff;--b:#0a84ff;margin-top:10px"><i style="width:${(P.d/P.n*100).toFixed(1)}%"></i></div></div></div>
   ${MSTAGES.map(([sid,sl,sn],si)=>{const p=mathProg(sid);return `<div class="ish" style="--s:var(--text)"><span>${sl} · ${sn}</span><b>${p.d}/${p.n}</b></div><div class="group igroup">${MATH.filter(l=>l.st===sid).map(l=>`<button class="irow" data-act="push" data-arg="lesson:${l.id}" style="--s:#0a84ff"><span class="ist" style="${M.done[l.id]?'background:#0a84ff':''}">${M.done[l.id]?icon('check',13,3.2):''}</span><div class="cm"><div class="it">${l.t}</div><div class="im">${l.sub}</div></div>${chev()}</button>`).join('')}</div>`}).join('')}`}};
@@ -2144,6 +2331,7 @@ function vizSVG(k){const B='#0a84ff',T='var(--text2)';
     return `<svg viewBox="0 0 310 100" class="viz">${row(6,2,1,'½')}${row(38,3,1,'⅓')}${row(70,6,5,'5/6')}</svg>`}
   if(k==='slope'){return `<svg viewBox="0 0 220 170" class="viz"><line x1="30" y1="150" x2="210" y2="150" stroke="${T}"/><line x1="30" y1="10" x2="30" y2="150" stroke="${T}"/><line x1="30" y1="162" x2="190" y2="2" stroke="${B}" stroke-width="2.5"/><circle cx="60" cy="132" r="4.5" fill="${B}"/><circle cx="120" cy="72" r="4.5" fill="${B}"/><path d="M60 132 H120 V72" fill="none" stroke="var(--orange)" stroke-width="2" stroke-dasharray="4 3"/><text x="90" y="146" font-size="11" fill="var(--orange)" text-anchor="middle">Δx = 2</text><text x="126" y="106" font-size="11" fill="var(--orange)">Δy = 6</text></svg>`}
   if(k==='circle'){return `<svg viewBox="0 0 200 200" class="viz"><line x1="10" y1="100" x2="190" y2="100" stroke="${T}"/><line x1="100" y1="10" x2="100" y2="190" stroke="${T}"/><circle cx="100" cy="100" r="70" fill="none" stroke="${T}" stroke-width="1.5"/><line x1="100" y1="100" x2="149.5" y2="50.5" stroke="${B}" stroke-width="2.5"/><line x1="149.5" y1="50.5" x2="149.5" y2="100" stroke="var(--orange)" stroke-dasharray="4 3" stroke-width="2"/><circle cx="149.5" cy="50.5" r="5" fill="${B}"/><path d="M125 100 A25 25 0 0 0 117.7 82.3" fill="none" stroke="${B}"/><text x="128" y="94" font-size="11" fill="${B}">θ</text><text x="155" y="80" font-size="11" fill="var(--orange)">sin</text><text x="118" y="114" font-size="11" fill="${T}">cos</text></svg>`}
+  if(k==='sq'){return `<svg viewBox="0 0 200 200" class="viz"><rect x="40" y="20" width="100" height="100" rx="3" fill="${B}" opacity=".85"/><rect x="143" y="20" width="40" height="100" rx="3" fill="${B}" opacity=".35"/><rect x="40" y="123" width="100" height="40" rx="3" fill="${B}" opacity=".35"/><rect x="143" y="123" width="40" height="40" rx="3" fill="${B}" opacity=".6"/><text x="90" y="76" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">a²</text><text x="163" y="76" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="700">ab</text><text x="90" y="148" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="700">ab</text><text x="163" y="148" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">b²</text><text x="90" y="185" font-size="11" fill="${T}" text-anchor="middle">a</text><text x="163" y="185" font-size="11" fill="${T}" text-anchor="middle">b</text><text x="26" y="74" font-size="11" fill="${T}" text-anchor="middle">a</text><text x="26" y="147" font-size="11" fill="${T}" text-anchor="middle">b</text></svg>`}
   if(k==='area'){let st='';for(let i=0;i<8;i++){const x=40+i*20,h=(i+.5)*17;st+=`<rect x="${x}" y="${160-h}" width="18" height="${h}" fill="${B}" opacity=".22"/>`}
     return `<svg viewBox="0 0 220 180" class="viz"><line x1="30" y1="160" x2="210" y2="160" stroke="${T}"/><line x1="40" y1="10" x2="40" y2="170" stroke="${T}"/>${st}<path d="M40 160 L200 160 L200 24 Z" fill="${B}" opacity=".18"/><line x1="40" y1="160" x2="200" y2="24" stroke="${B}" stroke-width="2.5"/><text x="120" y="176" font-size="11" fill="${T}" text-anchor="middle">שטח = אינטגרל</text></svg>`}
   return ''}
@@ -2152,14 +2340,15 @@ R.lesson=id=>{const l=MATH.find(x=>x.id===id),M=mathState();if(!l)return{title:'
   <div class="card ml rise"><div class="ml-k">${icon('bulb',15,2.2)} הסבר מאפס</div>${l.ex.map(p=>`<p>${fm(p)}</p>`).join('')}</div>
   ${l.viz?`<div class="card rise" style="padding:12px 14px">${vizSVG(l.viz)}</div>`:''}
   <div class="ml-an rise"><b>מהיומיום</b>${fm(l.an)}</div>
+  ${MRULE[l.id]?`<div class="card mrule rise"><div class="ml-k">${icon('sigma',15,2.2)} הכלל בקצרה</div>${MRULE[l.id].split(' · ').map(x=>`<div class="mrule-l">${fm(x)}</div>`).join('')}</div>`:''}
   <div class="sec"><h2>דוגמה פתורה</h2></div>
   <div class="card rise"><div class="ws-q">${fm(l.ws.q)}</div><ol class="ws">${l.ws.steps.map(([s,w])=>`<li><div>${fm(s)}</div>${w?`<span>${fm(w)}</span>`:''}</li>`).join('')}</ol></div>
   <div class="sec"><h2>תרגול</h2><span class="cap">${l.qs.filter((q,i)=>M.ans[l.id+':'+i]===q[2]).length}/3 נכון</span></div>
   ${l.qs.map((q,qi)=>{const pk=M.ans[l.id+':'+qi];return `<div class="card quiz rise"><div class="cap" style="font-weight:700;color:#0a84ff;margin-bottom:4px">שאלה ${qi+1}</div><div class="quiz-q">${fm(q[0])}</div>${[0,1,2].map(j=>(j+qi+idx)%3).map(k=>{const o=q[1][k],cls=pk==null?'':k===q[2]?'ok':k===pk?'bad':'dim';return `<button class="qopt ${cls}" data-act="mAns" data-arg="${l.id}:${qi}:${k}" ${pk!=null?'disabled':''}>${fm(o)}</button>`}).join('')}${pk!=null?`<div class="quiz-r ${pk===q[2]?'ok':''}">${pk===q[2]?'נכון! ':'לא בדיוק. '}<span style="color:var(--text2);font-weight:500">${fm(q[3])}</span></div><button class="mretry" data-act="mRetry" data-arg="${l.id}:${qi}">נסה שוב</button>`:''}</div>`}).join('')}
-  <button class="btn" style="background:${done?'var(--green)':'#0a84ff'}" data-act="mDone" data-arg="${l.id}">${done?'✓ הבנתי את הנושא':'סמן: הבנתי את הנושא ✓'}</button>
+  <button class="btn" style="background:${done?'var(--green)':'#0a84ff'}" data-act="mDone" data-arg="${l.id}">${done?'✓ הבנתי את הנושא · הושלם':'הבנתי את הנושא ✓'}</button>
   ${next?`<button class="btn gray" data-act="mNext" data-arg="${next.id}">הנושא הבא: ${next.t} ‹</button>`:'<p class="gfoot" style="text-align:center;margin-top:12px">זה הנושא האחרון. כל הכבוד! 🎉</p>'}`}};
 /* custom tiles */
-R.tile=id=>{const t=(state.tiles||[]).find(x=>x.id===id);if(!t)return{title:'אריח',html:''};return{title:t.name,html:`<div class="card" style="text-align:center;padding:26px"><div class="tile glass" style="margin:0 auto 12px;pointer-events:none">${icon(t.ic,30,1.8)}</div><b style="font-size:18px">מיני-אפליקציה ריקה</b><div class="cap" style="margin-top:4px">כתוב כאן הערות. ספר לי מה לבנות באריח הזה, ואני אבנה אותו.</div></div>
+R.tile=id=>{const t=(state.tiles||[]).find(x=>x.id===id);if(!t)return{title:'אריח',html:''};return{title:t.name,html:`${t.url?`<a class="btn" style="text-decoration:none" href="${esc(t.url)}" target="_blank" rel="noopener">${icon('link',18,2.2)} פתיחת הקישור · ${esc(hostOf(t.url))}</a>`:''}<div class="card" style="text-align:center;padding:26px"><div class="tile glass" style="margin:0 auto 12px;pointer-events:none">${icon(t.ic,30,1.8)}</div><b style="font-size:18px">מיני-אפליקציה ריקה</b><div class="cap" style="margin-top:4px">כתוב כאן הערות. ספר לי מה לבנות באריח הזה, ואני אבנה אותו.</div></div>
   <textarea class="mnote" style="min-height:160px" data-tilenote="${t.id}" placeholder="רעיונות, תוכן, משימות...">${esc(t.note||'')}</textarea>
   <div class="group" style="margin-top:20px"><button class="cell danger center" data-act="delTile" data-arg="${t.id}">מחיקת האריח</button></div>`}};
 let ntIc='book';
@@ -2168,11 +2357,11 @@ Object.assign(ACT,{
   mRetry:a=>{const M=mathState();delete M.ans[a];mathSave();refresh()},
   mDone:id=>{const M=mathState();if(M.done[id])delete M.done[id];else{M.done[id]=todayStr();chime();toast('✓ נושא הושלם')}mathSave();refresh()},
   mNext:id=>{stacks[tab].pop();stacks[tab].push('lesson:'+id);show('push')},
-  newTile:()=>{ntIc='book';openSheet(`<div class="group" style="margin-top:8px"><div class="cell"><div class="cm">שם האריח</div><input class="cin rtl" style="width:60%" id="ntName" maxlength="20" placeholder="למשל: שינה"></div></div>
+  newTile:()=>{ntIc='book';openSheet(`<div class="group" style="margin-top:8px"><div class="cell"><div class="cm">שם האריח</div><input class="cin rtl" style="width:60%" id="ntName" maxlength="20" placeholder="למשל: שינה"></div><div class="cell"><div class="cm">קישור (רשות)</div><input class="cin" style="width:60%" id="ntUrl" type="url" inputmode="url" maxlength="300" placeholder="https://"></div></div>
    <div class="glbl">אייקון</div><div class="ticons">${TILE_IC.map(k=>`<button class="tile glass ${k===ntIc?'on':''}" style="width:56px;height:56px;border-radius:16px" data-act="ntIc" data-arg="${k}">${icon(k,24,1.9)}</button>`).join('')}</div>`,
    shBar('אריח חדש',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="saveTile">יצירה</button>`))},
   ntIc:k=>{ntIc=k;$$('[data-act="ntIc"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===k))},
-  saveTile:()=>{const n=$('#ntName').value.trim();if(!n)return toast('תן שם לאריח');state.tiles=state.tiles||[];state.tiles.push({id:uid(),u:Date.now(),name:n,ic:ntIc,note:''});save();closeSheet();toast('האריח נוצר');setTimeout(refresh,300)},
+  saveTile:()=>{const n=$('#ntName').value.trim();if(!n)return toast('תן שם לאריח');state.tiles=state.tiles||[];let url=($('#ntUrl')&&$('#ntUrl').value||'').trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;state.tiles.push({id:uid(),u:Date.now(),name:n,ic:ntIc,note:'',url});save();closeSheet();toast('האריח נוצר');setTimeout(refresh,300)},
   delTile:async id=>{if(!(await confirmSheet('למחוק את האריח?','','מחיקה',true)))return;state.tiles=(state.tiles||[]).filter(t=>t.id!==id);state.deleted.push(id);save();pop()}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.tilenote){const x=(state.tiles||[]).find(y=>y.id===t.dataset.tilenote);if(x){x.note=t.value;x.u=Date.now();clearTimeout(tileT);tileT=setTimeout(save,500)}}});let tileT=null;
