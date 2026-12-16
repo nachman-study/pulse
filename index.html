@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pulse">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://cdnjs.cloudflare.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://nominatim.openstreetmap.org https://xxezbdryqyytsidsqskp.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://cdnjs.cloudflare.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://nominatim.openstreetmap.org https://xxezbdryqyytsidsqskp.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -420,7 +420,35 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 .vol-goal{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:0;text-align:right;color:var(--text);font:inherit}
 .vol-ring{width:76px;height:76px;flex-shrink:0}.vol-ring circle.p{transition:stroke-dashoffset 1.4s var(--ease)}
 /* map */
-.rmap{height:280px;direction:ltr;background:var(--fill);position:relative;z-index:0}
+.rmapw{position:relative}
+.hub-links{display:grid;gap:8px}
+.gal-th{position:relative}.gal-th.cover{outline:2px solid var(--text);outline-offset:-2px}
+.gal-star{position:absolute;bottom:5px;left:5px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#ffd60a;color:#000;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.rmap{height:300px;direction:ltr;background:var(--fill);position:relative;z-index:0}
+/* אריחי OpenStreetMap בגווני אפור כמו Apple Maps. במצב כהה הופכים צבעים */
+.rmap .mtiles{filter:saturate(.28) contrast(.92) brightness(1.05)}
+html[data-theme=dark] .rmap .mtiles{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.82) contrast(.92)}
+.pin3w{background:none;border:0}
+.pin3{display:flex;flex-direction:column;align-items:center;transition:transform .35s var(--spring);transform-origin:50% 100%}
+.pin3 b{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11.5px/1 ui-rounded,-apple-system,sans-serif;background:linear-gradient(135deg,var(--a),var(--b));border:2.5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.32)}
+.pin3 b i{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:#111;font:800 10.5px/18px ui-rounded,-apple-system,sans-serif;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pin3 span{margin-top:3px;font:600 11px/1.3 var(--font);color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:1px 6px;border-radius:6px;white-space:nowrap;direction:rtl}
+.pin3.on{transform:scale(1.22)}
+.mfilt{position:absolute;top:10px;right:10px;z-index:500;display:flex;gap:6px;direction:rtl}
+.mfilt button,.mfit{border:.5px solid var(--glass-b);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text);font:600 12px var(--font);padding:6px 10px;border-radius:999px}
+.mfilt button.on{background:var(--text);color:var(--bg)}
+.mfit{position:absolute;top:10px;left:10px;z-index:500;width:36px;height:36px;padding:0;border-radius:12px;display:grid;place-items:center}
+.mpeek{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px;border:.5px solid var(--glass-b);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:right;color:var(--text);font:inherit;width:auto;transition:transform .4s var(--spring),opacity .3s;direction:rtl}
+.mpeek.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+.mpeek .th{width:58px;height:58px;border-radius:14px;flex-shrink:0;background-size:cover;background-position:center}
+.mpeek .cm{min-width:0;flex:1}.mpeek .nm{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mpeek .sb{color:var(--text2);font-size:12.5px;margin-top:2px}
+.mpeek .tm{font:700 20px ui-rounded,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.mstrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 2px;scroll-snap-type:x mandatory}
+.mstrip::-webkit-scrollbar{display:none}
+.mstrip button{flex:0 0 152px;scroll-snap-align:start;text-align:right;padding:10px 12px;border-radius:16px;border:.5px solid var(--glass-b);background:var(--fill);color:var(--text);font:inherit;transition:border-color .2s,transform .3s var(--spring)}
+.mstrip button.on{border-color:var(--text)}
+.mstrip b{display:block;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mstrip small{color:var(--text2);font-size:12px}
+.mtag{display:inline-block;font:800 11px/1 ui-rounded,-apple-system,sans-serif;color:#fff;padding:4px 7px;border-radius:999px;background:linear-gradient(135deg,var(--a),var(--b))}
 .map-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--text2);font-size:14px;direction:rtl}
 .map-foot{padding:10px 16px 12px}
 .rmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:8px 0 0 0}
@@ -916,7 +944,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.2.3';
+const APP_VER='8.3';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1594,6 +1622,10 @@ const idbClear=()=>idbTx('readwrite',st=>{st.clear()});
 async function idbAll(){const db=await idb();return new Promise((res,rej)=>{const out={},t=db.transaction('p','readonly'),c=t.objectStore('p').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>rej(c.error)})}
 async function loadPhotos(){Object.assign(photoCache,await idbAll())}
 function resizeImage(file,max=1280,q=.8){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+/** התמונה הראשית של ריצה: מה שנבחר ב-★, אחרת התמונה הראשית הישנה, אחרת התמונה הראשונה בגלריה */
+/** כל התמונות של ריצה: התמונה הראשית הישנה (אם יש) ואחריה הגלריה, כדי שגם היא תופיע ואפשר יהיה לחזור אליה */
+const galList=r=>[...(photoCache[r.id]?[r.id]:[]),...(r.gallery||[])];
+function coverOf(r){if(!r)return'';const g=r.gallery||[];if(r.cover&&(r.cover===r.id||g.includes(r.cover)))return r.cover;if(photoCache[r.id]||!g.length)return r.id;return g[0]}
 function paintPhotos(root=document){$$('[data-photo]',root).forEach(el=>{const u=photoCache[el.dataset.photo];if(u)el.style.backgroundImage=`url("${u}")`})}
 
 /* sample scenes (drawn, not downloaded) */
@@ -1626,7 +1658,7 @@ const distGrad=d=>{const c=RCAT[catOfDist(d)];return c?`--a:${c.a};--b:${c.b}`:'
 let catSel='10',rcMode='time';
 function prOf(cat){let b=null;for(const r of state.results)if(r.cat===cat&&(!b||r.dur<b.dur))b=r;return b}
 function cdCard(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.now()))/DAY);return `<button class="cdc glass rise" style="${distGrad(g.dist)};animation-delay:${i*50}ms" data-act="editRace" data-arg="${g.id}"><span class="cdc-ic">${icon('flag',19,2)}</span><div class="cdc-n">${esc(g.name)}${g.sample?'<span class="tag-s">דוגמה</span>':''}</div><div class="cdc-d">${fmtDateLong(g.raceDate)}</div><div class="cdc-big"><b>${days}</b><span>${days===1?'יום':'ימים'}</span></div><div class="cdc-s">${fmtKm(g.dist,1)} ק״מ${g.target?` · יעד ${fmtDur(g.target)}`:''}</div></button>`}
-function memCard(r,i){const c=RCAT[r.cat],pr=prOf(r.cat),isPR=pr&&pr.id===r.id;return `<button class="mem rise" style="animation-delay:${i*70}ms" data-act="openResult" data-arg="${r.id}"><div class="mem-bg" data-photo="${r.id}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"></div>
+function memCard(r,i){const c=RCAT[r.cat],pr=prOf(r.cat),isPR=pr&&pr.id===r.id;return `<button class="mem rise" style="animation-delay:${i*70}ms" data-act="openResult" data-arg="${r.id}"><div class="mem-bg" data-photo="${coverOf(r)}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"></div>
   <div class="mem-top"><span class="chip-g">${c.s}${r.sample?' · דוגמה':''}</span>${isPR?'<span class="chip-g pr">🏆 שיא אישי</span>':'<span></span>'}</div>
   <div class="mem-ov"><div class="mem-name">${esc(r.name)}</div><div class="mem-date">${r.loc?`📍 ${esc(r.loc)} · `:''}${fmtDateLong(r.date)}</div><div class="mem-stats"><div><b>${fmtDur(r.dur)}</b><span>זמן סיום</span></div><div><b>${fmtPace(r.dur/c.d)}</b><span>דק׳ לק״מ</span></div></div></div></button>`}
 function catSummary(){const c=RCAT[catSel],list=state.results.filter(r=>r.cat===catSel),pr=prOf(catSel);
@@ -1673,7 +1705,7 @@ function drawResults(){const host=$('#rchart');if(!host)return;const c=RCAT[catS
 /* result sheets */
 const rs={id:null,name:'',cat:'10',date:'',h:'',m:'',s:'',note:'',photo:null,photoChanged:false};
 function openResult(id){const r=state.results.find(x=>x.id===id);if(!r)return;const c=RCAT[r.cat],pr=prOf(r.cat),isPR=pr&&pr.id===r.id;
-  openSheet(`<div class="mem-hero" data-photo="${r.id}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"><div class="mem-top"><span class="chip-g">${c.l}</span>${isPR?'<span class="chip-g pr">🏆 שיא אישי</span>':'<span></span>'}</div>
+  openSheet(`<div class="mem-hero" data-photo="${coverOf(r)}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"><div class="mem-top"><span class="chip-g">${c.l}</span>${isPR?'<span class="chip-g pr">🏆 שיא אישי</span>':'<span></span>'}</div>
     <div class="mem-ov"><div class="mem-name" style="font-size:22px">${esc(r.name)}</div><div class="mem-date">${fmtDateLong(r.date)}</div></div></div>
   <div class="wo-grid"><div><div class="k">זמן סיום</div><div class="v ltr" style="text-align:right;color:var(--blue)">${fmtDur(r.dur)}</div></div><div><div class="k">קצב ממוצע</div><div class="v"><span class="ltr">${fmtPace(r.dur/c.d)}</span><small>/ק״מ</small></div></div>
   <div><div class="k">מרחק</div><div class="v">${fmtKm(c.d,1)}<small>ק״מ</small></div></div><div><div class="k">מול השיא</div><div class="v" style="font-size:20px;padding-top:4px">${isPR?'🏆 השיא':`<span class="ltr">+${fmtDur(r.dur-pr.dur)}</span>`}</div></div></div>
@@ -1859,18 +1891,49 @@ function loadLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(lea
 function placeStats(){const m={},add=(loc,o)=>{const k=(loc||'').trim();if(!k)return;(m[k]=m[k]||{name:k,n:0,items:[]});m[k].n++;m[k].items.push(o)};state.runs.forEach(r=>add(r.loc,{kind:'run',r}));state.results.forEach(r=>add(r.loc,{kind:'res',r}));return Object.values(m).sort((a,b)=>b.n-a.n)}
 function bestAt(p){const res=p.items.filter(i=>i.kind==='res').map(i=>i.r);if(res.length){const b=res.reduce((a,r)=>r.dur/RCAT[r.cat].d<a.dur/RCAT[a.cat].d?r:a);return{k:'התוצאה הטובה ביותר',v:fmtDur(b.dur),s:`${RCAT[b.cat].l} · ${esc(b.name)}`}}
   const b=p.items.map(i=>i.r).reduce((a,r)=>r.dur/r.dist<a.dur/a.dist?r:a);return{k:'הקצב הטוב ביותר',v:`${fmtPace(b.dur/b.dist)}/ק״מ`,s:`${fmtKm(b.dist)} ק״מ · ${fmtDate(b.date)}`}}
-function mapCard(){const P=placeStats();return `<div class="card rise" style="padding:0;overflow:hidden"><div id="rmap" class="rmap"><div class="map-empty">טוען מפה…</div></div>
+let MAPF='all',MAPSEL=null,MAPPTS=[],LMARK=[];
+const RUN_C={a:'#30d158',b:'#0a84ff',s:'אימון'};
+/** כל מקום במפה: הריצות והמרוצים בו, המרוץ האחרון והצבע לפי המרחק שלו */
+function mapPlaces(){const out=[];for(const p of placeStats()){const ll=placeOf(p.name);if(!ll){geocode(p.name);continue}
+  const res=p.items.filter(i=>i.kind==='res').map(i=>i.r).sort((a,b)=>b.date-a.date);
+  if(MAPF!=='all'&&!res.some(r=>r.cat===MAPF))continue;
+  const top=MAPF==='all'?res[0]:res.find(r=>r.cat===MAPF);out.push({name:p.name,ll,n:p.n,res,top,best:bestAt(p),c:top?RCAT[top.cat]:RUN_C})}return out}
+function mapCard(){const P=placeStats(),cats=RORDER.filter(k=>state.results.some(r=>r.cat===k&&(r.loc||'').trim()));
+  return `<div class="card rise" style="padding:0;overflow:hidden"><div class="rmapw"><div id="rmap" class="rmap"><div class="map-empty">טוען מפה…</div></div>
+  ${cats.length>1?`<div class="mfilt">${[['all','הכל'],...cats.map(k=>[k,RCAT[k].s])].map(([k,l])=>`<button class="${MAPF===k?'on':''}" data-act="mapF" data-arg="${k}">${l}</button>`).join('')}</div>`:''}
+  ${P.length>1?`<button class="mfit" data-act="mapFit" aria-label="כל הסיכות">${icon('target',17,2.2)}</button>`:''}
+  <button class="mpeek hide" id="mpeek" data-act="mapOpen"></button></div>
+  <div class="mstrip" id="mstrip"></div>
   <div class="map-foot">${P.length?`<span class="cap"><b class="r" style="color:var(--text)">${P.length}</b> ${P.length===1?'מקום':'מקומות'} · <b class="r" style="color:var(--text)">${P.reduce((a,p)=>a+p.n,0)}</b> ריצות עם מיקום</span>`:'<span class="cap">הוסף מיקום לריצה או למרוץ כדי לראות סיכה במפה</span>'}</div></div>`}
+function mapPeek(i){const pk=$('#mpeek');if(!pk)return;const p=MAPPTS[i];if(!p){pk.classList.add('hide');return}
+  const r=p.top,c=p.c;pk.dataset.arg=r?r.id:'';
+  pk.innerHTML=`<span class="th" ${r?`data-photo="${coverOf(r)}"`:''} style="background-image:linear-gradient(135deg,${c.a},${c.b})"></span><span class="cm"><span class="nm" style="display:block">${esc(r?r.name:p.name)}</span><span class="sb" style="display:block">${r?`${c.l} · ${fmtDate(r.date)} · ${esc(p.name)}`:`${p.n} ${p.n===1?'ריצה':'ריצות'} · ${p.best.k}`}</span></span><span class="tm ltr">${r?fmtDur(r.dur):p.best.v}</span>${r?`<span style="color:var(--text2);display:grid;opacity:.6">${icon('chevL',16,2.4)}</span>`:''}`;
+  pk.classList.remove('hide');paintPhotos(pk)}
+function mapSel(i,fly){MAPSEL=i;LMARK.forEach((m,k)=>{const el=m.getElement&&m.getElement();el&&el.querySelector('.pin3').classList.toggle('on',k===i)});
+  $$('#mstrip button').forEach(b=>b.classList.toggle('on',+b.dataset.arg===i));mapPeek(i);
+  const sb=$(`#mstrip button[data-arg="${i}"]`);sb&&sb.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  if(fly&&LMAP&&MAPPTS[i])LMAP.flyTo(MAPPTS[i].ll,Math.max(LMAP.getZoom(),11),{duration:.6})}
 async function drawMap(){const el=$('#rmap');if(!el)return;if(LMAP){try{LMAP.remove()}catch(e){}LMAP=null}
   try{await loadLeaflet()}catch(e){el.innerHTML='<div class="map-empty">המפה תיטען כשיש חיבור לאינטרנט</div>';return}
-  if(!document.body.contains(el))return;el.innerHTML='';const dark=document.documentElement.dataset.theme==='dark';
+  if(!document.body.contains(el))return;el.innerHTML='';
   const LF=window.L;LMAP=LF.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,dragging:true,tap:true}).setView([31.5,34.95],7);
-  LF.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap · © CARTO'}).addTo(LMAP);
-  const pts=[];for(const p of placeStats()){const ll=placeOf(p.name);if(!ll){geocode(p.name);continue}pts.push(ll);const b=bestAt(p);
-    const ic=LF.divIcon({className:'pinw',html:`<div class="pin2"><span>${icon('run',16,2.4)}</span></div>${p.n>1?`<b class="pin2-n">${p.n}</b>`:''}`,iconSize:[38,46],iconAnchor:[19,44],popupAnchor:[0,-42]});
-    LF.marker(ll,{icon:ic}).addTo(LMAP).bindPopup(`<div class="gp"><div class="gp-t">${esc(p.name)}</div><div class="gp-s">${p.n} ${p.n===1?'ריצה':'ריצות'}</div><div class="gp-k">${b.k}</div><div class="gp-v">${b.v}</div><div class="gp-s">${b.s}</div></div>`,{className:'gpop',closeButton:false,maxWidth:240,autoPanPadding:[20,60]})}
-  if(pts.length===1)LMAP.setView(pts[0],11);else if(pts.length>1)LMAP.fitBounds(pts,{padding:[44,44],maxZoom:12});
-  setTimeout(()=>LMAP&&LMAP.invalidateSize(),250)}
+  // OpenStreetMap: בלי מפתח ובלי תשלום. הגוון האפור (ובמצב כהה ההיפוך) נעשה ב-CSS על .mtiles
+  LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'mtiles',attribution:'© OpenStreetMap'}).addTo(LMAP);
+  MAPPTS=mapPlaces();LMARK=[];MAPSEL=null;
+  MAPPTS.forEach((p,i)=>{const lab=p.top?p.c.s.replace('K',''):'';
+    const ic=LF.divIcon({className:'pin3w',html:`<div class="pin3" style="--a:${p.c.a};--b:${p.c.b}"><b>${lab||icon('run',15,2.4)}${p.n>1?`<i>${p.n}</i>`:''}</b><span>${esc(p.name)}</span></div>`,iconSize:[80,58],iconAnchor:[40,40]});
+    const m=LF.marker(p.ll,{icon:ic,keyboard:true,title:p.name}).addTo(LMAP);m.on('click',()=>mapSel(i,false));LMARK.push(m)});
+  LMAP.on('click',()=>{MAPSEL=null;$('#mpeek')&&$('#mpeek').classList.add('hide');LMARK.forEach(m=>{const e=m.getElement&&m.getElement();e&&e.querySelector('.pin3').classList.remove('on')});$$('#mstrip button').forEach(b=>b.classList.remove('on'))});
+  const st=$('#mstrip');if(st)st.innerHTML=MAPPTS.map((p,i)=>`<button data-act="mapPick" data-arg="${i}" style="--a:${p.c.a};--b:${p.c.b}"><span class="mtag">${p.top?p.c.s:'אימון'}</span><b>${esc(p.top?p.top.name:p.name)}</b><small class="r">${p.top?`<span class="ltr">${fmtDur(p.top.dur)}</span> · ${fmtDate(p.top.date)}`:`${p.n} ${p.n===1?'ריצה':'ריצות'}`}</small></button>`).join('');
+  if(st)st.style.display=MAPPTS.length?'':'none';
+  mapFitAll();setTimeout(()=>LMAP&&LMAP.invalidateSize(),250)}
+function mapFitAll(){if(!LMAP)return;const pts=MAPPTS.map(p=>p.ll);if(pts.length===1)LMAP.setView(pts[0],12);else if(pts.length>1)LMAP.fitBounds(pts,{padding:[52,52],maxZoom:12})}
+Object.assign(ACT,{
+  mapF:k=>{MAPF=k;$$('.mfilt button').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));drawMap()},
+  mapFit:()=>{mapFitAll();$('#mpeek')&&$('#mpeek').classList.add('hide')},
+  mapPick:i=>mapSel(+i,true),
+  mapOpen:id=>{if(id)push('race:'+id)}
+});
 
 Object.assign(ACT,{
   pickLoc:a=>{const[f,c]=a.split(':');(f==='rf'?rf:rs).loc=c;const i=$(`[data-${f}="loc"]`);if(i)i.value=c;$$(`[data-act="pickLoc"]`).forEach(b=>b.classList.toggle('on',b.dataset.arg===a));vibrate(4)},
@@ -2265,9 +2328,9 @@ R.dist=k=>{catSel=k;const c=RCAT[k],list=state.results.filter(r=>r.cat===k);
 const gKey=(id)=>`${id}:g:${uid()}`;
 function linkLabel(u){u=u||'';return /strava/i.test(u)?'Strava':/apple\.com|maps\.apple/i.test(u)?'Apple Maps':/google|goo\.gl/i.test(u)?'Google Maps':/garmin/i.test(u)?'Garmin':'המפה'}
 const normUrl=u=>{u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}};
-R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרוץ',html:'<div class="card empty cap">המרוץ לא נמצא</div>'};const c=RCAT[r.cat]||RCAT['10'],pr=prOf(r.cat),isPR=pr&&pr.id===r.id,gal=r.gallery||[];
+R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרוץ',html:'<div class="card empty cap">המרוץ לא נמצא</div>'};const c=RCAT[r.cat]||RCAT['10'],pr=prOf(r.cat),isPR=pr&&pr.id===r.id,gal=galList(r);
   return{title:r.name,noLt:true,actions:`<button class="tb-btn glass" data-act="editResult" data-arg="${r.id}" aria-label="עריכה">${icon('edit',19,2.2)}</button>`,html:`
-  <div class="hub-hero rise" style="--a:${c.a};--b:${c.b}"><div class="hub-img" data-photo="${r.id}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"></div><div class="hub-fade"></div><div class="hub-name">${esc(r.name)}</div>
+  <div class="hub-hero rise" style="--a:${c.a};--b:${c.b}"><div class="hub-img" data-photo="${coverOf(r)}" style="background-image:linear-gradient(135deg,${c.a},${c.b})"></div><div class="hub-fade"></div><div class="hub-name">${esc(r.name)}</div>
     <div class="mem-top"><span class="chip-g">${c.n}</span>${isPR?'<span class="chip-g pr">🏆 שיא אישי</span>':'<span></span>'}</div></div>
   <div class="card hub-stats rise" style="--a:${c.a};--b:${c.b}"><div class="cat-k">זמן תוצאה רשמי</div><div class="hub-time r ltr">${fmtDur(r.dur)}</div>
     <div class="hub-grid"><div><span>קצב ממוצע</span><b class="r ltr">${fmtPace(r.dur/c.d)}</b><i>דק׳/ק״מ</i></div><div><span>תאריך</span><b>${fmtDate(r.date)}</b><i>${new Date(r.date).getFullYear()}</i></div><div><span>מיקום</span><b>${r.loc?esc(r.loc):'—'}</b><i>${fmtKm(c.d,1)} ק״מ</i></div></div>
@@ -2276,10 +2339,12 @@ R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרו�
   <textarea class="mnote rnote" data-rnote="${r.id}" placeholder="איך הרגשת? קצב מול מזג אוויר, דופק, מה לשפר בפעם הבאה...">${esc(r.note||'')}</textarea>
   <div class="rn-tags">${['תחושה','מזג אוויר','דופק','תזונה','לקח לפעם הבאה'].map(t=>`<button data-act="rnTag" data-arg="${r.id}|${t}">+ ${t}</button>`).join('')}</div>
   <div class="sec"><h2>גלריה</h2><label class="sec-add">${icon('plus',16,2.6)} הוספת תמונות<input type="file" accept="image/*" multiple hidden id="galIn" data-id="${r.id}"></label></div>
-  <div class="gal">${gal.map((k,i)=>`<button class="gal-th" data-act="galOpen" data-arg="${r.id}|${i}" data-photo="${k}"></button>`).join('')}<label class="gal-th gal-add">${icon('camera',24,2)}<span>הוסף</span><input type="file" accept="image/*" multiple hidden id="galIn2" data-id="${r.id}"></label></div>
-  <div class="sec"><h2>תוצאה רשמית</h2></div>
-  ${r.url?`<a class="btn glass-btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">צפה בתוצאה הרשמית באתר ↗</a>`:''}
-  <div class="group" style="margin-top:10px"><div class="cell"><div class="cm">קישור לתוצאה</div><input class="cin" style="width:62%" data-hub="url" data-id="${r.id}" inputmode="url" placeholder="הדבק קישור" value="${esc(r.url||'')}"></div></div>
+  <div class="gal">${gal.map((k,i)=>`<button class="gal-th${coverOf(r)===k?' cover':''}" data-act="galOpen" data-arg="${r.id}|${i}" data-photo="${k}">${coverOf(r)===k?'<i class="gal-star">★</i>':''}</button>`).join('')}<label class="gal-th gal-add">${icon('camera',24,2)}<span>הוסף</span><input type="file" accept="image/*" multiple hidden id="galIn2" data-id="${r.id}"></label></div>
+  ${gal.length?'<div class="cap" style="margin:6px 4px 0">לחיצה על תמונה ואז ★ קובעת אותה כתמונה הראשית.</div>':''}
+  <div class="sec"><h2>קישורים</h2></div>
+  ${r.site||r.url?`<div class="hub-links">${r.site?`<a class="btn glass-btn" href="${esc(safeUrl(r.site))}" target="_blank" rel="noopener noreferrer">לאתר המרתון ↗</a>`:''}${r.url?`<a class="btn glass-btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">התוצאה הרשמית ↗</a>`:''}</div>`:''}
+  <div class="group" style="margin-top:10px"><div class="cell"><div class="cm">אתר המרתון</div><input class="cin" style="width:62%" data-hub="site" data-id="${r.id}" inputmode="url" placeholder="הדבק קישור" value="${esc(r.site||'')}"></div>
+    <div class="cell"><div class="cm">התוצאה הרשמית</div><input class="cin" style="width:62%" data-hub="url" data-id="${r.id}" inputmode="url" placeholder="הדבק קישור" value="${esc(r.url||'')}"></div></div>
   <div class="sec"><h2>מפת המסלול</h2></div>
   ${r.mapImg?`<button class="hub-map rise" data-act="galOpen" data-arg="${r.id}|map" data-photo="${r.mapImg}"></button>`:''}
   ${r.mapUrl?`<a class="btn glass-btn" href="${esc(safeUrl(r.mapUrl))}" target="_blank" rel="noopener noreferrer">פתח את המסלול ב-${linkLabel(r.mapUrl)} ↗</a>`:''}
@@ -2293,6 +2358,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.3','2026-12-16',['מפה חדשה בסגנון Apple Maps, בלי מפתח ובלי תשלום: סיכות בצבע המרחק, כרטיס שנפתח בלחיצה, פס ריצות מסונכרן וסינון לפי מרחק','בכל ריצה: קישור לאתר המרתון לצד התוצאה הרשמית','בחירת תמונה ראשית: ★ על תמונה בגלריה']],
  ['8.2.3','2026-12-16',['הסרגל התחתון חזר להיות פסולה אחת בלי הכפתור העגול לידו. חזרה בהחלקה ממשיכה לעבוד','כשגיבוי הענן נכשל מופיעה בהגדרות הסיבה המדויקת']],
  ['8.2.2','2026-12-16',['הגיבוי האוטומטי לענן כולל עכשיו גם רעיונות, מתמטיקה, המסלול לרפואה והנושא היומי, ולא רק ריצות']],
  ['8.2.1','2026-12-16',['חיזוק אבטחה: מדיניות תוכן (CSP) שחוסמת סקריפטים זרים ושליחת מידע לאתרים לא מוכרים','בדיקת חתימה לספריית המפה','קישורים שהוזנו מסוננים, ונפתחים רק כתובות http/https']],
@@ -2321,14 +2387,15 @@ Object.assign(ACT,{clAdd:()=>{const t=($('#clT').value||'').trim(),v=($('#clV').
 /* lightbox */
 let LB={list:[],i:0};
 function lbOpen(list,i){LB={list,i};let el=$('#lb');if(!el){el=document.createElement('div');el.id='lb';el.className='lb';document.body.appendChild(el);
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;const a=b.dataset.lb;if(a==='x')lbClose();else if(a==='n')lbGo(1);else if(a==='p')lbGo(-1);else if(a==='del')lbDel()});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;const a=b.dataset.lb;if(a==='x')lbClose();else if(a==='n')lbGo(1);else if(a==='p')lbGo(-1);else if(a==='del')lbDel();else if(a==='cover')lbCover()});
   let x0=null;el.addEventListener('pointerdown',e=>{x0=e.clientX});el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)lbGo(dx>0?1:-1)})}
   el.classList.remove('hidden');lbRender()}
-function lbRender(){const el=$('#lb'),k=LB.list[LB.i];el.innerHTML=`<div class="lb-top"><button data-lb="x" aria-label="סגירה">${icon('x',20,2.4)}</button><span class="r">${LB.i+1} / ${LB.list.length}</span>${LB.del?`<button data-lb="del" aria-label="מחיקת תמונה" style="color:#ff6b6b">${icon('trash',19,2.2)}</button>`:'<span style="width:40px"></span>'}</div><div class="lb-img" style="background-image:url('${photoCache[k]||''}')"></div>${LB.list.length>1?`<button class="lb-nav p" data-lb="p">${icon('chevR',24,2.6)}</button><button class="lb-nav n" data-lb="n">${icon('chevL',24,2.6)}</button>`:''}`}
+function lbRender(){const el=$('#lb'),k=LB.list[LB.i];el.innerHTML=`<div class="lb-top"><button data-lb="x" aria-label="סגירה">${icon('x',20,2.4)}</button><span class="r">${LB.i+1} / ${LB.list.length}</span><span style="display:flex;gap:6px">${LB.kind!=='map'&&LB.rid?(()=>{const r=state.results.find(x=>x.id===LB.rid),on=r&&coverOf(r)===k;return `<button data-lb="cover" aria-label="${on?'זו התמונה הראשית':'קביעה כתמונה ראשית'}" style="color:${on?'#ffd60a':'#fff'}">${on?'★':'☆'}</button>`})():''}${LB.del?`<button data-lb="del" aria-label="מחיקת תמונה" style="color:#ff6b6b">${icon('trash',19,2.2)}</button>`:'<span style="width:40px"></span>'}</span></div><div class="lb-img" style="background-image:url('${photoCache[k]||''}')"></div>${LB.list.length>1?`<button class="lb-nav p" data-lb="p">${icon('chevR',24,2.6)}</button><button class="lb-nav n" data-lb="n">${icon('chevL',24,2.6)}</button>`:''}`}
+function lbCover(){const k=LB.list[LB.i],r=state.results.find(x=>x.id===LB.rid);if(!r||!k)return;r.cover=k;r.u=Date.now();save();lbRender();toast('נקבעה כתמונה הראשית');refresh()}
 function lbGo(d){if(LB.list.length<2)return;LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbRender()}
 function lbClose(){const el=$('#lb');el&&el.classList.add('hidden')}
 async function lbDel(){const k=LB.list[LB.i],r=state.results.find(x=>x.id===LB.rid);if(!r)return;if(!confirm('למחוק את התמונה?'))return;
-  if(LB.kind==='map'){r.mapImg=null}else r.gallery=(r.gallery||[]).filter(x=>x!==k);r.u=Date.now();try{await idbDel(k)}catch(e){}delete photoCache[k];save();lbClose();refresh()}
+  if(LB.kind==='map'){r.mapImg=null}else{r.gallery=(r.gallery||[]).filter(x=>x!==k);if(r.cover===k)r.cover=null}r.u=Date.now();try{await idbDel(k)}catch(e){}delete photoCache[k];save();lbClose();refresh()}
 async function addPhotos(id,files,kind){const r=state.results.find(x=>x.id===id);if(!r||!files||!files.length)return;let n=0;toast('מעלה תמונות…');
   for(const f of files){try{const u=await resizeImage(f);const k=kind==='map'?`${id}:map:${uid()}`:gKey(id);await idbPut(k,u);photoCache[k]=u;if(kind==='map'){if(r.mapImg){try{await idbDel(r.mapImg)}catch(e){}delete photoCache[r.mapImg]}r.mapImg=k}else{(r.gallery=r.gallery||[]).push(k)}n++}catch(e){}}
   r.u=Date.now();save();toast(n?(kind==='map'?'תמונת המפה נשמרה':`נוספו ${n} תמונות`):'לא הצלחתי לקרוא את התמונה');refresh()}
@@ -2336,7 +2403,7 @@ document.addEventListener('change',e=>{const t=e.target;if((t.id==='galIn'||t.id
   if(t.dataset.hub){const r=state.results.find(x=>x.id===t.dataset.id);if(!r)return;const v=t.value.trim(),u=normUrl(v);if(v&&!u)return toast('הקישור לא תקין');r[t.dataset.hub]=u;r.u=Date.now();save();toast(u?'הקישור נשמר':'הקישור הוסר');refresh()}});
 Object.assign(ACT,{
   openResult:id=>{closeSheet();push('race:'+id)},
-  galOpen:a=>{const[id,i]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;if(i==='map'){LB.rid=id;lbOpen([r.mapImg],0);LB.del=true;LB.kind='map';LB.rid=id;lbRender();return}lbOpen(r.gallery||[],+i);LB.del=true;LB.kind='gal';LB.rid=id;lbRender()},
+  galOpen:a=>{const[id,i]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;if(i==='map'){LB.rid=id;lbOpen([r.mapImg],0);LB.del=true;LB.kind='map';LB.rid=id;lbRender();return}lbOpen(galList(r),+i);LB.del=true;LB.kind='gal';LB.rid=id;lbRender()},
   mapDel:async id=>{const r=state.results.find(x=>x.id===id);if(!r||!r.mapImg)return;try{await idbDel(r.mapImg)}catch(e){}delete photoCache[r.mapImg];r.mapImg=null;r.u=Date.now();save();refresh()}
 });
 const _delRes=ACT.delResult;ACT.delResult=async id=>{const r=state.results.find(x=>x.id===id);const keys=r?[...(r.gallery||[]),r.mapImg].filter(Boolean):[];const before=state.results.length;await _delRes(id);if(state.results.length<before){for(const k of keys){try{await idbDel(k)}catch(e){}delete photoCache[k]}if(cur().startsWith('race:'))pop()}};
