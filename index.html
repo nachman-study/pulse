@@ -569,8 +569,11 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .tdpr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;color:var(--text);font:inherit}
 .tdpr-t{font:800 11px/1 ui-rounded,-apple-system,sans-serif;padding:4px 7px;border-radius:999px;color:var(--b);background:color-mix(in srgb,var(--b) 15%,transparent)}
 .tdpr b{font-size:14.5px;font-weight:600}
+.hub-mapw{position:relative;margin-bottom:10px}.hub-mapw .hub-map{margin-bottom:0}
+.map-ed{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;border:.5px solid rgba(255,255,255,.25);background:rgba(28,28,30,.45);color:#fff;display:grid;place-items:center;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.map-ed:active{transform:scale(.92)}
 .hub-pdf{background-size:contain;background-color:#fff;height:300px}
-.pdf-tag{position:absolute;inset-inline-start:10px;top:10px;font:700 12px/1 -apple-system,system-ui;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.pdf-tag{position:absolute;inset-inline-start:12px;top:12px;pointer-events:none;font:700 12px/1 -apple-system,system-ui;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .plcs{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .plc{display:flex;align-items:center;gap:10px;border-radius:22px;padding:4px 6px 4px 14px;color:var(--text)}
 .plc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:10px 4px 10px 0}
@@ -999,7 +1002,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.5.2';
+const APP_VER='8.5.3';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -2475,9 +2478,9 @@ R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרו�
   <div class="sec"><h2>קישורים</h2></div>
   <div class="group lkg">${linkRow(r,'site','אתר המרתון','globe','#0a84ff')}${linkRow(r,'url','התוצאה הרשמית','check','#30d158')}${linkRow(r,'mapUrl','מסלול','route','#ff9f0a')}</div>
   <div class="sec"><h2>מפת המסלול</h2></div>
-  ${r.mapImg?`<button class="hub-map rise${r.mapPdf?' hub-pdf':''}" data-act="${r.mapPdf?'mapPdf':'galOpen'}" data-arg="${r.mapPdf?r.id:r.id+'|map'}" data-photo="${r.mapImg}">${r.mapPdf?'<span class="pdf-tag">PDF</span>':''}</button>`:(r.mapPdf?`<div class="group"><button class="cell" data-act="mapPdf" data-arg="${r.id}"><span class="lk-ic" style="background:#ff453a"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div class="cm"><div class="ct">מפת המסלול (PDF)</div><div class="cs">לחיצה פותחת את הקובץ</div></div><span class="chev">›</span></button></div>`:'')}
-  <div class="group" style="margin-top:10px"><label class="cell link" style="cursor:pointer">${icon('camera',18,2)} ${r.mapImg||r.mapPdf?'החלפת המפה':'העלאת המפה: תמונה, צילום מסך או PDF'}<input type="file" accept="image/*,application/pdf,.pdf" hidden id="mapIn" data-id="${r.id}"></label>
-    ${r.mapImg||r.mapPdf?`<button class="cell danger" data-act="mapDel" data-arg="${r.id}">הסרת המפה</button>`:''}</div>
+  ${r.mapImg?`<div class="hub-mapw rise"><button class="hub-map${r.mapPdf?' hub-pdf':''}" data-act="${r.mapPdf?'mapPdf':'galOpen'}" data-arg="${r.mapPdf?r.id:r.id+'|map'}" data-photo="${r.mapImg}" aria-label="פתיחת המפה"></button>${r.mapPdf?'<span class="pdf-tag">PDF</span>':''}<button class="map-ed" data-act="mapEdit" data-arg="${r.id}" aria-label="עריכת המפה">${icon('edit',18,2.2)}</button></div>`
+   :r.mapPdf?`<div class="group lkg"><div class="cell lk"><span class="lk-ic" style="background:#ff453a"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><button class="lk-go" style="background:none;border:0;padding:0;font:inherit;text-align:start" data-act="mapPdf" data-arg="${r.id}"><span class="cm"><b>מפת המסלול</b><small>קובץ PDF</small></span><span class="lk-out">${icon('chevL',15,2.6)}</span></button><button class="lk-ed" data-act="mapEdit" data-arg="${r.id}" aria-label="עריכת המפה">${icon('edit',17,2.2)}</button></div></div>`
+   :`<div class="group lkg"><label class="cell lk lk-add" style="cursor:pointer"><span class="lk-ic" style="background:#8e8e93">${icon('camera',17,2.2)}</span><span class="cm">תמונה, צילום מסך או PDF</span><span class="lk-plus">${icon('plus',15,2.8)} הוספה</span><input type="file" accept="image/*,application/pdf,.pdf" hidden id="mapIn" data-id="${r.id}"></label></div>`}
   <div class="group" style="margin-top:24px"><button class="cell link center" data-act="editResult" data-arg="${r.id}">עריכת פרטי הריצה</button><button class="cell danger center" data-act="delResult" data-arg="${r.id}">מחיקת הריצה</button></div>`,
   after:()=>{paintPhotos();const t=$('.rnote');t&&autoGrow(t)}}};
 let rnT_;document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.rnote)return;const r=state.results.find(x=>x.id===t.dataset.rnote);if(!r)return;r.note=t.value;r.u=Date.now();autoGrow(t);clearTimeout(rnT_);rnT_=setTimeout(save,500)});
@@ -2485,6 +2488,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.5.3','2026-12-16',['מפת המסלול: עיפרון קטן על המפה במקום כפתורי החלפה והסרה גדולים. ההחלפה וההסרה נפתחות בחלון מלמטה']],
  ['8.5.2','2026-12-16',['אפשר להעלות מפת מסלול גם כקובץ PDF: נוצרת תצוגה מקדימה, ולחיצה פותחת את הקובץ המלא']],
  ['8.5.1','2026-12-16',['הכרטיס "השבוע שלך" הוסר מראש טאב הריצה. מסך הסיכום נשאר בשורה "השבוע שלך" תחת אימונים']],
  ['8.5','2026-12-16',['"השבוע שלך" בראש טאב הריצה: משפט אחד על המצב, 7 ימים ומה לעשות הלאה','מסך הסיכום בעיצוב חדש: יעד שבועי, מבט מהיר עם מד עומס, המרוץ הקרוב, הריצה האחרונה ושיאים אישיים','גם כשעוד אין ריצות, המסך מראה מה יופיע בו']],
@@ -2543,12 +2547,17 @@ async function addMapPdf(r,f){if(f.size>12*1024*1024){toast('קובץ ה-PDF ג�
     await mapClear(r);const kp=`${r.id}:mappdf:${uid()}`;await idbPut(kp,pd);photoCache[kp]=pd;r.mapPdf=kp;
     if(th){const ki=`${r.id}:map:${uid()}`;await idbPut(ki,th);photoCache[ki]=th;r.mapImg=ki}return true}catch(e){return false}}
 function openPdf(d){try{const b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const u=URL.createObjectURL(new Blob([a],{type:'application/pdf'}));const w=window.open(u,'_blank');if(!w)location.href=u;setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(e){toast('לא הצלחתי לפתוח את הקובץ')}}
-document.addEventListener('change',e=>{const t=e.target;if((t.id==='galIn'||t.id==='galIn2')&&t.files)addPhotos(t.dataset.id,[...t.files],'gal');if(t.id==='mapIn'&&t.files)addPhotos(t.dataset.id,[...t.files],'map');
+document.addEventListener('change',e=>{const t=e.target;if((t.id==='galIn'||t.id==='galIn2')&&t.files)addPhotos(t.dataset.id,[...t.files],'gal');if(t.id==='mapIn'&&t.files){if(t.closest('#sheet'))closeSheet()}if(t.id==='mapIn'&&t.files)addPhotos(t.dataset.id,[...t.files],'map');
   if(t.dataset.hub){const r=state.results.find(x=>x.id===t.dataset.id);if(!r)return;const v=t.value.trim(),u=normUrl(v);if(v&&!u)return toast('הקישור לא תקין');r[t.dataset.hub]=u;r.u=Date.now();save();toast(u?'הקישור נשמר':'הקישור הוסר');refresh()}});
 Object.assign(ACT,{
   openResult:id=>{closeSheet();push('race:'+id)},
   galOpen:a=>{const[id,i]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;if(i==='map'){LB.rid=id;lbOpen([r.mapImg],0);LB.del=true;LB.kind='map';LB.rid=id;lbRender();return}lbOpen(galList(r),+i);LB.del=true;LB.kind='gal';LB.rid=id;lbRender()},
   mapDel:async id=>{const r=state.results.find(x=>x.id===id);if(!r||!(r.mapImg||r.mapPdf))return;if(!(await confirmSheet('להסיר את המפה?','התמונה או הקובץ של המפה יימחקו מהריצה.','הסרה',true)))return;await mapClear(r);r.u=Date.now();save();refresh()},
+  mapEdit:id=>{const r=state.results.find(x=>x.id===id);if(!r)return;
+    openSheet(`<div class="group" style="margin-top:8px"><label class="cell link" style="cursor:pointer">${icon('camera',18,2)} החלפת המפה<input type="file" accept="image/*,application/pdf,.pdf" hidden id="mapIn" data-id="${id}"></label></div>
+      <p class="cap" style="margin:8px 6px 0">אפשר לבחור תמונה, צילום מסך או קובץ PDF.</p>
+      <div class="group" style="margin-top:18px"><button class="cell danger center" data-act="mapDel" data-arg="${id}">הסרת המפה</button></div>`,
+      shBar('מפת המסלול',`<button class="sh-btn" data-act="closeSheet">סגירה</button>`))},
   mapPdf:id=>{const r=state.results.find(x=>x.id===id),d=r&&r.mapPdf&&photoCache[r.mapPdf];if(!d)return toast('הקובץ לא נמצא במכשיר');openPdf(d)}
 });
 const _delRes=ACT.delResult;ACT.delResult=async id=>{const r=state.results.find(x=>x.id===id);const keys=r?[...(r.gallery||[]),r.mapImg,r.mapPdf].filter(Boolean):[];const before=state.results.length;await _delRes(id);if(state.results.length<before){for(const k of keys){try{await idbDel(k)}catch(e){}delete photoCache[k]}if(cur().startsWith('race:'))pop()}};
