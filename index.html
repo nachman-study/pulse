@@ -997,7 +997,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.5';
+const APP_VER='8.5.1';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -2412,7 +2412,7 @@ function planCard(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.
   </div>`}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`${backupPill()}
-  ${weekHero(true)}
+  
   ${(()=>{const plan=state.races.filter(g=>g.raceDate>=dayStart(Date.now())-45*DAY).sort((a,b)=>a.raceDate-b.raceDate);
     return plan.length?`<div class="sech"><span>מרוצים מתוכננים</span><button data-act="editRace">${icon('plus',14,2.8)} מרוץ</button></div><div class="plcs">${plan.map(planCard).join('')}</div>`:`<button class="cdm-empty glass" data-act="editRace">${icon('flag',15,2.2)} הוספת מרוץ מתוכנן</button>`})()}
   <div class="sech"><span>המרחקים שלי</span><button class="sech-cta" data-act="newResult">${icon('plus',14,2.8)} הוספת ריצה</button></div>
@@ -2483,6 +2483,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.5.1','2026-12-16',['הכרטיס "השבוע שלך" הוסר מראש טאב הריצה. מסך הסיכום נשאר בשורה "השבוע שלך" תחת אימונים']],
  ['8.5','2026-12-16',['"השבוע שלך" בראש טאב הריצה: משפט אחד על המצב, 7 ימים ומה לעשות הלאה','מסך הסיכום בעיצוב חדש: יעד שבועי, מבט מהיר עם מד עומס, המרוץ הקרוב, הריצה האחרונה ושיאים אישיים','גם כשעוד אין ריצות, המסך מראה מה יופיע בו']],
  ['8.4','2026-12-16',['מרוצים מתוכננים: שם, תאריך, מרחק, זמן או קצב יעד והערת הכנה','ספירה לאחור בימים בכל כרטיס','"הושלם" מעביר את המרוץ לריצות שבוצעו ופותח אותו להוספת תמונות, קישור ומפה']],
  ['8.3.1','2026-12-16',['קישורים בתיק ריצה בסגנון iOS: שורה שנפתחת בלחיצה ועיפרון לעריכה, בלי שדות פתוחים','אפשר להוסיף קישור לאתר המרתון, לתוצאה ולמסלול מחלון קטן']],
