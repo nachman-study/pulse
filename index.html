@@ -538,6 +538,20 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 
 
 /* running v2 */
+.plcs{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.plc{display:flex;align-items:center;gap:10px;border-radius:22px;padding:4px 6px 4px 14px;color:var(--text)}
+.plc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:10px 4px 10px 0}
+.plc-t{display:flex;align-items:center;gap:8px;min-width:0}
+.plc-t b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plc-t em{font-style:normal;font-size:11px;color:var(--text2)}
+.plc-tag{flex-shrink:0;font:800 11px/1 ui-rounded,-apple-system,sans-serif;padding:4px 7px;border-radius:999px;color:var(--b);background:color-mix(in srgb,var(--b) 16%,transparent)}
+.plc-s{font-size:13px;color:var(--text2)}
+.plc-n{font-size:12.5px;color:var(--text2);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plc-d{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;padding:8px 4px;flex-shrink:0}
+.plc-d b{font:800 26px/1 ui-rounded,-apple-system,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.plc-d i{font-style:normal;font-size:11.5px;color:var(--text2);font-weight:600;margin-top:3px}
+.plc-done{flex-shrink:0;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:9px 13px;font:600 14px var(--font);color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.plc.past .plc-s::after{content:" · עבר";color:var(--orange)}
 .cdm-row{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
 .cdm-row::-webkit-scrollbar{display:none}
 .cdm{flex:0 0 auto;display:flex;align-items:center;gap:10px;border-radius:999px;padding:7px 14px 7px 8px;scroll-snap-align:start;color:var(--text);transition:transform .3s var(--spring);max-width:78vw}
@@ -1592,7 +1606,7 @@ const ACT={
     <div class="chips" style="margin:2px 4px">${[[5,'5K'],[10,'10K'],[21.0975,'חצי מרתון'],[42.195,'מרתון']].map(([d,l])=>`<button class="chip" data-act="gDist" data-arg="${d}">${l}</button>`).join('')}</div>
     <p class="gfoot" style="margin-top:12px">זמן המטרה הוא רשות. בעזרתו מחושב קצב היעד ומושווה לחיזוי לפי הכושר שלך.</p>`,
     shBar('תחרות חדשה',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="saveRace">הוספה</button>`)),
-  gDist:d=>{$('#gDist').value=fmtKm(d,3);$$('[data-act="gDist"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===d))},
+  gDist:d=>{$('#gDist').value=fmtKm(d,3);$$('[data-act="gDist"]').forEach(b=>b.classList.toggle('on',b.dataset.arg===d));gCalc()},
   saveRace:()=>{const name=$('#gName').value.trim()||'תחרות',ds=$('#gDate').value,dist=num($('#gDist').value);if(!ds)return toast('בחר תאריך');if(!(dist>0))return toast('הזן מרחק');
     const[y,m,d]=ds.split('-').map(Number),raceDate=new Date(y,m-1,d,8).getTime();if(raceDate<dayStart(Date.now()))return toast('התאריך כבר עבר');
     const target=(parseInt($('#gH').value)||0)*3600+(parseInt($('#gM').value)||0)*60+(parseInt($('#gS').value)||0);
@@ -1719,8 +1733,9 @@ function openResult(id){const r=state.results.find(x=>x.id===id);if(!r)return;co
   <div><div class="k">מרחק</div><div class="v">${fmtKm(c.d,1)}<small>ק״מ</small></div></div><div><div class="k">מול השיא</div><div class="v" style="font-size:20px;padding-top:4px">${isPR?'🏆 השיא':`<span class="ltr">+${fmtDur(r.dur-pr.dur)}</span>`}</div></div></div>
   ${r.note?`<div class="card about">${esc(r.note)}</div>`:''}
   <div class="group"><button class="cell link center" data-act="editResult" data-arg="${r.id}">עריכה</button><button class="cell danger center" data-act="delResult" data-arg="${r.id}">מחיקה</button></div>`,shBar('',`<button class="sh-btn b" data-act="closeSheet">סגור</button>`));paintPhotos($('#sheet'))}
+resultForm.refill=()=>{const set=(k,v)=>{const el=$(`[data-rs="${k}"]`);if(el)el.value=v};['name','date','h','m','s','note'].forEach(k=>set(k,rs[k]));if(typeof moveKnob==='function')moveKnob('rscat',rs.cat);updRs();const t=$('.sh-title');if(t)t.textContent='השלמת המרוץ'};
 function resultForm(id){const r=id?state.results.find(x=>x.id===id):null;
-  Object.assign(rs,{id:r?r.id:null,loc:r?r.loc||'':'',name:r?r.name:'',cat:r?r.cat:catSel,date:toDateStr(r?r.date:Date.now()),h:r&&r.dur>=3600?String(Math.floor(r.dur/3600)):'',m:r?String(Math.floor(r.dur%3600/60)):'',s:r?String(r.dur%60):'',note:r?r.note||'':'',photo:r?photoCache[r.id]||null:null,photoChanged:false});
+  Object.assign(rs,{fromRace:null,id:r?r.id:null,loc:r?r.loc||'':'',name:r?r.name:'',cat:r?r.cat:catSel,date:toDateStr(r?r.date:Date.now()),h:r&&r.dur>=3600?String(Math.floor(r.dur/3600)):'',m:r?String(Math.floor(r.dur%3600/60)):'',s:r?String(r.dur%60):'',note:r?r.note||'':'',photo:r?photoCache[r.id]||null:null,photoChanged:false});
   openSheet(`<div class="group" style="margin-top:6px"><label class="cell photo-pick"><span class="photo-th" id="rsTh" ${rs.photo?`style="background-image:url('${rs.photo}')"`:''}>${rs.photo?'':icon('camera',24,2)}</span><div class="cm"><div class="ct" style="color:var(--blue)">${rs.photo?'החלפת תמונה':'בחירת תמונה מהגלריה'}</div><div class="cs">התמונה תופיע כרקע של הכרטיס</div></div><input type="file" accept="image/*" id="rsFile" hidden></label></div>
   <div class="group"><div class="cell"><div class="cm">שם המרוץ</div><input class="cin rtl" style="width:62%" data-rs="name" maxlength="50" placeholder="מרתון ירושלים" value="${esc(rs.name)}"></div>
     ${locCell('rs',rs.loc)}
@@ -1733,15 +1748,26 @@ const rsDur=()=>(parseInt(rs.h)||0)*3600+(parseInt(rs.m)||0)*60+(parseInt(rs.s)|
 function updRs(){const el=$('#rsPace');if(!el)return;const t=rsDur(),c=RCAT[rs.cat];$('#rsSave').disabled=!(t>0&&rs.name.trim());el.textContent=t>0?`קצב ממוצע ${fmtPace(t/c.d)} לק״מ`:'';}
 
 /* race (countdown) sheet */
-function raceForm(id){const g=id?state.races.find(x=>x.id===id):null,tg=g&&g.target?g.target:0;
+function raceForm(id){const g=id?state.races.find(x=>x.id===id):null,tg=g&&g.target?g.target:0,pm=!!(g&&g.tmode==='pace'),pc=pm&&g.dist?Math.round(tg/g.dist):0;
+  rf2.mode=pm?'pace':'time';
   openSheet(`<div class="group" style="margin-top:8px">
-    <div class="cell"><div class="cm">שם</div><input class="cin rtl" style="width:62%" id="gName" maxlength="60" placeholder="מרתון תל אביב" value="${esc(g?g.name:'')}"></div>
-    <div class="cell"><div class="cm">תאריך</div><input class="cin" type="date" id="gDate" min="${todayStr()}" value="${g?toDateStr(g.raceDate):''}"></div>
-    <div class="cell"><div class="cm">מרחק</div><input class="cin" id="gDist" inputmode="decimal" placeholder="ק״מ" value="${g?fmtKm(g.dist,3):''}"></div>
-    <div class="cell"><div class="cm">זמן מטרה</div><div class="dur"><input id="gH" inputmode="numeric" placeholder="ש" value="${tg>=3600?Math.floor(tg/3600):''}"><span>:</span><input id="gM" inputmode="numeric" placeholder="דק" value="${tg?Math.floor(tg%3600/60):''}"><span>:</span><input id="gS" inputmode="numeric" placeholder="שנ" value="${tg?tg%60:''}"></div></div></div>
-    <div class="chips" style="margin:2px 4px">${[[5,'5K'],[10,'10K'],[21.0975,'חצי מרתון'],[42.195,'מרתון']].map(([d,l])=>`<button class="chip" data-act="gDist" data-arg="${d}">${l}</button>`).join('')}</div>
-    ${g?`<div class="group" style="margin-top:20px"><button class="cell danger center" data-act="delRace" data-arg="${g.id}">מחיקת המרוץ</button></div>`:''}`,
-    shBar(g?'עריכת מרוץ':'מרוץ חדש',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="saveRace" data-arg="${g?g.id:''}">שמירה</button>`))}
+    <div class="cell"><div class="cm">שם המרוץ</div><input class="cin rtl" style="width:62%" id="gName" maxlength="60" placeholder="מרתון תל אביב" value="${esc(g?g.name:'')}"></div>
+    <div class="cell"><div class="cm">תאריך</div><input class="cin" type="date" id="gDate" ${g?'':`min="${todayStr()}"`} value="${g?toDateStr(g.raceDate):''}"></div>
+    <div class="cell"><div class="cm">מרחק</div><input class="cin" id="gDist" inputmode="decimal" placeholder="ק״מ" value="${g?fmtKm(g.dist,3):''}"></div></div>
+    <div class="chips" style="margin:2px 4px 10px">${RORDER.map(k=>[RCAT[k].d,RCAT[k].s]).map(([d,l])=>`<button class="chip${g&&Math.abs(g.dist-d)<.01?' on':''}" data-act="gDist" data-arg="${d}">${l}</button>`).join('')}</div>
+    <div class="card" style="padding:10px">${seg('gtm',[['time','זמן יעד'],['pace','קצב יעד']],rf2.mode)}
+      <div class="dur" id="gT" style="justify-content:center;margin-top:12px;${pm?'display:none':''}"><input id="gH" inputmode="numeric" placeholder="ש" value="${!pm&&tg>=3600?Math.floor(tg/3600):''}"><span>:</span><input id="gM" inputmode="numeric" placeholder="דק" value="${!pm&&tg?Math.floor(tg%3600/60):''}"><span>:</span><input id="gS" inputmode="numeric" placeholder="שנ" value="${!pm&&tg?tg%60:''}"></div>
+      <div class="dur" id="gP" style="justify-content:center;margin-top:12px;${pm?'':'display:none'}"><input id="gPM" inputmode="numeric" placeholder="דק" value="${pc?Math.floor(pc/60):''}"><span>:</span><input id="gPS" inputmode="numeric" placeholder="שנ" value="${pc?pc%60:''}"><span style="font-size:13px;color:var(--text2)">לק״מ</span></div>
+      <div class="cap" id="gCalc" style="text-align:center;margin-top:8px;min-height:17px"></div></div>
+    <div class="group" style="margin-top:10px"><div class="cell" style="align-items:flex-start;padding-top:12px;padding-bottom:12px"><div class="cm" style="padding-top:2px">הערת הכנה</div><textarea class="cin rtl" id="gPrep" maxlength="160" rows="2" style="width:65%;resize:none;min-height:44px" placeholder="רשות · למשל: ריצה ארוכה בשבת, להתאמן על עליות">${esc(g&&g.prep||'')}</textarea></div></div>
+    ${g?`<div class="group" style="margin-top:20px"><button class="cell center" style="color:var(--green);font-weight:600" data-act="raceDone" data-arg="${g.id}">${icon('check',17,2.6)} הושלם: העברה לריצות שבוצעו</button><button class="cell danger center" data-act="delRace" data-arg="${g.id}">מחיקת המרוץ</button></div>`:''}`,
+    shBar(g?'עריכת מרוץ':'מרוץ מתוכנן',`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="saveRace" data-arg="${g?g.id:''}">שמירה</button>`));setTimeout(gCalc,30)}
+const rf2={mode:'time'};
+/** חישוב חי: זמן יעד ↔ קצב יעד לפי המרחק */
+function gCalc(){const el=$('#gCalc');if(!el)return;const d=num(($('#gDist')||{}).value);let t=0;
+  if(rf2.mode==='pace'){const p=(parseInt($('#gPM').value)||0)*60+(parseInt($('#gPS').value)||0);if(p&&d>0)t=Math.round(p*d)}else t=(parseInt($('#gH').value)||0)*3600+(parseInt($('#gM').value)||0)*60+(parseInt($('#gS').value)||0);
+  el.innerHTML=t&&d>0?(rf2.mode==='pace'?`זמן סיום צפוי <b class="r ltr">${fmtDur(t)}</b>`:`קצב נדרש <b class="r ltr">${fmtPace(t/d)}</b> לק״מ`):''}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#gT,#gP')||e.target.id==='gDist')gCalc()});
 
 /* ==========================================================
    MEDICINE JOURNEY
@@ -1784,17 +1810,26 @@ Object.assign(ACT,{
     const[y,mo,d]=rs.date.split('-').map(Number),date=new Date(y,mo-1,d,9).getTime();const before=prOf(rs.cat);let r=rs.id?state.results.find(x=>x.id===rs.id):null;
     const loc=(rs.loc||'').trim();if(r)Object.assign(r,{u:Date.now(),name:rs.name.trim(),loc,cat:rs.cat,date,dur:t,note:rs.note.trim(),sample:false});else{r={id:uid(),u:Date.now(),name:rs.name.trim(),loc,cat:rs.cat,date,dur:t,note:rs.note.trim(),photo:false};state.results.push(r)}geocode(loc);
     if(rs.photoChanged&&rs.photo){try{await idbPut(r.id,rs.photo);photoCache[r.id]=rs.photo;r.photo=true}catch(e){toast('לא הצלחתי לשמור את התמונה')}}
-    sortAll();save();catSel=rs.cat;closeSheet();const isPR=(!before||t<before.dur)&&prOf(rs.cat).id===r.id&&state.results.filter(x=>x.cat===rs.cat).length>1;
+    const done=rs.fromRace?state.races.find(x=>x.id===rs.fromRace):null;if(done){state.races=state.races.filter(x=>x.id!==done.id);state.deleted.push(done.id);r.planned={target:done.target||null,tmode:done.tmode||null};rs.fromRace=null}
+    sortAll();save();catSel=rs.cat;closeSheet();if(done){setTimeout(()=>{push('race:'+r.id);toast('🎉 המרוץ עבר לריצות שבוצעו. אפשר להוסיף תמונות, קישור ומפה',4200)},320);return}const isPR=(!before||t<before.dur)&&prOf(rs.cat).id===r.id&&state.results.filter(x=>x.cat===rs.cat).length>1;
     if(isPR){chime();vibrate([100,60,100])}toast(isPR?'🏆 שיא אישי חדש!':'המרוץ נשמר');setTimeout(refresh,300)},
   delResult:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(!(await confirmSheet('למחוק את המרוץ?','הכרטיס והתמונות יימחקו. אפשר לבטל מיד אחרי המחיקה.','מחיקה',true)))return;
     const snap=snapState(),r0=state.results.find(x=>x.id===id)||{},pk=[id,...(r0.gallery||[]),r0.mapImg].filter(Boolean);state.results=state.results.filter(x=>x.id!==id);state.deleted.push(id);save();if(stacks[tab].length>1&&cur()==='race:'+id)pop();else refresh();
     undoOffer('המרוץ נמחק',snap,()=>pk.forEach(k=>{idbDel(k).catch(()=>{});delete photoCache[k]}))},
   editRace:id=>{closeSheet();setTimeout(()=>raceForm(id||null),$('#sheetWrap').classList.contains('hidden')?0:300)},
   saveRace:id=>{const name=$('#gName').value.trim()||'מרוץ',ds=$('#gDate').value,dist=num($('#gDist').value);if(!ds)return toast('בחר תאריך');if(!(dist>0))return toast('הזן מרחק');
-    const[y,m,d]=ds.split('-').map(Number),raceDate=new Date(y,m-1,d,8).getTime();if(raceDate<dayStart(Date.now()))return toast('התאריך כבר עבר');
-    const target=(parseInt($('#gH').value)||0)*3600+(parseInt($('#gM').value)||0)*60+(parseInt($('#gS').value)||0);
-    const g=id?state.races.find(x=>x.id===id):null;if(g)Object.assign(g,{u:Date.now(),name,raceDate,dist,target:target||null,sample:false});else state.races.push({id:uid(),u:Date.now(),created:Date.now(),name,raceDate,dist,target:target||null});
+    const[y,m,d]=ds.split('-').map(Number),raceDate=new Date(y,m-1,d,8).getTime();const g=id?state.races.find(x=>x.id===id):null;
+    if(!g&&raceDate<dayStart(Date.now()))return toast('התאריך כבר עבר');
+    let target=0;if(rf2.mode==='pace'){const p=(parseInt($('#gPM').value)||0)*60+(parseInt($('#gPS').value)||0);target=p?Math.round(p*dist):0}
+    else target=(parseInt($('#gH').value)||0)*3600+(parseInt($('#gM').value)||0)*60+(parseInt($('#gS').value)||0);
+    if(target&&(target/dist<120||target/dist>1200))return toast('היעד לא נראה הגיוני למרחק הזה');
+    const prep=($('#gPrep').value||'').trim(),f={u:Date.now(),name,raceDate,dist,target:target||null,tmode:target?rf2.mode:null,prep};
+    if(g)Object.assign(g,f,{sample:false});else state.races.push({id:uid(),created:Date.now(),...f});
     sortAll();save();closeSheet();toast(g?'המרוץ עודכן':'המרוץ נוסף');setTimeout(refresh,300)},
+  raceDone:id=>{const g=state.races.find(x=>x.id===id);if(!g)return;closeSheet();setTimeout(()=>{resultForm(null);
+      const ds=toDateStr(Math.min(g.raceDate,Date.now())),t=g.target||0;
+      Object.assign(rs,{fromRace:g.id,name:g.name,cat:catOfDist(g.dist)||'10',date:ds,h:t>=3600?String(Math.floor(t/3600)):'',m:t?String(Math.floor(t%3600/60)):'',s:t?String(t%60):'',note:g.prep||''});
+      resultForm.refill&&resultForm.refill()},320)},
   delRace:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(await confirmSheet('למחוק את המרוץ?','','מחיקה',true)){const snap=snapState();state.races=state.races.filter(g=>g.id!==id);state.deleted.push(id);save();refresh();undoOffer('המרוץ נמחק',snap)}},
   delSamples:async()=>{if(!(await confirmSheet('למחוק את נתוני הדוגמה?','שני כרטיסי הזיכרון ומרוץ הדוגמה יימחקו. שלבי המסלול לרפואה נשארים לעריכה.','מחיקה',true)))return;
     const snap=snapState(),pk=state.results.filter(x=>x.sample).flatMap(r=>[r.id,...(r.gallery||[]),r.mapImg]).filter(Boolean);for(const r of state.results.filter(x=>x.sample))state.deleted.push(r.id);
@@ -1864,7 +1899,7 @@ Object.assign(ACT,{
   medStatus:k=>{const M=medState(),o=['future','current','done'],s=M.stages[k];s.status=o[(o.indexOf(s.status)+1)%3];vibrate(6);medSave();refresh()},
   pickCat:c=>{catSel=c;vibrate(4);refresh()}
 });
-const _seg2=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='knmoed'){moveKnob(n,v);medState().kn.moed=v;medSave();return}_seg2(a)};
+const _seg2=ACT.seg;ACT.seg=a=>{const[n,v]=a.split(':');if(n==='gtm'){moveKnob(n,v);rf2.mode=v;$('#gT').style.display=v==='time'?'':'none';$('#gP').style.display=v==='pace'?'':'none';gCalc();return}if(n==='knmoed'){moveKnob(n,v);medState().kn.moed=v;medSave();return}_seg2(a)};
 document.addEventListener('input',e=>{const t=e.target,path=t.dataset.med;if(!path)return;const M=medState();const ks=path.split('.');let o=M;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=t.value;if(t.tagName==='TEXTAREA')autoGrow(t);clearTimeout(medT);medT=setTimeout(medSave,500);if(!path.includes('note')&&path!=='kn.date')updMedHero()});
 let medT=null;
 
@@ -2308,9 +2343,22 @@ function bannerHTML(k,i){const c=RCAT[k],list=state.results.filter(r=>r.cat===k)
   <div class="bnr-main"><div class="bnr-name">${c.n}</div><div class="bnr-sub">${list.length?`${list.length} ${list.length===1?'ריצה':'ריצות'}`:'עוד אין ריצות'}</div></div>
   <div class="bnr-pr">${pr?`<b class="r ltr">${fmtDur(pr.dur)}</b><span>שיא אישי</span>`:''}</div><span class="bnr-go">${icon('chevR',15,2.6)}</span></button>`}
 function cdCompact(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.now()))/DAY);return `<button class="cdm glass rise" style="${distGrad(g.dist)};animation-delay:${i*50}ms" data-act="editRace" data-arg="${g.id}"><span class="cdm-ic">${icon('flag',15,2.2)}</span><span class="cdm-t"><b>${esc(g.name)}</b><i>${fmtDate(g.raceDate)}${g.sample?' · דוגמה':''}</i></span><span class="cdm-d"><b class="r">${days}</b><i>ימים</i></span></button>`}
+/** כרטיס מרוץ מתוכנן: מרחק, שם, תאריך, יעד, הערת הכנה וספירה לאחור בימים */
+function planCard(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.now()))/DAY),c=RCAT[catOfDist(g.dist)],tag=c?c.s:`${fmtKm(g.dist,1)} ק״מ`,past=days<0;
+  const tgt=g.target?(g.tmode==='pace'?`קצב יעד <span class="ltr r">${fmtPace(g.target/g.dist)}</span>`:`יעד <span class="ltr r">${fmtDur(g.target)}</span>`):'';
+  return `<div class="plc glass rise${past?' past':''}" style="${distGrad(g.dist)};animation-delay:${i*50}ms">
+    <button class="plc-main" data-act="editRace" data-arg="${g.id}">
+      <span class="plc-t"><span class="plc-tag">${tag}</span><b>${esc(g.name)}</b>${g.sample?'<em>דוגמה</em>':''}</span>
+      <span class="plc-s">${fmtDateLong(g.raceDate)}${tgt?` · ${tgt}`:''}</span>
+      ${g.prep?`<span class="plc-n">${esc(g.prep)}</span>`:''}
+    </button>
+    ${past?`<button class="plc-done" data-act="raceDone" data-arg="${g.id}">${icon('check',15,2.8)}<span>הושלם</span></button>`
+      :`<span class="plc-d">${days===0?'<b>היום</b>':days===1?'<b>מחר</b>':`<b class="r">${days}</b><i>ימים</i>`}</span>`}
+  </div>`}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`${backupPill()}
-  ${up.length?`<div class="sech"><span>מרוצים קרובים</span><button data-act="editRace">${icon('plus',14,2.8)} מרוץ</button></div><div class="cdm-row">${up.map(cdCompact).join('')}</div>`:`<button class="cdm-empty glass" data-act="editRace">${icon('flag',15,2.2)} הוספת מרוץ קרוב לספירה לאחור</button>`}
+  ${(()=>{const plan=state.races.filter(g=>g.raceDate>=dayStart(Date.now())-45*DAY).sort((a,b)=>a.raceDate-b.raceDate);
+    return plan.length?`<div class="sech"><span>מרוצים מתוכננים</span><button data-act="editRace">${icon('plus',14,2.8)} מרוץ</button></div><div class="plcs">${plan.map(planCard).join('')}</div>`:`<button class="cdm-empty glass" data-act="editRace">${icon('flag',15,2.2)} הוספת מרוץ מתוכנן</button>`})()}
   <div class="sech"><span>המרחקים שלי</span><button class="sech-cta" data-act="newResult">${icon('plus',14,2.8)} הוספת ריצה</button></div>
   <div class="bnrs">${RORDER.map(bannerHTML).join('')}</div>
   ${hasS?`<p class="gfoot" style="text-align:center;margin:-4px 0 14px">כולל ריצות ומרוץ לדוגמה · <a href="#" data-act="delSamples" style="color:var(--red);text-decoration:none">מחיקת הדוגמאות</a></p>`:''}
