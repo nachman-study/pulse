@@ -538,6 +538,37 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 
 
 /* running v2 */
+.wkh{display:flex;flex-direction:column;gap:12px;width:100%;border-radius:24px;padding:16px;text-align:right;color:var(--text);font:inherit;margin-bottom:6px}
+.wkh.sm{gap:10px;padding:14px 16px;margin-bottom:14px}
+.wkh-top{display:flex;align-items:center;gap:8px}
+.wkh-k{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.2px}
+.wkh-tag{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:3px 8px;border-radius:999px}
+.wkh-go{margin-inline-start:auto;color:var(--text2);opacity:.55;display:grid}
+.wkh-msg{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.2px}
+.wkh.sm .wkh-msg{font-size:16.5px;font-weight:600}
+.wkh-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wkh-days>span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--text2)}
+.wkh-days i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--fill2);color:#fff}
+.wkh.sm .wkh-days i{width:26px;height:26px}
+.wkh-days .on i{background:var(--run);border-color:var(--run)}
+.wkh-days .now i{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text)}
+.wkh-days .now{color:var(--text)}
+.wkh-bar{height:5px;border-radius:3px;background:var(--fill2);overflow:hidden}
+.wkh-bar span{display:block;height:100%;border-radius:3px;background:var(--run);transition:width 1s var(--ease)}
+.wkh-foot{font-size:13px;color:var(--text2)}.wkh-foot b{color:var(--text)}
+.tdg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(96px,auto);gap:10px}
+.tdg.ghost{opacity:.45;pointer-events:none}
+.tdw{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:20px;text-align:right;color:var(--text);font:inherit;min-width:0}
+.tdw.tall{grid-row:span 2}.tdw.wide{grid-column:span 2}
+.tdw-k{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdw-v{margin-top:auto;font-size:26px;font-weight:600;letter-spacing:-.4px;line-height:1.1}
+.tdw-v small{font-size:13.5px;color:var(--text2);font-weight:500;margin-inline-start:3px}
+.tdw-s{font-size:12.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdg-gauge{width:100%;max-width:128px;margin:10px auto 0;display:block}
+.tdprs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tdpr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;color:var(--text);font:inherit}
+.tdpr-t{font:800 11px/1 ui-rounded,-apple-system,sans-serif;padding:4px 7px;border-radius:999px;color:var(--b);background:color-mix(in srgb,var(--b) 15%,transparent)}
+.tdpr b{font-size:14.5px;font-weight:600}
 .plcs{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .plc{display:flex;align-items:center;gap:10px;border-radius:22px;padding:4px 6px 4px 14px;color:var(--text)}
 .plc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:10px 4px 10px 0}
@@ -966,7 +997,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.4';
+const APP_VER='8.5';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1232,24 +1263,48 @@ function highlights(){const H=[],now=Date.now(),ws=weekStart(now);if(state.runs.
   return H}
 function hlCard(h,i){const mx=h.rows?Math.max(...h.rows.map(r=>r[1])):1;return `<button class="hl rise" style="animation-delay:${120+i*60}ms" data-act="push" data-arg="${h.route}"><div class="pin-h"><span class="pin-cat" style="color:var(${h.c})">${icon(h.ic,17,2.2)} ${h.cat}</span>${chev()}</div><div class="hl-t">${h.text}</div>
   ${h.rows?h.rows.map(([l,v,vs,u,on])=>`<div class="cmp-row"><div class="cmp-v" style="color:${on?`var(${h.c})`:'var(--text2)'}">${vs}<small>${u}</small></div><div class="cmp-bar ${on?'':'g'}" style="width:${Math.max(28,v/mx*100).toFixed(1)}%;${on?`background:var(${h.c})`:''}">${l}</div></div>`).join(''):''}</button>`}
-R.summary=()=>{const S=state.settings,w=weekStats(),last=state.runs[0],A=acwr(),Z=zone(A.ratio),race=state.races.find(r=>r.raceDate>=dayStart(Date.now()));
-  if(!state.runs.length)return{title:'סיכום אימונים',actions:plusBtn(),sub:esc(fmtDay(Date.now())),html:`<div class="card empty rise"><div class="ei">${icon('run',30,2.2)}</div><b>ברוך הבא${S.name?`, ${esc(S.name)}`:''}</b><div class="cap" style="font-size:15px;line-height:1.5">כאן יופיע הסיכום שלך: מגמות, שיאים ונקודות בולטות. כרגע האפליקציה עוקבת אחרי ריצה, ובהמשך יתווספו תחומים נוספים.</div><button class="btn" data-act="addRun">${icon('plus',18,2.4)} רישום הריצה הראשונה</button></div>`};
-  const days7=buckets('W'),last8=state.runs.slice(0,8).reverse();
-  const html=`<div class="sec" style="margin-top:4px"><h2>מוצמדים</h2></div>
-  <button class="pin rise" data-act="push" data-arg="metric:distance"><div class="pin-h"><span class="pin-cat" style="color:var(--ring1)">${icon('target',17,2.2)} פעילות השבוע</span>${chev()}</div>
-    <div class="rings-wrap">${ringsSVG([w.km/S.goalKm,w.min/S.goalMin,w.n/S.goalRuns])}<div class="rleg">
-    <div class="it"><div class="k">מרחק</div><div class="v" style="color:var(--ring1)">${fmtKm(w.km,1)}/${S.goalKm}<span> ק״מ</span></div></div>
-    <div class="it"><div class="k">זמן</div><div class="v" style="color:var(--ring2)">${Math.round(w.min)}/${S.goalMin}<span> דק׳</span></div></div>
-    <div class="it"><div class="k">ריצות</div><div class="v" style="color:var(--ring3)">${w.n}/${S.goalRuns}</div></div></div></div></button>
-  ${pin({c:'--run',ic:'run',cat:'מרחק ריצה',when:'7 ימים',route:'metric:distance',value:fmtKm(days7.reduce((a,b)=>a+b.dist,0),1),unit:'ק״מ',sub:'ב-7 הימים האחרונים',spark:sparkBars(days7.map(b=>b.dist),'--run'),delay:40})}
-  ${last?pin({c:'--run',ic:'run',cat:'ריצה אחרונה',when:when(last.date),act:'showRun',route:last.id,value:fmtKm(last.dist),unit:'ק״מ',sub:`${fmtDur(last.dur)} · ${fmtPace(last.dur/last.dist)}/ק״מ · ${typeName(last.type)}`,delay:80}):''}
-  ${pin({c:'--ring3',ic:'bolt',cat:'קצב ריצה',when:when(last.date),route:'metric:pace',value:`<span class="ltr">${fmtPace(last.dur/last.dist)}</span>`,unit:'דק׳/ק״מ',sub:'ריצה אחרונה',spark:sparkLine(last8.map(r=>r.dur/r.dist),'--ring3'),delay:120})}
-  <button class="pin rise" style="animation-delay:160ms" data-act="push" data-arg="metric:load"><div class="pin-h"><span class="pin-cat" style="color:${Z.c}">${icon('gauge',17,2.2)} עומס אימונים</span><span class="pin-when">7 מול 28 ימים ${chev()}</span></div>
-    <div class="pin-b"><div><div class="pin-v">${A.ratio==null?'—':A.ratio.toFixed(2)}</div><div class="pin-s" style="color:${Z.c};font-weight:600">${Z.name}</div></div></div>${zbar(A.ratio,Z.c)}</button>
-  ${race?`<button class="pin rise" style="animation-delay:200ms" data-act="push" data-arg="races"><div class="pin-h"><span class="pin-cat" style="color:var(--purple)">${icon('flag',17,2.2)} ${esc(race.name)}</span><span class="pin-when">${fmtDate(race.raceDate)} ${chev()}</span></div><div class="pin-b"><div><div class="pin-v">${Math.ceil((dayStart(race.raceDate)-dayStart(Date.now()))/DAY)}<small>ימים לזינוק</small></div><div class="pin-s">${fmtKm(race.dist)} ק״מ · שלב ${PH[phases(race).ph][0]}</div></div></div></button>`:''}
-  ${(()=>{const hs=highlights();return hs.length?`<div class="sec"><h2>נקודות בולטות</h2></div>${hs.map(hlCard).join('')}`:''})()}
-`;
-  return{title:'סיכום אימונים',actions:plusBtn(),sub:esc(fmtDay(Date.now())),html,after:()=>animateIn()}};
+/* ===== "השבוע שלך": משפט אחד, 7 ימים, ומבט מהיר ===== */
+function weekInfo(){const S=state.settings,now=Date.now(),ws=weekStart(now),w=weekStats(ws),A=acwr(),Z=zone(A.ratio),today=new Date(now).getDay();
+  const ran=[0,1,2,3,4,5,6].map(d=>state.runs.some(r=>r.date>=ws+d*DAY&&r.date<ws+(d+1)*DAY));
+  const left=Math.max(0,S.goalKm-w.km),pace=w.km/S.goalKm>=(today+1)/7;
+  let msg,tag;
+  if(!state.runs.length){msg='כאן תראה את השבוע שלך. מתחילים בריצה הראשונה?';tag=null}
+  else if(w.km>=S.goalKm){msg=`היעד השבועי הושג: ${fmtKm(w.km,1)} ק״מ. ${A.ratio!=null&&A.ratio>1.3?'העומס גבוה, מגיע לך יום מנוחה.':'כל ריצה נוספת היא בונוס.'}`;tag=['היעד הושג','--green']}
+  else if(!w.n){msg=`השבוע עוד ריק. ריצה קלה תפתח אותו, והיעד הוא ${S.goalKm} ק״מ.`;tag=null}
+  else{msg=`עוד ${fmtKm(left,1)} ק״מ ליעד השבועי. ${A.ratio!=null&&A.ratio>1.3?'העומס גבוה, כדאי ריצה קלה ולא ארוכה.':today>=5?'ריצה אחת בסוף השבוע תסגור אותו.':'ריצה קלה מחר תקרב אותך.'}`;tag=pace?['בדרך ליעד','--green']:['קצת מאחור','--orange']}
+  return{S,w,A,Z,ran,today,msg,tag}}
+const WD=['א','ב','ג','ד','ה','ו','ש'];
+function weekHero(compact){const I=weekInfo();
+  return `<button class="wkh glass rise${compact?' sm':''}" data-act="${compact?'push':'noop'}" data-arg="summary">
+    <span class="wkh-top"><span class="wkh-k">${compact?'השבוע שלך':'היעד השבועי'}</span>${I.tag?`<span class="wkh-tag" style="--c:var(${I.tag[1]})">${I.tag[0]}</span>`:''}${compact?`<span class="wkh-go">${icon('chevL',15,2.6)}</span>`:''}</span>
+    <span class="wkh-msg">${esc(I.msg)}</span>
+    <span class="wkh-days">${WD.map((d,k)=>`<span class="${I.ran[k]?'on':''}${k===I.today?' now':''}"><i>${I.ran[k]?icon('check',13,3.2):''}</i>${d}</span>`).join('')}</span>
+    ${compact?'':`<span class="wkh-bar"><span style="width:${Math.min(100,I.w.km/I.S.goalKm*100).toFixed(1)}%"></span></span><span class="wkh-foot"><b class="r">${fmtKm(I.w.km,1)}</b> מתוך <span class="r">${I.S.goalKm}</span> ק״מ · <b class="r">${I.w.n}</b> מתוך <span class="r">${I.S.goalRuns}</span> ריצות</span>`}
+  </button>`}
+function gaugeSVG(r,c){const v=r==null?0:clamp(r/2,0,1),a=Math.PI*(1-v),x=60+50*Math.cos(a),y=64-50*Math.sin(a);
+  return `<svg viewBox="0 0 120 72" class="tdg-gauge"><path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="var(--fill2)" stroke-width="10" stroke-linecap="round"/>${r==null?'':`<path d="M10 64 A50 50 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="var(--bg)" stroke="${c}" stroke-width="3"/>`}</svg>`}
+R.summary=()=>{const I=weekInfo(),last=state.runs[0],race=state.races.filter(r=>r.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate)[0];
+  const d7=buckets('W'),km7=d7.reduce((a,b)=>a+b.dist,0),last8=state.runs.slice(0,8).reverse();
+  const tile=(o)=>`<button class="tdw glass rise${o.cls?' '+o.cls:''}" ${o.route?`data-act="${o.act||'push'}" data-arg="${o.route}"`:''} style="animation-delay:${o.d||0}ms">
+      <span class="tdw-k" style="color:${o.c}">${icon(o.ic,15,2.4)} ${o.k}</span>${o.extra||''}<span class="tdw-v r">${o.v}${o.u?`<small>${o.u}</small>`:''}</span>${o.s?`<span class="tdw-s">${o.s}</span>`:''}</button>`;
+  const empty=!state.runs.length;
+  const prs=RORDER.map(k=>{const b=prOf(k);return `<button class="tdpr glass" ${b?`data-act="push" data-arg="race:${b.id}"`:'data-act="newResult"'} style="--a:${RCAT[k].a};--b:${RCAT[k].b}"><span class="tdpr-t">${RCAT[k].s}</span><b class="r ltr">${b?fmtDur(b.dur):'—'}</b></button>`}).join('');
+  const html=`${weekHero(false)}
+  ${empty?`<button class="btn" style="margin:12px 0 0" data-act="addRun">${icon('plus',18,2.4)} רישום הריצה הראשונה</button>`:''}
+  <div class="sech"><span>מבט מהיר</span></div>
+  <div class="tdg${empty?' ghost':''}">
+    ${tile({k:'עומס',ic:'gauge',c:I.Z.c,route:'metric:load',cls:'tall',extra:gaugeSVG(I.A.ratio,I.Z.c),v:I.A.ratio==null?'—':I.A.ratio.toFixed(2),s:I.Z.name,d:0})}
+    ${tile({k:'7 ימים אחרונים',ic:'run',c:'var(--run)',route:'metric:distance',v:fmtKm(km7,1),u:'ק״מ',s:`${state.runs.filter(r=>r.date>=dayStart(Date.now())-6*DAY).length} ריצות`,d:40})}
+    ${tile({k:'קצב אחרון',ic:'bolt',c:'var(--ring3)',route:'metric:pace',v:last?`<span class="ltr">${fmtPace(last.dur/last.dist)}</span>`:'—',u:last?'לק״מ':'',s:last?when(last.date):'',d:80})}
+    ${race?tile({k:esc(race.name),ic:'flag',c:'var(--purple)',route:race.id,act:'editRace',cls:'wide',v:Math.ceil((dayStart(race.raceDate)-dayStart(Date.now()))/DAY),u:'ימים',s:`${fmtDate(race.raceDate)}${race.target?` · יעד <span class="ltr">${fmtDur(race.target)}</span>`:''}`,d:120}):''}
+    ${last?tile({k:'ריצה אחרונה',ic:'run',c:'var(--run)',route:last.id,act:'showRun',cls:'wide',v:fmtKm(last.dist),u:'ק״מ',s:`${when(last.date)} · <span class="ltr">${fmtDur(last.dur)}</span> · ${typeName(last.type)}`,d:160}):''}
+  </div>
+  <div class="sech"><span>שיאים אישיים</span><button data-act="push" data-arg="records">הכל</button></div>
+  <div class="tdprs">${prs}</div>
+  ${(()=>{const hs=highlights();return hs.length?`<div class="sech"><span>נקודות בולטות</span></div>${hs.map(hlCard).join('')}`:''})()}
+  ${empty?'':`<div class="sech"><span>כל הנתונים</span></div><div class="group">
+    ${[['distance','route','--run','מרחק',`${fmtKm(I.w.km,1)} ק״מ`],['duration','clock','--ring2','זמן',`${Math.round(I.w.min)} דק׳`],['pace','bolt','--ring3','קצב',last?`<span class="ltr">${fmtPace(last.dur/last.dist)}</span>`:'—'],['load','gauge','--green','עומס',I.A.ratio==null?'—':I.A.ratio.toFixed(2)]].map(([k,ic,c,n,v])=>`<button class="cell i" data-act="push" data-arg="metric:${k}"><span class="ic" style="background:var(${c})">${icon(ic,17,2.2)}</span><div class="cm"><div class="ct">${n}</div></div><span class="cv r">${v}</span>${chev()}</button>`).join('')}</div>`}`;
+  return{title:'השבוע שלך',actions:plusBtn(),sub:esc(fmtDay(Date.now())),html,after:()=>animateIn()}};
 
 /* ==========================================================
    BROWSE + CATEGORY + METRIC
@@ -1710,7 +1765,7 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
   ${mapCard()}
   <div class="sec"><h2>אימונים</h2></div>
   <div class="group">
-    <button class="cell i" data-act="push" data-arg="summary"><span class="ic" style="background:var(--ring1)">${icon('target',17,2.2)}</span><div class="cm"><div class="ct">סיכום שבועי וטבעות</div><div class="cs">נקודות בולטות, עומס ומגמות</div></div>${chev()}</button>
+    <button class="cell i" data-act="push" data-arg="summary"><span class="ic" style="background:var(--ring1)">${icon('target',17,2.2)}</span><div class="cm"><div class="ct">השבוע שלך</div><div class="cs">נקודות בולטות, עומס ומגמות</div></div>${chev()}</button>
     <button class="cell i" data-act="addRun"><span class="ic" style="background:var(--blue)">${icon('plus',17,2.4)}</span><div class="cm"><div class="ct" style="color:var(--blue)">רישום ריצת אימון</div></div></button>
     <button class="cell i" data-act="push" data-arg="runs"><span class="ic" style="background:var(--run)">${icon('run',17,2.2)}</span><div class="cm"><div class="ct">ריצות אימון</div></div><span class="cv">${state.runs.length||''}</span>${chev()}</button>
     <button class="cell i" data-act="push" data-arg="train"><span class="ic" style="background:var(--teal)">${icon('train',17,2.2)}</span><div class="cm"><div class="ct">אינטרוולים ומחשבון קצבים</div></div>${chev()}</button>
@@ -2357,6 +2412,7 @@ function planCard(g,i){const days=Math.ceil((dayStart(g.raceDate)-dayStart(Date.
   </div>`}
 R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).sort((a,b)=>a.raceDate-b.raceDate),hasS=state.results.some(r=>r.sample)||state.races.some(r=>r.sample);
   return{title:'ריצה',sub:esc(fmtDay(Date.now())),html:`${backupPill()}
+  ${weekHero(true)}
   ${(()=>{const plan=state.races.filter(g=>g.raceDate>=dayStart(Date.now())-45*DAY).sort((a,b)=>a.raceDate-b.raceDate);
     return plan.length?`<div class="sech"><span>מרוצים מתוכננים</span><button data-act="editRace">${icon('plus',14,2.8)} מרוץ</button></div><div class="plcs">${plan.map(planCard).join('')}</div>`:`<button class="cdm-empty glass" data-act="editRace">${icon('flag',15,2.2)} הוספת מרוץ מתוכנן</button>`})()}
   <div class="sech"><span>המרחקים שלי</span><button class="sech-cta" data-act="newResult">${icon('plus',14,2.8)} הוספת ריצה</button></div>
@@ -2367,7 +2423,7 @@ R.running=()=>{const up=state.races.filter(g=>g.raceDate>=dayStart(Date.now())).
   ${mapCard()}
   <div class="sec"><h2>אימונים</h2></div>
   <div class="group">
-    <button class="cell i" data-act="push" data-arg="summary"><span class="ic" style="background:var(--ring1)">${icon('target',17,2.2)}</span><div class="cm"><div class="ct">סיכום שבועי וטבעות</div><div class="cs">נקודות בולטות, עומס ומגמות</div></div>${chev()}</button>
+    <button class="cell i" data-act="push" data-arg="summary"><span class="ic" style="background:var(--ring1)">${icon('target',17,2.2)}</span><div class="cm"><div class="ct">השבוע שלך</div><div class="cs">נקודות בולטות, עומס ומגמות</div></div>${chev()}</button>
     <button class="cell i" data-act="addRun"><span class="ic" style="background:var(--blue)">${icon('plus',17,2.4)}</span><div class="cm"><div class="ct" style="color:var(--blue)">רישום ריצת אימון</div></div></button>
     <button class="cell i" data-act="push" data-arg="runs"><span class="ic" style="background:var(--run)">${icon('run',17,2.2)}</span><div class="cm"><div class="ct">ריצות אימון</div></div><span class="cv">${state.runs.length||''}</span>${chev()}</button>
     <button class="cell i" data-act="push" data-arg="train"><span class="ic" style="background:var(--teal)">${icon('train',17,2.2)}</span><div class="cm"><div class="ct">אינטרוולים ומחשבון קצבים</div></div>${chev()}</button>
@@ -2427,6 +2483,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.5','2026-12-16',['"השבוע שלך" בראש טאב הריצה: משפט אחד על המצב, 7 ימים ומה לעשות הלאה','מסך הסיכום בעיצוב חדש: יעד שבועי, מבט מהיר עם מד עומס, המרוץ הקרוב, הריצה האחרונה ושיאים אישיים','גם כשעוד אין ריצות, המסך מראה מה יופיע בו']],
  ['8.4','2026-12-16',['מרוצים מתוכננים: שם, תאריך, מרחק, זמן או קצב יעד והערת הכנה','ספירה לאחור בימים בכל כרטיס','"הושלם" מעביר את המרוץ לריצות שבוצעו ופותח אותו להוספת תמונות, קישור ומפה']],
  ['8.3.1','2026-12-16',['קישורים בתיק ריצה בסגנון iOS: שורה שנפתחת בלחיצה ועיפרון לעריכה, בלי שדות פתוחים','אפשר להוסיף קישור לאתר המרתון, לתוצאה ולמסלול מחלון קטן']],
  ['8.3','2026-12-16',['מפה חדשה בסגנון Apple Maps, בלי מפתח ובלי תשלום: סיכות בצבע המרחק, כרטיס שנפתח בלחיצה, פס ריצות מסונכרן וסינון לפי מרחק','בכל ריצה: קישור לאתר המרתון לצד התוצאה הרשמית','בחירת תמונה ראשית: ★ על תמונה בגלריה']],
