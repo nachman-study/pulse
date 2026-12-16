@@ -421,7 +421,15 @@ html[data-theme=dark] .card,html[data-theme=dark] .group,html[data-theme=dark] .
 .vol-ring{width:76px;height:76px;flex-shrink:0}.vol-ring circle.p{transition:stroke-dashoffset 1.4s var(--ease)}
 /* map */
 .rmapw{position:relative}
-.hub-links{display:grid;gap:8px}
+.lkg .lk{display:flex;align-items:center;gap:12px;min-height:56px;padding-inline:14px 6px;width:100%}
+.lk-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.lk-go{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;min-height:52px}
+.lk-go .cm{min-width:0;display:flex;flex-direction:column}.lk-go b{font-weight:500;font-size:16px}
+.lk-go small{color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.lk-out{color:var(--text2);opacity:.6;display:grid}
+.lk-ed{width:40px;height:40px;border-radius:50%;border:0;background:var(--fill);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.lk-add{border:0;background:none;color:var(--text);font:inherit;text-align:right}
+.lk-add .cm{flex:1;font-size:16px}.lk-plus{color:var(--blue);font-size:15px;display:flex;align-items:center;gap:4px;padding-inline-end:8px}
 .gal-th{position:relative}.gal-th.cover{outline:2px solid var(--text);outline-offset:-2px}
 .gal-star{position:absolute;bottom:5px;left:5px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#ffd60a;color:#000;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .rmap{height:300px;direction:ltr;background:var(--fill);position:relative;z-index:0}
@@ -944,7 +952,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.3';
+const APP_VER='8.3.1';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -2326,6 +2334,23 @@ R.dist=k=>{catSel=k;const c=RCAT[k],list=state.results.filter(r=>r.cat===k);
   after:()=>{paintPhotos();drawResults()}}};
 /* ---- race hub ---- */
 const gKey=(id)=>`${id}:g:${uid()}`;
+const LK_ICONS={globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+const lkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+/** שורת קישור בסגנון iOS: כשיש קישור, השורה נפתחת בלחיצה ועיפרון לעריכה. כשאין, "הוספה" */
+function linkRow(r,f,label,ic,col){const u=r[f]||'',ico=`<span class="lk-ic" style="background:${col}">${LK_ICONS[ic]?`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${LK_ICONS[ic]}</svg>`:icon(ic,17,2.4)}</span>`;
+  if(!u)return `<button class="cell lk lk-add" data-act="lkEdit" data-arg="${r.id}|${f}">${ico}<span class="cm">${label}</span><span class="lk-plus">${icon('plus',15,2.8)} הוספה</span></button>`;
+  return `<div class="cell lk">${ico}<a class="lk-go" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${`<span class="cm"><b>${label}</b><small class="ltr">${esc(f==='mapUrl'?linkLabel(u):lkHost(u))}</small></span>`}<span class="lk-out">${icon('chevL',15,2.6)}</span></a><button class="lk-ed" data-act="lkEdit" data-arg="${r.id}|${f}" aria-label="עריכת ${label}">${icon('edit',17,2.2)}</button></div>`}
+const LK_NAME={site:'אתר המרתון',url:'התוצאה הרשמית',mapUrl:'קישור למסלול'};
+Object.assign(ACT,{
+  lkEdit:a=>{const[id,f]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;
+    openSheet(`<div class="group" style="margin-top:8px"><div class="cell"><input class="cin" id="lkIn" style="width:100%;text-align:left;direction:ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f==='mapUrl'?'Strava / Google / Apple':'https://'}" value="${esc(r[f]||'')}"></div></div>
+      <p class="cap" style="margin:8px 6px 0">מדביקים את הכתובת המלאה מהדפדפן, כולל https.</p>
+      ${r[f]?`<div class="group" style="margin-top:18px"><button class="cell danger center" data-act="lkSave" data-arg="${id}|${f}|del">הסרת הקישור</button></div>`:''}`,
+      shBar(LK_NAME[f],`<button class="sh-btn" data-act="closeSheet">ביטול</button>`,`<button class="sh-btn b" data-act="lkSave" data-arg="${id}|${f}">שמירה</button>`));
+    setTimeout(()=>{const i=$('#lkIn');i&&i.focus()},350)},
+  lkSave:a=>{const[id,f,del]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;const v=del?'':($('#lkIn').value||'').trim(),u=normUrl(v);
+    if(v&&!u)return toast('הקישור לא תקין');r[f]=u;r.u=Date.now();save();closeSheet();toast(u?'הקישור נשמר':'הקישור הוסר');setTimeout(refresh,250)}
+});
 function linkLabel(u){u=u||'';return /strava/i.test(u)?'Strava':/apple\.com|maps\.apple/i.test(u)?'Apple Maps':/google|goo\.gl/i.test(u)?'Google Maps':/garmin/i.test(u)?'Garmin':'המפה'}
 const normUrl=u=>{u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}};
 R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרוץ',html:'<div class="card empty cap">המרוץ לא נמצא</div>'};const c=RCAT[r.cat]||RCAT['10'],pr=prOf(r.cat),isPR=pr&&pr.id===r.id,gal=galList(r);
@@ -2342,14 +2367,10 @@ R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרו�
   <div class="gal">${gal.map((k,i)=>`<button class="gal-th${coverOf(r)===k?' cover':''}" data-act="galOpen" data-arg="${r.id}|${i}" data-photo="${k}">${coverOf(r)===k?'<i class="gal-star">★</i>':''}</button>`).join('')}<label class="gal-th gal-add">${icon('camera',24,2)}<span>הוסף</span><input type="file" accept="image/*" multiple hidden id="galIn2" data-id="${r.id}"></label></div>
   ${gal.length?'<div class="cap" style="margin:6px 4px 0">לחיצה על תמונה ואז ★ קובעת אותה כתמונה הראשית.</div>':''}
   <div class="sec"><h2>קישורים</h2></div>
-  ${r.site||r.url?`<div class="hub-links">${r.site?`<a class="btn glass-btn" href="${esc(safeUrl(r.site))}" target="_blank" rel="noopener noreferrer">לאתר המרתון ↗</a>`:''}${r.url?`<a class="btn glass-btn" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">התוצאה הרשמית ↗</a>`:''}</div>`:''}
-  <div class="group" style="margin-top:10px"><div class="cell"><div class="cm">אתר המרתון</div><input class="cin" style="width:62%" data-hub="site" data-id="${r.id}" inputmode="url" placeholder="הדבק קישור" value="${esc(r.site||'')}"></div>
-    <div class="cell"><div class="cm">התוצאה הרשמית</div><input class="cin" style="width:62%" data-hub="url" data-id="${r.id}" inputmode="url" placeholder="הדבק קישור" value="${esc(r.url||'')}"></div></div>
+  <div class="group lkg">${linkRow(r,'site','אתר המרתון','globe','#0a84ff')}${linkRow(r,'url','התוצאה הרשמית','check','#30d158')}${linkRow(r,'mapUrl','מסלול','route','#ff9f0a')}</div>
   <div class="sec"><h2>מפת המסלול</h2></div>
   ${r.mapImg?`<button class="hub-map rise" data-act="galOpen" data-arg="${r.id}|map" data-photo="${r.mapImg}"></button>`:''}
-  ${r.mapUrl?`<a class="btn glass-btn" href="${esc(safeUrl(r.mapUrl))}" target="_blank" rel="noopener noreferrer">פתח את המסלול ב-${linkLabel(r.mapUrl)} ↗</a>`:''}
-  <div class="group" style="margin-top:10px"><div class="cell"><div class="cm">קישור למפה</div><input class="cin" style="width:62%" data-hub="mapUrl" data-id="${r.id}" inputmode="url" placeholder="Strava / Google / Apple" value="${esc(r.mapUrl||'')}"></div>
-    <label class="cell link" style="cursor:pointer">${icon('camera',18,2)} ${r.mapImg?'החלפת צילום מסך של המפה':'העלאת צילום מסך / תמונה של המפה'}<input type="file" accept="image/*" hidden id="mapIn" data-id="${r.id}"></label>
+  <div class="group" style="margin-top:10px"><label class="cell link" style="cursor:pointer">${icon('camera',18,2)} ${r.mapImg?'החלפת צילום מסך של המפה':'העלאת צילום מסך / תמונה של המפה'}<input type="file" accept="image/*" hidden id="mapIn" data-id="${r.id}"></label>
     ${r.mapImg?`<button class="cell danger" data-act="mapDel" data-arg="${r.id}">הסרת תמונת המפה</button>`:''}</div>
   <div class="group" style="margin-top:24px"><button class="cell link center" data-act="editResult" data-arg="${r.id}">עריכת פרטי הריצה</button><button class="cell danger center" data-act="delResult" data-arg="${r.id}">מחיקת הריצה</button></div>`,
   after:()=>{paintPhotos();const t=$('.rnote');t&&autoGrow(t)}}};
@@ -2358,6 +2379,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.3.1','2026-12-16',['קישורים בתיק ריצה בסגנון iOS: שורה שנפתחת בלחיצה ועיפרון לעריכה, בלי שדות פתוחים','אפשר להוסיף קישור לאתר המרתון, לתוצאה ולמסלול מחלון קטן']],
  ['8.3','2026-12-16',['מפה חדשה בסגנון Apple Maps, בלי מפתח ובלי תשלום: סיכות בצבע המרחק, כרטיס שנפתח בלחיצה, פס ריצות מסונכרן וסינון לפי מרחק','בכל ריצה: קישור לאתר המרתון לצד התוצאה הרשמית','בחירת תמונה ראשית: ★ על תמונה בגלריה']],
  ['8.2.3','2026-12-16',['הסרגל התחתון חזר להיות פסולה אחת בלי הכפתור העגול לידו. חזרה בהחלקה ממשיכה לעבוד','כשגיבוי הענן נכשל מופיעה בהגדרות הסיבה המדויקת']],
  ['8.2.2','2026-12-16',['הגיבוי האוטומטי לענן כולל עכשיו גם רעיונות, מתמטיקה, המסלול לרפואה והנושא היומי, ולא רק ריצות']],
