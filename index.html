@@ -919,7 +919,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.2.1';
+const APP_VER='8.2.2';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1496,7 +1496,7 @@ async function pctoken(){const s=pcget();if(!s)throw new Error('out');if(Date.no
 const pcHash=k=>{let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)+k.length.toString(36)};
 let pcbusy=false,pcT=null;
 function pcSchedule(){if(!pcget())return;clearTimeout(pcT);pcT=setTimeout(()=>pcBackup(true),6000)}
-async function pcBackup(silent){if(pcbusy||!pcget())return;if(!state||!(state.runs.length||state.races.length||state.results.length))return;pcbusy=true;
+async function pcBackup(silent){if(pcbusy||!pcget())return;if(!state||!(state.runs.length||state.races.length||state.results.length||state.ideas.length||(state.tiles||[]).length||(state.changelog||[]).length||state.med||Object.keys((state.math||{}).done||{}).length||Object.keys((state.spark||{}).learned||{}).length))return;pcbusy=true;
   try{const s=await pctoken(),photos=await idbAll().catch(()=>({})),man=pcman(),nm={},out=[];
     for(const k of Object.keys(photos)){const v=photos[k];if(typeof v!=='string')continue;let m=man[k];
       if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k),r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at);if(!r.ok)throw new Error('photos');m={path,size:v.length}}
@@ -2295,6 +2295,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.2.2','2026-12-16',['הגיבוי האוטומטי לענן כולל עכשיו גם רעיונות, מתמטיקה, המסלול לרפואה והנושא היומי, ולא רק ריצות']],
  ['8.2.1','2026-12-16',['חיזוק אבטחה: מדיניות תוכן (CSP) שחוסמת סקריפטים זרים ושליחת מידע לאתרים לא מוכרים','בדיקת חתימה לספריית המפה','קישורים שהוזנו מסוננים, ונפתחים רק כתובות http/https']],
  ['8.2','2026-12-16',['גיבוי ענן פרטי עם אימות דו-שלבי, כולל תמונות','המסלול לרפואה בעיצוב חדש: שחור וזכוכית, אריחי אייקונים וקרן אור','עדכון נקודות זכות וממוצע נוכחי בתוך שלב התואר','חזרה ביד אחת: החלקה וכפתור חזרה ליד הסרגל התחתון','"המשך מהנושא האחרון" במתמטיקה ובנושא היומי','ביטול מחיקה מהיר אחרי כל מחיקה','בריאות הנתונים בהגדרות, והערות ולקחים בתיק ריצה','יומן השינויים הזה']],
  ['8.1','2026-12-16',['עבודה גם בלי אינטרנט','תזכורת גיבוי שבועית ושמירה עמידה במכשיר','מעקב אחרי נושאים חלשים במתמטיקה','מבחן תרגול מעורב של 10 שאלות','הסברים מורחבים בנושאים הכבדים']],
