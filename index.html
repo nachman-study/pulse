@@ -1002,7 +1002,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.5.3';
+const APP_VER='8.5.4';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1604,15 +1604,17 @@ let pcbusy=false,pcT=null;
 function pcSchedule(){if(!pcget())return;clearTimeout(pcT);pcT=setTimeout(()=>pcBackup(true),6000)}
 async function pcBackup(silent){if(pcbusy||!pcget())return;if(!state||!(state.runs.length||state.races.length||state.results.length||state.ideas.length||(state.tiles||[]).length||(state.changelog||[]).length||state.med||Object.keys((state.math||{}).done||{}).length||Object.keys((state.spark||{}).learned||{}).length))return;pcbusy=true;
   try{const s=await pctoken(),photos=await idbAll().catch(()=>({})),man=pcman(),nm={},out=[];
+    let pf=0,perr='';// תמונה שלא עלתה לא עוצרת את גיבוי הנתונים
     for(const k of Object.keys(photos)){const v=photos[k];if(typeof v!=='string')continue;let m=man[k];
-      if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k),r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at);if(!r.ok)throw new Error('photos:'+r.status+':'+(await r.text().catch(()=>'')).slice(0,140));m={path,size:v.length}}
+      if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k);let r=null;try{r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at)}catch(e){}
+        if(!r||!r.ok){pf++;if(!perr)perr='photos:'+(r?r.status:'net')+':'+(r?(await r.text().catch(()=>'')).slice(0,140):'');continue}m={path,size:v.length}}
       nm[k]=m;out.push({k,path:m.path,size:m.size})}
     const data={app:'pulse',ver:APP_VER,state,photos:out,at:Date.now()},now=new Date().toISOString();
     const r=await pcfetch('/rest/v1/app_backups?on_conflict=user_id,app',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
       body:JSON.stringify(['pulse','pulse-day-'+new Date().getDay()].map(app=>({user_id:s.uid,app,data,updated_at:now})))},s.at);
     if(!r.ok)throw new Error('data:'+r.status+':'+(await r.text().catch(()=>'')).slice(0,140));
     try{localStorage.setItem(PCM,JSON.stringify(nm))}catch(e){}
-    pcset({...pcget(),last:Date.now(),err:''});markBackup();if(!silent)toast('הגיבוי לענן הושלם');if(cur()==='settings')refresh()}
+    pcset({...pcget(),last:Date.now(),err:pf?(`${pf} תמונות לא עלו · `+perr.replace(/^photos:/,'')).slice(0,180):'',errAt:pf?Date.now():0});markBackup();if(!silent)toast(pf?`הנתונים גובו. ${pf} תמונות לא עלו, הפירוט בהגדרות`:'הגיבוי לענן הושלם',pf?4500:undefined);if(cur()==='settings')refresh()}
   catch(e){const m=String(e&&e.message||e),why=m==='net'||e instanceof TypeError?'אין חיבור לענן כרגע':m==='bad'?'ההתחברות פגה. התנתק והתחבר מחדש':/^(data|photos):(401|403)/.test(m)?'אין הרשאה בענן. התחבר מחדש':'הגיבוי לענן נכשל';
     // שומרים את הסיבה המדויקת כדי שאפשר יהיה לראות אותה בהגדרות
     if(pcget())pcset({...pcget(),err:m.replace(/^(data|photos):/,'$1 ').slice(0,160),errAt:Date.now()});if(!silent)toast(why,4500);if(cur()==='settings')refresh()}finally{pcbusy=false}}
@@ -2488,6 +2490,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.5.4','2026-12-16',['גיבוי לענן: הנתונים נגבים גם אם תמונה אחת לא עולה, ובהגדרות מופיעה הסיבה המדויקת']],
  ['8.5.3','2026-12-16',['מפת המסלול: עיפרון קטן על המפה במקום כפתורי החלפה והסרה גדולים. ההחלפה וההסרה נפתחות בחלון מלמטה']],
  ['8.5.2','2026-12-16',['אפשר להעלות מפת מסלול גם כקובץ PDF: נוצרת תצוגה מקדימה, ולחיצה פותחת את הקובץ המלא']],
  ['8.5.1','2026-12-16',['הכרטיס "השבוע שלך" הוסר מראש טאב הריצה. מסך הסיכום נשאר בשורה "השבוע שלך" תחת אימונים']],
