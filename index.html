@@ -808,9 +808,6 @@ html[data-theme=light] .mroute{--mg:rgba(0,0,0,.22);--mg2:rgba(0,0,0,.1)}
 .mono .seg .knob{background:var(--glass-hi)}
 
 /* bottom back, swipe, undo, data health, notes */
-.tb-back2{pointer-events:auto;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:var(--text);flex-shrink:0;overflow:hidden;transition:width .4s var(--spring),opacity .25s,margin .4s var(--spring),transform .3s var(--spring)}
-.tb-back2:active{transform:scale(.88)}
-.tb-back2.hidden{width:0;opacity:0;margin-left:-10px;pointer-events:none;border-width:0;padding:0}
 .swipe-ind{position:fixed;top:50%;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--text);z-index:90;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.55);transition:background .2s}
 .swipe-ind.l{right:auto;left:10px}.swipe-ind.go{background:var(--text);color:var(--bg)}
 .undo{position:fixed;left:50%;bottom:calc(max(14px,calc(var(--safe-b) - 4px)) + 80px);z-index:120;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;padding-right:18px;border-radius:999px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:transform .4s var(--spring),opacity .25s;font-size:15px;font-weight:600;white-space:nowrap}
@@ -896,7 +893,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 
 <main class="app"><div id="page" class="page"></div></main>
 
-<nav class="tabbar"><button class="tb-back2 glass hidden" id="tbBack2" data-act="back" aria-label="חזרה"></button><div class="tb-pill glass" id="tabs"></div></nav>
+<nav class="tabbar"><div class="tb-pill glass" id="tabs"></div></nav>
 <div id="undo" class="undo glass" role="status"><span></span><button data-act="undo">בטל</button></div>
 
 <div id="ivOverlay" class="iv hidden">
@@ -919,7 +916,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.2.2';
+const APP_VER='8.2.3';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1151,7 +1148,6 @@ function show(anim,keepY){const route=cur(),[name,arg]=route.split(':'),p=R[name
   pg.innerHTML=`${p.noLt?'':`<div class="lt-row"><h1 class="lt">${esc(p.title||titleOf(route))}</h1>${p.lt||''}</div>`}${p.sub?`<div class="lt-sub">${p.sub}</div>`:''}${p.html||''}`;
   $('#tbTitle').textContent=p.title||titleOf(route);
   const st=stacks[tab],back=$('#tbBack');if(st.length>1){back.classList.remove('hidden');const pv=st[st.length-2];back.classList.toggle('wide',pv==='more');back.innerHTML=icon('chevR',22,2.4)+(pv==='more'?'<span>נוספים</span>':'');back.setAttribute('aria-label','חזרה ל'+titleOf(st[st.length-2]))}else back.classList.add('hidden');
-  const b2=$('#tbBack2');if(b2){if(!b2.innerHTML)b2.innerHTML=icon('chevR',24,2.4);const hid=b2.classList.contains('hidden');b2.classList.toggle('hidden',st.length<2);if(hid!==(st.length<2))setTimeout(moveLens,420)}
   $('#tbActions').innerHTML=(p.actions||'')+(st.length===1?`<button class="tb-btn glass" data-act="push" data-arg="settings" aria-label="הגדרות וגיבוי">${icon('gear',21,2)}</button>`:'');
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));moveLens();
   window.scrollTo(0,keepY!=null?keepY:anim==='pop'?(scrollMem[route]||0):0);onScroll();
@@ -1499,15 +1495,17 @@ function pcSchedule(){if(!pcget())return;clearTimeout(pcT);pcT=setTimeout(()=>pc
 async function pcBackup(silent){if(pcbusy||!pcget())return;if(!state||!(state.runs.length||state.races.length||state.results.length||state.ideas.length||(state.tiles||[]).length||(state.changelog||[]).length||state.med||Object.keys((state.math||{}).done||{}).length||Object.keys((state.spark||{}).learned||{}).length))return;pcbusy=true;
   try{const s=await pctoken(),photos=await idbAll().catch(()=>({})),man=pcman(),nm={},out=[];
     for(const k of Object.keys(photos)){const v=photos[k];if(typeof v!=='string')continue;let m=man[k];
-      if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k),r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at);if(!r.ok)throw new Error('photos');m={path,size:v.length}}
+      if(!m||m.size!==v.length){const path=s.uid+'/pulse/'+pcHash(k),r=await pcfetch('/storage/v1/object/app-files/'+path,{method:'POST',headers:{'Content-Type':'text/plain','x-upsert':'true'},body:new Blob([v],{type:'text/plain'})},s.at);if(!r.ok)throw new Error('photos:'+r.status+':'+(await r.text().catch(()=>'')).slice(0,140));m={path,size:v.length}}
       nm[k]=m;out.push({k,path:m.path,size:m.size})}
     const data={app:'pulse',ver:APP_VER,state,photos:out,at:Date.now()},now=new Date().toISOString();
     const r=await pcfetch('/rest/v1/app_backups?on_conflict=user_id,app',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
       body:JSON.stringify(['pulse','pulse-day-'+new Date().getDay()].map(app=>({user_id:s.uid,app,data,updated_at:now})))},s.at);
-    if(!r.ok)throw new Error('data');
+    if(!r.ok)throw new Error('data:'+r.status+':'+(await r.text().catch(()=>'')).slice(0,140));
     try{localStorage.setItem(PCM,JSON.stringify(nm))}catch(e){}
-    pcset({...pcget(),last:Date.now()});markBackup();if(!silent)toast('הגיבוי לענן הושלם');if(cur()==='settings')refresh()}
-  catch(e){if(!silent)toast(e.message==='net'||e instanceof TypeError?'אין חיבור לענן כרגע':e.message==='bad'?'ההתחברות פגה. התנתק והתחבר מחדש':'הגיבוי לענן נכשל',4000)}finally{pcbusy=false}}
+    pcset({...pcget(),last:Date.now(),err:''});markBackup();if(!silent)toast('הגיבוי לענן הושלם');if(cur()==='settings')refresh()}
+  catch(e){const m=String(e&&e.message||e),why=m==='net'||e instanceof TypeError?'אין חיבור לענן כרגע':m==='bad'?'ההתחברות פגה. התנתק והתחבר מחדש':/^(data|photos):(401|403)/.test(m)?'אין הרשאה בענן. התחבר מחדש':'הגיבוי לענן נכשל';
+    // שומרים את הסיבה המדויקת כדי שאפשר יהיה לראות אותה בהגדרות
+    if(pcget())pcset({...pcget(),err:m.replace(/^(data|photos):/,'$1 ').slice(0,160),errAt:Date.now()});if(!silent)toast(why,4500);if(cur()==='settings')refresh()}finally{pcbusy=false}}
 async function pcRestore(){if(!(await confirmSheet('לשחזר מהענן?','הנתונים שבענן יתמזגו עם מה שבמכשיר. שום דבר במכשיר לא נמחק.','שחזור')))return;
   try{const s=await pctoken(),r=await pcfetch('/rest/v1/app_backups?app=eq.pulse&select=data',{},s.at),j=await r.json(),o=r.ok&&j[0]&&j[0].data;
     if(!o||o.app!=='pulse'||!o.state||typeof o.state!=='object')throw new Error('none');
@@ -1525,7 +1523,7 @@ function pcHtml(){const s=pcget();
   return `<div class="glbl">גיבוי ענן פרטי</div><div class="group">
     <div class="cell"><div class="cm">מחובר כ-${esc(s.email||'')}</div></div>
     <button class="cell link" data-act="pcNow">גיבוי עכשיו</button><button class="cell link" data-act="pcRestore">שחזור מהענן</button><button class="cell link" data-act="pcLogout">התנתקות</button></div>
-    <p class="gfoot">${s.last?`גיבוי אחרון: ${new Date(s.last).toLocaleString('he-IL')}. `:''}הגיבוי רץ לבד אחרי כל שינוי. שחזור ממזג את הענן עם מה שבמכשיר ולא מוחק כלום.</p>`}
+    <p class="gfoot">${s.err?`<b style="color:var(--red)">הגיבוי האחרון נכשל</b> <span class="ltr" style="font-size:12px;opacity:.75">${esc(s.err)}</span><br>`:''}${s.last?`גיבוי אחרון: ${new Date(s.last).toLocaleString('he-IL')}. `:''}הגיבוי רץ לבד אחרי כל שינוי. שחזור ממזג את הענן עם מה שבמכשיר ולא מוחק כלום.</p>`}
 {const s=pcget();if(s)setTimeout(()=>{if(!s.last||Date.now()-s.last>6*36e5)pcBackup(true)},8000)}
 const ACT={
   tab:t=>switchTab(t),push:r=>push(r),back:()=>pop(),
@@ -2295,6 +2293,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.2.3','2026-12-16',['הסרגל התחתון חזר להיות פסולה אחת בלי הכפתור העגול לידו. חזרה בהחלקה ממשיכה לעבוד','כשגיבוי הענן נכשל מופיעה בהגדרות הסיבה המדויקת']],
  ['8.2.2','2026-12-16',['הגיבוי האוטומטי לענן כולל עכשיו גם רעיונות, מתמטיקה, המסלול לרפואה והנושא היומי, ולא רק ריצות']],
  ['8.2.1','2026-12-16',['חיזוק אבטחה: מדיניות תוכן (CSP) שחוסמת סקריפטים זרים ושליחת מידע לאתרים לא מוכרים','בדיקת חתימה לספריית המפה','קישורים שהוזנו מסוננים, ונפתחים רק כתובות http/https']],
  ['8.2','2026-12-16',['גיבוי ענן פרטי עם אימות דו-שלבי, כולל תמונות','המסלול לרפואה בעיצוב חדש: שחור וזכוכית, אריחי אייקונים וקרן אור','עדכון נקודות זכות וממוצע נוכחי בתוך שלב התואר','חזרה ביד אחת: החלקה וכפתור חזרה ליד הסרגל התחתון','"המשך מהנושא האחרון" במתמטיקה ובנושא היומי','ביטול מחיקה מהיר אחרי כל מחיקה','בריאות הנתונים בהגדרות, והערות ולקחים בתיק ריצה','יומן השינויים הזה']],
