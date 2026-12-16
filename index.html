@@ -569,6 +569,8 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .tdpr{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;color:var(--text);font:inherit}
 .tdpr-t{font:800 11px/1 ui-rounded,-apple-system,sans-serif;padding:4px 7px;border-radius:999px;color:var(--b);background:color-mix(in srgb,var(--b) 15%,transparent)}
 .tdpr b{font-size:14.5px;font-weight:600}
+.hub-pdf{background-size:contain;background-color:#fff;height:300px}
+.pdf-tag{position:absolute;inset-inline-start:10px;top:10px;font:700 12px/1 -apple-system,system-ui;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .plcs{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .plc{display:flex;align-items:center;gap:10px;border-radius:22px;padding:4px 6px 4px 14px;color:var(--text)}
 .plc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:10px 4px 10px 0}
@@ -631,7 +633,7 @@ html[data-theme=dark] .rmap .leaflet-control-attribution a{color:#ccc}
 .gal-th:active{transform:scale(.95)}
 .gal-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;background:var(--card);border:1.5px dashed var(--sep);box-shadow:none}
 .glass-btn{background:var(--glass);color:var(--blue);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid var(--glass-b);box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi);text-decoration:none}
-.hub-map{display:block;width:100%;height:220px;border:0;border-radius:22px;background:var(--fill) center/cover;margin-bottom:10px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);padding:0}
+.hub-map{position:relative;display:block;width:100%;height:220px;border:0;border-radius:22px;background:var(--fill) center/cover;margin-bottom:10px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);padding:0}
 .lb{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.94);display:flex;flex-direction:column;animation:fadeIn .25s;touch-action:pan-y}
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--safe-t) + 10px) 14px 8px;color:#fff;font-weight:600}
 .lb-top button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
@@ -997,7 +999,7 @@ html[data-theme=light] .splash{background:#F4F6FA}html[data-theme=light] .splash
 /* ==========================================================
    Pulse — סיכום אישי (מודול ראשון: ריצה) · קובץ יחיד
    ========================================================== */
-const APP_VER='8.5.1';
+const APP_VER='8.5.2';
 const KEY='ironrun.run.v2',OLDKEY='ironrun.data.v1',PINKEY='ironrun.pin.v1',SYNCKEY='ironrun.sync.v1',ONBKEY='ironrun.onboarded';
 const GIST_FILE='ironrun-data.json',DAY=86400000;
 
@@ -1869,7 +1871,7 @@ Object.assign(ACT,{
     sortAll();save();catSel=rs.cat;closeSheet();if(done){setTimeout(()=>{push('race:'+r.id);toast('🎉 המרוץ עבר לריצות שבוצעו. אפשר להוסיף תמונות, קישור ומפה',4200)},320);return}const isPR=(!before||t<before.dur)&&prOf(rs.cat).id===r.id&&state.results.filter(x=>x.cat===rs.cat).length>1;
     if(isPR){chime();vibrate([100,60,100])}toast(isPR?'🏆 שיא אישי חדש!':'המרוץ נשמר');setTimeout(refresh,300)},
   delResult:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(!(await confirmSheet('למחוק את המרוץ?','הכרטיס והתמונות יימחקו. אפשר לבטל מיד אחרי המחיקה.','מחיקה',true)))return;
-    const snap=snapState(),r0=state.results.find(x=>x.id===id)||{},pk=[id,...(r0.gallery||[]),r0.mapImg].filter(Boolean);state.results=state.results.filter(x=>x.id!==id);state.deleted.push(id);save();if(stacks[tab].length>1&&cur()==='race:'+id)pop();else refresh();
+    const snap=snapState(),r0=state.results.find(x=>x.id===id)||{},pk=[id,...(r0.gallery||[]),r0.mapImg,r0.mapPdf].filter(Boolean);state.results=state.results.filter(x=>x.id!==id);state.deleted.push(id);save();if(stacks[tab].length>1&&cur()==='race:'+id)pop();else refresh();
     undoOffer('המרוץ נמחק',snap,()=>pk.forEach(k=>{idbDel(k).catch(()=>{});delete photoCache[k]}))},
   editRace:id=>{closeSheet();setTimeout(()=>raceForm(id||null),$('#sheetWrap').classList.contains('hidden')?0:300)},
   saveRace:id=>{const name=$('#gName').value.trim()||'מרוץ',ds=$('#gDate').value,dist=num($('#gDist').value);if(!ds)return toast('בחר תאריך');if(!(dist>0))return toast('הזן מרחק');
@@ -1887,7 +1889,7 @@ Object.assign(ACT,{
       resultForm.refill&&resultForm.refill()},320)},
   delRace:async id=>{closeSheet();await new Promise(r=>setTimeout(r,300));if(await confirmSheet('למחוק את המרוץ?','','מחיקה',true)){const snap=snapState();state.races=state.races.filter(g=>g.id!==id);state.deleted.push(id);save();refresh();undoOffer('המרוץ נמחק',snap)}},
   delSamples:async()=>{if(!(await confirmSheet('למחוק את נתוני הדוגמה?','שני כרטיסי הזיכרון ומרוץ הדוגמה יימחקו. שלבי המסלול לרפואה נשארים לעריכה.','מחיקה',true)))return;
-    const snap=snapState(),pk=state.results.filter(x=>x.sample).flatMap(r=>[r.id,...(r.gallery||[]),r.mapImg]).filter(Boolean);for(const r of state.results.filter(x=>x.sample))state.deleted.push(r.id);
+    const snap=snapState(),pk=state.results.filter(x=>x.sample).flatMap(r=>[r.id,...(r.gallery||[]),r.mapImg,r.mapPdf]).filter(Boolean);for(const r of state.results.filter(x=>x.sample))state.deleted.push(r.id);
     state.results=state.results.filter(x=>!x.sample);state.races.filter(x=>x.sample).forEach(x=>state.deleted.push(x.id));state.races=state.races.filter(x=>!x.sample);save();refresh();undoOffer('הדוגמאות נמחקו',snap,()=>pk.forEach(k=>{idbDel(k).catch(()=>{});delete photoCache[k]}))},
   editMs:id=>msForm(id||null),
   saveMs:id=>{const title=$('#msT').value.trim();if(!title)return toast('הזן שם לשלב');const data={title,period:$('#msP').value.trim(),desc:$('#msD').value.trim(),status:msStatus,u:Date.now(),sample:false};
@@ -2473,9 +2475,9 @@ R.race=id=>{const r=state.results.find(x=>x.id===id);if(!r)return{title:'מרו�
   <div class="sec"><h2>קישורים</h2></div>
   <div class="group lkg">${linkRow(r,'site','אתר המרתון','globe','#0a84ff')}${linkRow(r,'url','התוצאה הרשמית','check','#30d158')}${linkRow(r,'mapUrl','מסלול','route','#ff9f0a')}</div>
   <div class="sec"><h2>מפת המסלול</h2></div>
-  ${r.mapImg?`<button class="hub-map rise" data-act="galOpen" data-arg="${r.id}|map" data-photo="${r.mapImg}"></button>`:''}
-  <div class="group" style="margin-top:10px"><label class="cell link" style="cursor:pointer">${icon('camera',18,2)} ${r.mapImg?'החלפת צילום מסך של המפה':'העלאת צילום מסך / תמונה של המפה'}<input type="file" accept="image/*" hidden id="mapIn" data-id="${r.id}"></label>
-    ${r.mapImg?`<button class="cell danger" data-act="mapDel" data-arg="${r.id}">הסרת תמונת המפה</button>`:''}</div>
+  ${r.mapImg?`<button class="hub-map rise${r.mapPdf?' hub-pdf':''}" data-act="${r.mapPdf?'mapPdf':'galOpen'}" data-arg="${r.mapPdf?r.id:r.id+'|map'}" data-photo="${r.mapImg}">${r.mapPdf?'<span class="pdf-tag">PDF</span>':''}</button>`:(r.mapPdf?`<div class="group"><button class="cell" data-act="mapPdf" data-arg="${r.id}"><span class="lk-ic" style="background:#ff453a"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div class="cm"><div class="ct">מפת המסלול (PDF)</div><div class="cs">לחיצה פותחת את הקובץ</div></div><span class="chev">›</span></button></div>`:'')}
+  <div class="group" style="margin-top:10px"><label class="cell link" style="cursor:pointer">${icon('camera',18,2)} ${r.mapImg||r.mapPdf?'החלפת המפה':'העלאת המפה: תמונה, צילום מסך או PDF'}<input type="file" accept="image/*,application/pdf,.pdf" hidden id="mapIn" data-id="${r.id}"></label>
+    ${r.mapImg||r.mapPdf?`<button class="cell danger" data-act="mapDel" data-arg="${r.id}">הסרת המפה</button>`:''}</div>
   <div class="group" style="margin-top:24px"><button class="cell link center" data-act="editResult" data-arg="${r.id}">עריכת פרטי הריצה</button><button class="cell danger center" data-act="delResult" data-arg="${r.id}">מחיקת הריצה</button></div>`,
   after:()=>{paintPhotos();const t=$('.rnote');t&&autoGrow(t)}}};
 let rnT_;document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.rnote)return;const r=state.results.find(x=>x.id===t.dataset.rnote);if(!r)return;r.note=t.value;r.u=Date.now();autoGrow(t);clearTimeout(rnT_);rnT_=setTimeout(save,500)});
@@ -2483,6 +2485,7 @@ ACT.rnTag=a=>{const[id,tg]=a.split('|'),t=$(`.rnote[data-rnote="${id}"]`);if(!t)
 
 /* ===== changelog ===== */
 const CHANGELOG=[
+ ['8.5.2','2026-12-16',['אפשר להעלות מפת מסלול גם כקובץ PDF: נוצרת תצוגה מקדימה, ולחיצה פותחת את הקובץ המלא']],
  ['8.5.1','2026-12-16',['הכרטיס "השבוע שלך" הוסר מראש טאב הריצה. מסך הסיכום נשאר בשורה "השבוע שלך" תחת אימונים']],
  ['8.5','2026-12-16',['"השבוע שלך" בראש טאב הריצה: משפט אחד על המצב, 7 ימים ומה לעשות הלאה','מסך הסיכום בעיצוב חדש: יעד שבועי, מבט מהיר עם מד עומס, המרוץ הקרוב, הריצה האחרונה ושיאים אישיים','גם כשעוד אין ריצות, המסך מראה מה יופיע בו']],
  ['8.4','2026-12-16',['מרוצים מתוכננים: שם, תאריך, מרחק, זמן או קצב יעד והערת הכנה','ספירה לאחור בימים בכל כרטיס','"הושלם" מעביר את המרוץ לריצות שבוצעו ופותח אותו להוספת תמונות, קישור ומפה']],
@@ -2524,18 +2527,31 @@ function lbCover(){const k=LB.list[LB.i],r=state.results.find(x=>x.id===LB.rid);
 function lbGo(d){if(LB.list.length<2)return;LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbRender()}
 function lbClose(){const el=$('#lb');el&&el.classList.add('hidden')}
 async function lbDel(){const k=LB.list[LB.i],r=state.results.find(x=>x.id===LB.rid);if(!r)return;if(!confirm('למחוק את התמונה?'))return;
-  if(LB.kind==='map'){r.mapImg=null}else{r.gallery=(r.gallery||[]).filter(x=>x!==k);if(r.cover===k)r.cover=null}r.u=Date.now();try{await idbDel(k)}catch(e){}delete photoCache[k];save();lbClose();refresh()}
+  if(LB.kind==='map'){r.mapImg=null;if(r.mapPdf){try{await idbDel(r.mapPdf)}catch(e){}delete photoCache[r.mapPdf];r.mapPdf=null}}else{r.gallery=(r.gallery||[]).filter(x=>x!==k);if(r.cover===k)r.cover=null}r.u=Date.now();try{await idbDel(k)}catch(e){}delete photoCache[k];save();lbClose();refresh()}
 async function addPhotos(id,files,kind){const r=state.results.find(x=>x.id===id);if(!r||!files||!files.length)return;let n=0;toast('מעלה תמונות…');
-  for(const f of files){try{const u=await resizeImage(f);const k=kind==='map'?`${id}:map:${uid()}`:gKey(id);await idbPut(k,u);photoCache[k]=u;if(kind==='map'){if(r.mapImg){try{await idbDel(r.mapImg)}catch(e){}delete photoCache[r.mapImg]}r.mapImg=k}else{(r.gallery=r.gallery||[]).push(k)}n++}catch(e){}}
-  r.u=Date.now();save();toast(n?(kind==='map'?'תמונת המפה נשמרה':`נוספו ${n} תמונות`):'לא הצלחתי לקרוא את התמונה');refresh()}
+  for(const f of files){if(kind==='map'&&isPdf(f)){if(await addMapPdf(r,f))n++;continue}try{const u=await resizeImage(f);const k=kind==='map'?`${id}:map:${uid()}`:gKey(id);await idbPut(k,u);photoCache[k]=u;if(kind==='map'){await mapClear(r);r.mapImg=k}else{(r.gallery=r.gallery||[]).push(k)}n++}catch(e){}}
+  r.u=Date.now();save();toast(n?(kind==='map'?'המפה נשמרה':`נוספו ${n} תמונות`):(kind==='map'?'לא הצלחתי לקרוא את הקובץ':'לא הצלחתי לקרוא את התמונה'));refresh()}
+function isPdf(f){return f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''))}
+function readDataURL(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)})}
+// ספארי באייפון יודע לצייר את העמוד הראשון של PDF בתוך תמונה. ממנו נוצרת תצוגה מקדימה; בדפדפן אחר נשאר רק הקובץ
+function pdfThumb(f,max=1600){return new Promise(res=>{const u=URL.createObjectURL(f),img=new Image(),done=v=>{URL.revokeObjectURL(u);res(v)};const tm=setTimeout(()=>done(null),8000);
+  img.onload=()=>{clearTimeout(tm);try{const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;if(!w||!h)return done(null);const k=Math.min(4,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);done(c.toDataURL('image/jpeg',.85))}catch(e){done(null)}};
+  img.onerror=()=>{clearTimeout(tm);done(null)};img.src=u})}
+async function mapClear(r){for(const k of [r.mapImg,r.mapPdf].filter(Boolean)){try{await idbDel(k)}catch(e){}delete photoCache[k]}r.mapImg=null;r.mapPdf=null}
+async function addMapPdf(r,f){if(f.size>12*1024*1024){toast('קובץ ה-PDF גדול מדי (עד 12MB)',4000);return false}
+  try{const d=await readDataURL(f);if(!/^data:/.test(d))return false;const pd=d.replace(/^data:[^;,]*/,'data:application/pdf'),th=await pdfThumb(f);
+    await mapClear(r);const kp=`${r.id}:mappdf:${uid()}`;await idbPut(kp,pd);photoCache[kp]=pd;r.mapPdf=kp;
+    if(th){const ki=`${r.id}:map:${uid()}`;await idbPut(ki,th);photoCache[ki]=th;r.mapImg=ki}return true}catch(e){return false}}
+function openPdf(d){try{const b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const u=URL.createObjectURL(new Blob([a],{type:'application/pdf'}));const w=window.open(u,'_blank');if(!w)location.href=u;setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(e){toast('לא הצלחתי לפתוח את הקובץ')}}
 document.addEventListener('change',e=>{const t=e.target;if((t.id==='galIn'||t.id==='galIn2')&&t.files)addPhotos(t.dataset.id,[...t.files],'gal');if(t.id==='mapIn'&&t.files)addPhotos(t.dataset.id,[...t.files],'map');
   if(t.dataset.hub){const r=state.results.find(x=>x.id===t.dataset.id);if(!r)return;const v=t.value.trim(),u=normUrl(v);if(v&&!u)return toast('הקישור לא תקין');r[t.dataset.hub]=u;r.u=Date.now();save();toast(u?'הקישור נשמר':'הקישור הוסר');refresh()}});
 Object.assign(ACT,{
   openResult:id=>{closeSheet();push('race:'+id)},
   galOpen:a=>{const[id,i]=a.split('|'),r=state.results.find(x=>x.id===id);if(!r)return;if(i==='map'){LB.rid=id;lbOpen([r.mapImg],0);LB.del=true;LB.kind='map';LB.rid=id;lbRender();return}lbOpen(galList(r),+i);LB.del=true;LB.kind='gal';LB.rid=id;lbRender()},
-  mapDel:async id=>{const r=state.results.find(x=>x.id===id);if(!r||!r.mapImg)return;try{await idbDel(r.mapImg)}catch(e){}delete photoCache[r.mapImg];r.mapImg=null;r.u=Date.now();save();refresh()}
+  mapDel:async id=>{const r=state.results.find(x=>x.id===id);if(!r||!(r.mapImg||r.mapPdf))return;if(!(await confirmSheet('להסיר את המפה?','התמונה או הקובץ של המפה יימחקו מהריצה.','הסרה',true)))return;await mapClear(r);r.u=Date.now();save();refresh()},
+  mapPdf:id=>{const r=state.results.find(x=>x.id===id),d=r&&r.mapPdf&&photoCache[r.mapPdf];if(!d)return toast('הקובץ לא נמצא במכשיר');openPdf(d)}
 });
-const _delRes=ACT.delResult;ACT.delResult=async id=>{const r=state.results.find(x=>x.id===id);const keys=r?[...(r.gallery||[]),r.mapImg].filter(Boolean):[];const before=state.results.length;await _delRes(id);if(state.results.length<before){for(const k of keys){try{await idbDel(k)}catch(e){}delete photoCache[k]}if(cur().startsWith('race:'))pop()}};
+const _delRes=ACT.delResult;ACT.delResult=async id=>{const r=state.results.find(x=>x.id===id);const keys=r?[...(r.gallery||[]),r.mapImg,r.mapPdf].filter(Boolean):[];const before=state.results.length;await _delRes(id);if(state.results.length<before){for(const k of keys){try{await idbDel(k)}catch(e){}delete photoCache[k]}if(cur().startsWith('race:'))pop()}};
 
 /* ==========================================================
    MATH FROM ZERO — content
